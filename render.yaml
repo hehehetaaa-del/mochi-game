@@ -3,6 +3,6 @@ services:
     name: mochi
     runtime: node
     plan: free
-    buildCommand: echo ok
+    buildCommand: npm install
     startCommand: node server/server.js
     healthCheckPath: /health
