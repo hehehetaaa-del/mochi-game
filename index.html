@@ -956,7 +956,7 @@ body:not(.x) .land-only{}
   </div>
 </div>
 </div>
-<script>window.__build="54eb2ea56ff1";</script>
+<script>window.__build="a3079a0483af";</script>
 <script>
 {
 'use strict';
@@ -6548,7 +6548,7 @@ function openSettings(){closeMenu&&closeMenu();const S=G.settings,mv=S.mv==null?
  const seg=(k,opts,cur)=>`<div class="stseg">${opts.map(([v,n])=>`<button class="pb${String(cur)===String(v)?' main':''}" data-sk="${k}" data-sv="${v}">${n}</button>`).join('')}</div>`;
  const fsOn=()=>!!(document.fullscreenElement||document.webkitFullscreenElement),mOn=!!(G.Music&&G.Music.on),mvv=mOn?mv:0;
  openPanel('settings','설정',
-  `<div class="stq"><button class="pb main" id="stFs">${fsOn()?'전체 화면 끄기':'전체 화면'}</button><button class="pb" id="stSens">터치 감도</button><button class="pb" id="stHelp">조작법</button><button class="pb" id="stTut">처음 안내</button>${G.soc&&G.soc.me&&G.soc.me.admin?'<button class="pb" id="stPw">플레이어 비번 · 아이디 바꾸기</button>':''}<button class="pb main" id="stMap">지도</button></div><div class="stgrid">`+
+  `<div class="stq"><button class="pb main" id="stFs">${fsOn()?'전체 화면 끄기':'전체 화면'}</button><button class="pb" id="stSens">터치 감도</button><button class="pb" id="stHelp">조작법</button><button class="pb" id="stTut">처음 안내</button>${G.soc&&G.soc.me&&G.soc.me.admin?'<button class="pb" id="stPw">플레이어 비번 · 아이디 바꾸기</button>':''}<button class="pb main" id="stOr">화면 방향 · ${ORIENT_NAME[G.settings.orient]||'자동'}</button></div><div class="stgrid">`+
   row('배경 음악',`<div class="stseg"><button class="pb${mOn?' main':''}" data-mo="1">켜기</button><button class="pb${mOn?'':' main'}" data-mo="0">끄기</button></div><input type="range" min="0" max="100" step="5" value="${mvv}" id="stMv"><b id="stMvT">${mvv}</b>`)+
   row('효과음',`<input type="range" min="0" max="100" step="5" value="${sv}" id="stSv"><b id="stSvT">${sv}</b>`)+
   row('진동',seg('vib',[[1,'켜기'],[0,'끄기']],S.vib===0?0:1)+(navigator.vibrate?'':'<small class="stn">이 기기는 진동이 안 돼요</small>'))+
@@ -6570,7 +6570,7 @@ function openSettings(){closeMenu&&closeMenu();const S=G.settings,mv=S.mv==null?
   p.querySelector('#stSens').onclick=()=>G.openSens(null,()=>openSettings());
   p.querySelector('#stFs').onclick=()=>{G.toggleFull();setTimeout(()=>{const b=p.querySelector('#stFs');if(b)b.textContent=document.fullscreenElement||document.webkitFullscreenElement?'전체 화면 끄기':'전체 화면'},300)};
   p.querySelector('#stHelp').onclick=()=>G.showHelp();
-  p.querySelector('#stMap').onclick=()=>G.openMap(()=>openSettings());
+  p.querySelector('#stOr').onclick=()=>{const o=['auto','land','port'],n=o[(o.indexOf(G.settings.orient)+1)%3];setOrient(n);setTimeout(()=>dispatchEvent(new Event('resize')),30);toast('화면: '+ORIENT_NAME[n]+(n==='auto'?' (폰 방향을 따라가요)':''));setTimeout(()=>{if(panelKind==='settings')openSettings()},120)};
   p.querySelector('#stTut').onclick=()=>{closePanel();setTimeout(()=>Tut.start(true),200)}})}
 G.openSettings=openSettings;
 
@@ -6678,7 +6678,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-19d',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-19e',title:'새 소식이 있어요!',items:[
+ ['설정: 화면 방향 바꾸기','설정의 「지도」 버튼 자리에 「화면 방향」 버튼이 생겼어요. 누를 때마다 자동 → 가로 → 세로로 바뀌어요. 폰을 세워 들고도 가로 화면으로 할 수 있어요.'],
  ['음성 채팅을 없앴어요','잘 쓰지 않는 음성 채팅 기능을 없앴어요. 친구 신청 · 친구 목록은 그대로 쓸 수 있어요.'],
  ['원블록: 아이스 섬이 마을 반대쪽으로','아이스 섬이 원블록에서 100칸 거리, 마을과 정반대쪽으로 옮겨졌어요. 원블록에서 뒤를 돌아보면 보여요! (월드가 통째로 옮겨져도 지은 것 · 상자 · 침대는 그대로예요)'],
  ['원블록: 마을이 더 가까워졌어요','식량의 마을이 시작 자리에서 50칸 거리로 가까워졌어요. 예전 마을 자리는 치워지고 새 자리에 마을이 다시 생겨요 (끝낸 퀘스트는 그대로예요).'],
