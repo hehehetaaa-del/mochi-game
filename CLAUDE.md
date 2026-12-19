@@ -1,0 +1,55 @@
+# 모찌 미니게임 — 작업 안내 (Claude용)
+
+픽셀 아트 광장에서 포탈로 여러 미니게임(원블록, 모찌 카트, 리듬 모찌, 술래잡기 등)에 들어가는 웹 게임이에요.
+
+## 사용자와의 약속
+- **답은 한국어로** 해요. 쉬운 말로, 결과는 통과/실패 표로 보여 줘요.
+- **모든 답의 끝에 두 링크를 코드 블록으로** 붙여요:
+  ```
+  https://mochi-g1l3.onrender.com/
+  ```
+  ```
+  https://hehehetaaa-del.github.io/mochi-game/
+  ```
+  옛 링크(mochi-vjh7, taehui04255750-cloud/mochi)는 알려 주지 않아요.
+- 바뀌는 것마다: 고치기 → 로컬에서 Playwright로 테스트 → 이 저장소 main에 올리기(사용자가 매번 배포를 원해요) → 결과 보고.
+- 사용자가 자기 실수라고 한 건(예: 제작법이 아닌 조합으로 제작 시도) 고치지 않아요.
+
+## 지켜야 할 규칙
+- **관리자는 아이디 `이태희` 하나뿐** (`server/server.js`의 `ADMIN_IDS`).
+- 비밀번호는 소금+해시로만 저장. 관리자 응답에도 hash/salt/key를 절대 보내지 않아요.
+- **숨겨진 퀘스트(왕좌)** 는 업데이트 알림, 경쟁전 안내, 게임 팁 어디에도 쓰지 않아요.
+- 경쟁전 규칙이 바뀌면 `src/comp.js`의 `CHANGES` 배열을 고쳐요.
+- 사용자가 보이는 변화가 있으면 `src/setup.js`의 `UPD={v:'날짜+글자',...}` 버전을 올리고 항목을 맨 위에 추가해요 (현재 `2026-12-19e`).
+- 새 원블록 아이템은 크리에이티브 「모든 아이템」에 저절로 들어가요 (ITEM에서 만들어요).
+- 비밀값(DATA_KEY, DATABASE_URL, GH_TOKEN)은 채팅·저장소에 절대 쓰지 않아요. Render의 Environment에만 있어요.
+
+## 구조
+- `src/` — 원본. `cd src && python3 build.py` → `src/index.html` (+ `/tmp/p.js`). `node --check /tmp/p.js`로 문법 확인.
+  - build.py가 js 파일들을 정해진 순서로 이어 붙여요. 원블록(`oneblock.js` + `obx_*.js`)은 하나의 IIFE라 같은 범위를 써요.
+  - 서버 주소는 `src/head.js`의 `SERVER_URL` (`https://mochi-g1l3.onrender.com`).
+- **배포용 `index.html`은 저장소 맨 위에** 있어야 해요. 빌드한 뒤 `cp src/index.html index.html`. (`src/index.html`은 올리지 않아요.)
+- `server/server.js` — Node 서버(외부 패키지는 `pg` 하나). 계정·기록·순위·멀티플레이.
+- `plaza.webp`, `cave.webp`, `race.webp` — 배경 그림 (맨 위).
+- `tests/` — Playwright 테스트 일부 (t245~t271)와 테스트 서버 스크립트.
+
+## 배포
+- GitHub Pages: main의 맨 위 `index.html`을 1~2분 뒤 자동 반영.
+- Render (서비스 `mochi`, 무료, 싱가포르): 이 저장소 main에 연결돼 있어서 **올리면 자동 배포**. Build `npm install`, Start `node server/server.js`.
+- 데이터: Neon(Postgres, `mochi_kv` 표, 10초마다)과 이 저장소의 `data` 브랜치(예비, 20초마다)에 `DATA_KEY`로 암호화·압축해서 저장. **`data` 브랜치는 절대 건드리거나 합치지 않아요.**
+- `/health`에서 `store: {neon, github}` 상태를 볼 수 있어요.
+
+## 테스트 방법
+1. `cd src && python3 build.py`
+2. 테스트 폴더 준비: `/tmp/rt5/server/`를 만들고 `tests/*`를 `/tmp/rt5/`에 복사, 그림 파일도 `/tmp/rt5/`에 복사.
+3. `cd tests && bash mk.sh` (서버 주소를 localhost:10559로 바꾼 테스트 페이지 생성)
+4. `cd /tmp/rt5 && GH_TOKEN= bash srv.sh` (깨끗한 테스트 서버, **GH_TOKEN은 항상 비워요**)
+5. `python3 t270.py` 처럼 실행. 테스트 닉네임은 겹치지 않게, 8글자 이하.
+- 렌더/깃허브/jsdelivr는 작업 환경에서 막혀 있어요(403). 실제 계정으로는 테스트하지 않아요.
+- 테스트 기계가 느려서(fps 7~15) 시간에 민감한 테스트(t245, t257, t264)는 가끔 실패해요.
+
+## 최근 작업 (2026-12-19)
+- 새 계정·새 서버로 이사 (옛 기록은 옛 서버에 남아 있고 새 서버는 처음부터).
+- Neon 저장 추가, GitHub Pages 켜기, Render 자동 배포 연결.
+- 설정의 「지도」 버튼 → 「화면 방향」(자동→가로→세로) 버튼.
+- `server.js`의 `GRANTS`: 닉네임 `ㅁㄱㅈ`에게 레벨 11·코인 9760·무지개 모찌·경쟁전 신화 710점을 한 번 맞춰 줌.
