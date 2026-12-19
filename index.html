@@ -956,7 +956,7 @@ body:not(.x) .land-only{}
   </div>
 </div>
 </div>
-<script>window.__build="2d1e72283c85";</script>
+<script>window.__build="54eb2ea56ff1";</script>
 <script>
 {
 'use strict';
@@ -977,7 +977,7 @@ body:not(.x) .land-only{}
 // ===== 독립 웹사이트용 서버 설정 (Firebase) — 설정값을 넣으면 웹사이트에서 온라인이 켜져요 =====
 const FIREBASE_CONFIG=/*FIREBASE_CONFIG*/null/*END*/;
 // ===== Render 서버 주소 — 예: 'https://mochi.onrender.com' (Render 주소로 열면 비워 둬도 자동으로 연결돼요) =====
-const SERVER_URL=/*SERVER_URL*/''/*END*/;
+const SERVER_URL=/*SERVER_URL*/'https://mochi-g1l3.onrender.com'/*END*/;
 const CFG={PX:2,TILE:32,SPEED:190,DASH_MUL:3.2,DASH_TIME:.16,DASH_CD:1,CHAR_SCALE:1.35,SAVE_KEY:'mochi_party_v1',
  LATEST_URL:'https://claude.ai/artifact/C7pFCTdzAfhk9dvhq3UYYK'};
 const TILE=CFG.TILE;
@@ -1952,7 +1952,7 @@ function renderRank(){const el=$('rkList'),tb=$('rkTabs');if(!el||!tb)return;
  let sb=$('rkSub');if(!sb){sb=document.createElement('div');sb.id='rkSub';tb.after(sb)}sb.innerHTML=(inK?`<div class="rksub">${Object.entries(RANK).filter(([k])=>isK(k)).map(([k,[n]])=>`<button class="pb${k===rankTab?' main':''}" data-rk="${k}">${n.replace(/^카트 · /,'')}</button>`).join('')}</div>`:'');
  for(const b of [...tb.querySelectorAll('[data-rk]'),...sb.querySelectorAll('[data-rk]')])b.onclick=()=>{const k=b.dataset.rk;rankTab=k==='@kart'?(inK?rankTab:'kart1'):k;renderRank()};
  if(0)tb.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{const k=b.dataset.rk;rankTab=k==='@kart'?(inK?rankTab:'kart1'):k;renderRank()});
- if(!wsBase()||NET.mode==='claude'){el.textContent='순위는 Render 게임 링크(mochi-vjh7.onrender.com)에서 볼 수 있어요.';return}
+ if(!wsBase()||NET.mode==='claude'){el.textContent='순위는 Render 게임 링크(mochi-g1l3.onrender.com)에서 볼 수 있어요.';return}
  el.textContent='불러오는 중…';const g=rankTab;
  if(g==='@comp'){rankComp(el);return}
  api('/api/rank?g='+g,null,15000).then(list=>{if(rankTab!==g||!$('rkList'))return;const R=RANK[g];
@@ -6502,7 +6502,7 @@ setInterval(()=>{const el=$('vcTalk');if(!el)return;const L=[...V.peers.keys()].
  const b=$('vcPTT');if(b){b.style.display=V.on&&G.started?'flex':'none';b.style.setProperty('--lv',Math.min(1,V.lvl*3).toFixed(2))}},150);
 function ptt(){const b=$('vcPTT');if(b)b.classList.toggle('on',V.talking)}
 // ---------------- 켜기 · 끄기 ----------------
-async function setOn(v){if(VOICE_OFF){V.on=false;return}if(v&&!ok()){showDialog('음성 채팅','음성 채팅은 로그인하고 Render 사이트(https://mochi-vjh7.onrender.com/)에서 쓸 수 있어요.',[{label:'알겠어요',main:true}]);return}
+async function setOn(v){if(VOICE_OFF){V.on=false;return}if(v&&!ok()){showDialog('음성 채팅','음성 채팅은 로그인하고 Render 사이트(https://mochi-g1l3.onrender.com/)에서 쓸 수 있어요.',[{label:'알겠어요',main:true}]);return}
  V.on=!!v;actx();if(V.on){V.on=true;G.settings.voice=1;try{save()}catch(e){}sendOn();dot();wake();if(await micStart())setTimeout(()=>{if(!V.talking)micRelease()},300)}else{micStop();G.settings.voice=0;try{save()}catch(e){}sendOn();dot()}if(panelKind==='friends')render();
  if(V.on)toast(!V.micErr?'음성 채팅을 켰어요. 🎤 버튼을 누르는 동안 친구에게 들려요':'듣기는 켜졌어요. 말하려면 마이크를 허락해 주세요')}
 // ---------------- 친구 창 ----------------
@@ -6538,7 +6538,7 @@ G.Voice=Voice;
 // =====================================================================
 //  설정 창 · 처음 온 사람 안내 · 서버 깨우는 중 안내 · Claude 아티팩트 버전 안내
 // =====================================================================
-const RENDER_URL=(typeof SERVER_URL==='string'&&SERVER_URL?SERVER_URL.replace(/\/+$/,''):'https://mochi-vjh7.onrender.com')+'/';
+const RENDER_URL=(typeof SERVER_URL==='string'&&SERVER_URL?SERVER_URL.replace(/\/+$/,''):'https://mochi-g1l3.onrender.com')+'/';
 const isRender=()=>NET.mode==='ws';
 
 // ---------------- 설정 ----------------
