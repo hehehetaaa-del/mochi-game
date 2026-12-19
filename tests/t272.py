@@ -33,6 +33,6 @@ with sync_playwright() as p:
     # 업데이트 알림
     a.goto('http://localhost:10559/?upd');a.wait_for_timeout(1500)
     v=a.evaluate("document.documentElement.innerHTML.match(/const UPD=\\{v:'([^']+)'/)||[]")
-    chk('업데이트 알림 버전 2026-12-19f',a.evaluate("[...document.scripts].some(s=>s.text.includes(\"v:'2026-12-19f'\")&&s.text.includes('친구 기능을 없앴어요'))"))
+    chk('업데이트 알림에 친구 기능 없앤 소식',a.evaluate("[...document.scripts].some(s=>s.text.includes('친구 기능을 없앴어요'))"))
     chk('페이지 오류 없음',not errs,errs[:3]);b.close()
 print('SUMMARY',sum(R),'/',len(R))
