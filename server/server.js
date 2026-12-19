@@ -22,7 +22,7 @@ let DB = { users: {}, rec: {}, worlds: {} };
 try { const d = JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')); if (d && d.users) DB = { users: d.users, rec: d.rec || {}, worlds: d.worlds || {}, stats: d.stats || {}, sys: d.sys || {} }; } catch (e) {}
 DB.stats = DB.stats || {};
 let dbDirty = false, ghDirty = false;
-const markDirty = () => { dbDirty = true; ghDirty = true; };
+const markDirty = () => { dbDirty = true; ghDirty = true; NEON.dirty = true; };
 setInterval(() => { if (!dbDirty) return; dbDirty = false; fs.writeFile(DATA_FILE, JSON.stringify(DB), () => {}); }, 5000);
 const cleanStr = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, '').slice(0, n);
 const okId = s => typeof s === 'string' && (/^[가-힣a-z0-9_]{2,10}$/.test(s) && /[가-힣]/.test(s) || /^[a-z0-9_]{4,16}$/.test(s));
@@ -86,6 +86,8 @@ const addFail = ip => { const f = fails.get(ip); if (!f || Date.now() - f.t > 60
 
 // ---- GitHub 보관 (선택) ----
 const GH = { token: process.env.GH_TOKEN || '', repo: process.env.GH_REPO || 'taehui04255750-cloud/mochi', branch: process.env.GH_BRANCH || 'data', sha: null, ready: false };
+// Neon(Postgres) 보관 상태 — 아래 neonLoad/neonSave에서 써요
+const NEON = { url: process.env.DATABASE_URL || '', pool: null, ready: false, dirty: false, busy: false, last: '', tried: false };
 const ghKey = crypto.createHash('sha256').update('mochi-data:' + (process.env.DATA_KEY || GH.token)).digest();
 // 원블록 월드가 커져서 압축해서 보관해요 (Z1: 압축 · 예전 것도 읽어요)
 function ghEnc(obj) { const iv = crypto.randomBytes(12), c = crypto.createCipheriv('aes-256-gcm', ghKey, iv); const b = Buffer.concat([c.update(zlib.gzipSync(Buffer.from(JSON.stringify(obj), 'utf8'), { level: 6 })), c.final()]); return 'Z1:' + Buffer.concat([iv, c.getAuthTag(), b]).toString('base64'); }
@@ -94,6 +96,16 @@ function ghDec(s) { s = String(s).trim(); if (s.startsWith('Z1:')) { const b = B
 async function gh(method, url, body) {
   const r = await fetch('https://api.github.com/repos/' + GH.repo + url, { method, headers: { Authorization: 'Bearer ' + GH.token, Accept: 'application/vnd.github+json', 'User-Agent': 'mochi-server', 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined });
   let d = null; try { d = await r.json(); } catch (e) {} return { ok: r.ok, status: r.status, d };
+}
+// 다른 곳(GitHub · Neon)에서 불러온 데이터를 지금 데이터에 합쳐요 (있는 건 지우지 않아요)
+function mergeIn(d) {
+  if (!d || typeof d !== 'object') return;
+    for (const [id, u] of Object.entries(d.users || {})) if (!DB.users[id]) DB.users[id] = u;
+    for (const [g, R] of Object.entries(d.rec || {})) for (const [id, x] of Object.entries(R)) { const cur = (DB.rec[g] || {})[id]; if (!cur) { (DB.rec[g] || (DB.rec[g] = {}))[id] = x; } else setRec(id, g, x.v, x.x); }
+    for (const [c, w] of Object.entries(d.worlds || {})) if (!DB.worlds[c]) DB.worlds[c] = w;
+    for (const [day, G2] of Object.entries(d.stats || {})) { const cur = DB.stats[day] || (DB.stats[day] = {}); for (const [g, v] of Object.entries(G2 || {})) { const c = cur[g] || (cur[g] = { n: 0, u: [] }); c.n = Math.max(c.n | 0, v.n | 0); for (const k of v.u || []) if (!c.u.includes(k) && c.u.length < 2000) c.u.push(k); } }
+  if (d.sys && !Object.keys(DB.sys || {}).length) DB.sys = d.sys;
+  for (const u of Object.values(DB.users)) gifts(u); resetAll();
 }
 async function ghLoad() {
   if (!GH.token) return;
@@ -109,12 +121,7 @@ async function ghLoad() {
     // 1MB가 넘는 파일은 contents API가 내용을 안 줘요 → blob API로 받아요 (100MB까지)
     let content = r.d.content;
     if (!content || r.d.encoding !== 'base64') { const bl = await gh('GET', '/git/blobs/' + r.d.sha); if (!bl.ok || !bl.d || !bl.d.content) { console.log('GitHub 보관 blob 읽기 실패', bl.status); setTimeout(ghLoad, 60000); return; } content = bl.d.content; }
-    const d = ghDec(Buffer.from(content, 'base64').toString('utf8'));
-    for (const [id, u] of Object.entries(d.users || {})) if (!DB.users[id]) DB.users[id] = u;
-    for (const [g, R] of Object.entries(d.rec || {})) for (const [id, x] of Object.entries(R)) { const cur = (DB.rec[g] || {})[id]; if (!cur) { (DB.rec[g] || (DB.rec[g] = {}))[id] = x; } else setRec(id, g, x.v, x.x); }
-    for (const [c, w] of Object.entries(d.worlds || {})) if (!DB.worlds[c]) DB.worlds[c] = w;
-    for (const [day, G2] of Object.entries(d.stats || {})) { const cur = DB.stats[day] || (DB.stats[day] = {}); for (const [g, v] of Object.entries(G2 || {})) { const c = cur[g] || (cur[g] = { n: 0, u: [] }); c.n += v.n | 0; for (const k of v.u || []) if (!c.u.includes(k) && c.u.length < 2000) c.u.push(k); } }
-    for (const u of Object.values(DB.users)) gifts(u); resetAll();
+    mergeIn(ghDec(Buffer.from(content, 'base64').toString('utf8')));
     GH.ready = true; dbDirty = true; console.log('GitHub 보관: 계정 ' + Object.keys(DB.users).length + '개 불러옴');
   } catch (e) { console.log('GitHub 보관 오류', e.message); setTimeout(ghLoad, 60000); }
 }
@@ -126,8 +133,34 @@ async function ghSave() {
     else { ghDirty = true; if (r.status === 409 || r.status === 422) { const g = await gh('GET', '/contents/data.enc?ref=' + GH.branch); if (g.ok) GH.sha = g.d.sha; } }
   } catch (e) { ghDirty = true; }
 }
-ghLoad(); setInterval(ghSave, 20000);
-process.on('SIGTERM', async () => { try { await ghSave(); } catch (e) {} fs.writeFileSync(DATA_FILE, JSON.stringify(DB)); process.exit(0); });
+setInterval(ghSave, 20000);
+
+// ---- Neon(Postgres) 보관 (DATABASE_URL이 있을 때) ----
+// 데이터 전체를 암호화 · 압축해서 표 한 줄(k='db')에 넣어요. GitHub 보관은 예비로 계속해요.
+async function neonLoad() {
+  if (!NEON.url) return;
+  try {
+    if (!NEON.pool) { let pg; try { pg = require('pg'); } catch (e) { console.log('Neon 보관: pg 패키지가 없어요 (Build Command를 npm install 로 바꿔 주세요)'); NEON.last = 'no-pg'; return; }
+      NEON.pool = new pg.Pool({ connectionString: NEON.url, max: 2, idleTimeoutMillis: 30000, connectionTimeoutMillis: 20000, ssl: /sslmode=disable/.test(NEON.url) ? false : { rejectUnauthorized: false } });
+      NEON.pool.on('error', e => { NEON.last = e.message; }); }
+    await NEON.pool.query('CREATE TABLE IF NOT EXISTS mochi_kv (k text PRIMARY KEY, v text NOT NULL, t timestamptz NOT NULL DEFAULT now())');
+    const r = await NEON.pool.query("SELECT v FROM mochi_kv WHERE k = 'db'");
+    if (r.rows.length) { mergeIn(ghDec(r.rows[0].v)); console.log('Neon 보관: 계정 ' + Object.keys(DB.users).length + '개 불러옴'); }
+    else console.log('Neon 보관: 새로 시작');
+    NEON.ready = true; NEON.dirty = true; dbDirty = true; NEON.last = 'ok';
+  } catch (e) { NEON.last = e.message; console.log('Neon 보관 오류', e.message); setTimeout(neonLoad, 30000); }
+  finally { NEON.tried = true; }
+}
+async function neonSave(force) {
+  if (!NEON.ready || NEON.busy || (!NEON.dirty && !force)) return; NEON.dirty = false; NEON.busy = true;
+  try { await NEON.pool.query("INSERT INTO mochi_kv (k, v, t) VALUES ('db', $1, now()) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v, t = now()", [ghEnc(DB)]); NEON.last = 'ok'; }
+  catch (e) { NEON.dirty = true; NEON.last = e.message; console.log('Neon 저장 오류', e.message); }
+  NEON.busy = false;
+}
+setInterval(neonSave, 10000);
+// Neon을 먼저 읽고(가장 최신), 그다음 GitHub 예비 보관을 합쳐요
+(async () => { await neonLoad(); ghLoad(); })();
+process.on('SIGTERM', async () => { try { await neonSave(true); } catch (e) {} try { await ghSave(); } catch (e) {} fs.writeFileSync(DATA_FILE, JSON.stringify(DB)); process.exit(0); });
 
 function readBody(req, res, cb, max) {
   let body = '';
@@ -709,7 +742,7 @@ const server = http.createServer((req, res) => {
   const u = new URL(req.url, 'http://x');
   const p = decodeURIComponent(u.pathname);
   if (req.method === 'OPTIONS') { cors(res); res.writeHead(204); res.end(); return; }
-  if (p === '/health') { json(res, 200, { ok: true, rooms: rooms.size, conns: conns.size }); return; }
+  if (p === '/health') { json(res, 200, { ok: true, rooms: rooms.size, conns: conns.size, store: { neon: NEON.url ? (NEON.ready ? 'ok' : (NEON.last === 'no-pg' ? 'no-pg' : 'wait')) : 'off', github: GH.token ? (GH.ready ? 'ok' : 'wait') : 'off' } }); return; }
   if (p === '/api/ver') { const e = loadFile('index.html'), m = e && /window\.__build="(\w+)"/.exec(e.data.slice(0, 200000).toString()); res.setHeader('Cache-Control', 'no-store'); json(res, 200, { v: m ? m[1] : '' }); return; }
   if (p.startsWith('/api/')) { api(req, res, p, u); return; }
   // 게임 파일
