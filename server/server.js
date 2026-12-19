@@ -182,7 +182,17 @@ function resetAcc(id, u) { furnRefund(u); skinRefund(id, u); if (u && isAdmin(id
   for (const g of Object.keys(DB.rec || {})) { const b = DB.rec[g]; if (b && typeof b === 'object') for (const k of Object.keys(b)) if (k === id || (b[k] && b[k].id === id)) delete b[k]; }
   markDirty(); console.log('계정 초기화:', id); } }
 function resetAll() { for (const [id, u] of Object.entries(DB.users)) resetAcc(id, u); }
-function gifts(u) { for (const g of GIFTS) if (u && u.nick === g.nick && !u[g.flag]) {
+// 관리자가 정해 준 대로 계정을 한 번만 맞춰 줘요 (새 서버로 옮긴 사람 기록 되살리기)
+// lv: 레벨 · coins: 코인(정확히 이 값) · skin: 갖고 입을 스킨 · tier/p: 경쟁전 랭크와 포인트
+const GRANTS = [{ nick: 'ㅁㄱㅈ', flag: 'gr1', lv: 11, coins: 9760, skin: 'sk_rainbow', tier: 4, p: 710 }];
+function grants(u) { for (const g of GRANTS) if (u && u.nick === g.nick && !u[g.flag]) {
+  if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
+  if (g.tier != null) { const r = rankOf(u); r.t = g.tier; r.p = g.p | 0; r.best = Math.max(r.best | 0, g.tier);
+    u.ach = u.ach || []; for (const a of ACH) if (/^a_(silver|gold|dia|myth|legend|master|pro)$/.test(a.id) && a.f(u) && !u.ach.includes(a.id)) u.ach.push(a.id); }
+  if (g.skin) { u.own = u.own || ['basic']; if (!u.own.includes(g.skin)) u.own.push(g.skin); u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.skin }); }
+  if (g.coins != null) u.coins = g.coins;
+  u[g.flag] = 1; markDirty(); console.log('계정 맞춰 주기', g.nick, g.flag); } }
+function gifts(u) { grants(u); for (const g of GIFTS) if (u && u.nick === g.nick && !u[g.flag]) {
   if (g.coins) u.coins = Math.min(1e7, (u.coins || 0) + g.coins);
   if (g.items) { u.own = u.own || ['basic']; for (const it of g.items) if (!u.own.includes(it)) u.own.push(it); }
   if (g.equip) u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.equip });
