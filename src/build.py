@@ -146,14 +146,6 @@ EXTRA=r'''<style>
 #bDash{right:0!important;bottom:0!important;width:84px!important;height:84px!important;font-size:12px!important}
 #bDash img.px{width:30px;height:30px}
 #bTalk{right:96px!important;bottom:8px!important;width:72px!important;height:72px!important;font-size:13px!important;--fill:linear-gradient(#e7b348 0 50%,#b98420 50%)!important;--ring:#ffe9a6!important}
-#vcPTT{--lv:0;position:fixed;z-index:60;left:calc(10px + var(--sl,0px));top:calc(50% + 34px);width:64px;height:64px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,#ff8fb0 0,#d94a7a 70%);color:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 4px 0 rgba(0,0,0,.35);touch-action:none;user-select:none;-webkit-user-select:none;font:700 9px Galmuri11,system-ui,sans-serif;padding:0}
-#vcPTT span{font-size:22px;line-height:1}#vcPTT small{font-size:8px;white-space:nowrap}
-#vcPTT.on{background:radial-gradient(circle,#7dff8a 0,#2ea84a 70%);transform:scale(1.08);box-shadow:0 0 0 calc(var(--lv)*14px) rgba(125,255,138,.35),0 2px 0 rgba(0,0,0,.35)}
-#vcTalk{position:fixed;z-index:60;left:50%;transform:translateX(-50%);top:calc(112px + var(--st,0px));display:none;background:rgba(20,24,48,.85);color:#c8ffd0;font:700 12px Galmuri11,system-ui,sans-serif;padding:5px 12px;border-radius:12px;pointer-events:none}
-#bFr{position:relative}#bFr b{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;border-radius:8px;background:#ff4a6a;color:#fff;font-size:10px;line-height:16px;text-align:center;padding:0 3px}#bFr b:empty{display:none}#bFr.vcOn span::after{content:' 🎤'}
-.vcst{font-size:11px;margin-top:4px;color:#ffe08a}
-.vcbox{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;margin-bottom:8px}.vcbox small{opacity:.8;font-size:11px}
-.frrow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px;margin:6px 0}.frrow small{opacity:.8;font-size:11px}.frbt{display:flex;gap:6px;margin-left:auto}.frbt .pb{padding:6px 10px;font-size:12px}
 .frd{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:6px}.frd.on{background:#4cd964}
 #bTalk span{font-size:13px!important;color:#2a1c04;text-shadow:none!important}
 .port #bTalk{right:96px!important;bottom:8px!important}
@@ -489,7 +481,7 @@ HTML=r'''<div id="app" class="intitle">
 <div id="hud" class="glass"><div class="nm"><span id="hNick">모찌</span><span class="gold" id="hPlace">모찌 광장</span></div><div class="hcoin" id="hCoin">코인 0</div><div class="hxp"><i id="hXp"></i></div></div>
 <div id="topb"><button class="ib glass" id="bMenu" aria-label="메뉴"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 <div id="menuDrop"></div>
-<div id="netBar"><button class="nb glass" id="bOnline"><i></i><span id="onTxt">연결 중…</span></button><button class="nb glass" id="bChat" aria-label="채팅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>채팅</span></button><button class="nb glass" id="bBook"><span>수첩</span></button><button class="nb glass" id="bFr"><span>친구</span><b id="frDot"></b></button><button class="nb glass" id="bEmo"><span>이모티콘</span></button></div>
+<div id="netBar"><button class="nb glass" id="bOnline"><i></i><span id="onTxt">연결 중…</span></button><button class="nb glass" id="bChat" aria-label="채팅"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><span>채팅</span></button><button class="nb glass" id="bBook"><span>수첩</span></button><button class="nb glass" id="bEmo"><span>이모티콘</span></button></div>
 <div id="notice" class="glass"></div><div id="evBar" class="glass"></div><div id="evBig"></div><div id="emoPop" class="glass"></div>
 <div id="wake" class="glass"><i></i><span>서버를 깨우는 중이에요… 처음엔 30초~1분 걸릴 수 있어요<small></small></span></div>
 <div id="tut"><div id="tutRing"></div><div id="tutBox" class="glass"><small id="tutN"></small><b id="tutT"></b><p id="tutP"></p><div class="btns"><button class="pb" id="tutSkip">안내 끝내기</button><button class="pb main" id="tutNext">다음</button></div></div></div>
@@ -502,7 +494,6 @@ HTML=r'''<div id="app" class="intitle">
 </div>
 <div id="hint" class="glass">이동 WASD·방향키 · 대시 Shift · 들어가기 Space/E · 채팅 Enter · 메뉴 Esc</div>
 <div id="toast"></div>
-<button id="vcPTT" aria-label="누르고 말하기" style="display:none!important"><span>🎤</span><small>누르고 말하기</small></button><div id="vcTalk"></div>
 <div id="c3"><canvas id="c3gl"></canvas><canvas id="c3ov"></canvas>
   <div id="c3Card" class="glass"><div class="row"><b id="c3Wave">첫 웨이브 준비</b><span id="c3Timer"></span></div><div class="bar"><i id="c3Core" class="hp" style="width:100%"></i><span id="c3CoreT"></span></div><button class="pb main" id="c3Skip">바로 시작 ▶</button></div>
   <div id="c3Info"></div>
@@ -582,7 +573,7 @@ HTML=r'''<div id="app" class="intitle">
   </div>
 </div>
 </div>'''
-head=open('head.js').read();lib=open('lib.js').read();main=open('main.js').read()+open('vox.js').read()+open('music.js').read()+open('kart.js').read()+open('tag.js').read()+open('jump.js').read()+open('rhythm.js').read()+open('balloon.js').read()+open('lobby.js').read()+open('duel.js').read()+open('wall.js').read()+open('comp.js').read()+open('vs.js').read()+open('pass.js').read()+open('tetris.js').read()+open('hide.js').read()+open('word.js').read()+open('bg1.js').read()+open('bg2.js').read()+open('bg3.js').read()+open('bg4.js').read()+open('bgai.js').read()+open('bgpr.js').read()+open('bg5.js').read()+open('bg7.js').read()+open('bg6.js').read()+open('social.js').read()+open('voice.js').read()+open('setup.js').read()+open('oneblock.js').read().replace('/*@OBX_DATA@*/',open('obx_data.js').read()).replace('/*@OBX_LOGIC@*/',open('obx_logic.js').read()+open('obx_more.js').read()+open('obx_red.js').read()+open('obx_world.js').read()+open('obx_ice.js').read()+open('obx_vil.js').read())
+head=open('head.js').read();lib=open('lib.js').read();main=open('main.js').read()+open('vox.js').read()+open('music.js').read()+open('kart.js').read()+open('tag.js').read()+open('jump.js').read()+open('rhythm.js').read()+open('balloon.js').read()+open('lobby.js').read()+open('duel.js').read()+open('wall.js').read()+open('comp.js').read()+open('vs.js').read()+open('pass.js').read()+open('tetris.js').read()+open('hide.js').read()+open('word.js').read()+open('bg1.js').read()+open('bg2.js').read()+open('bg3.js').read()+open('bg4.js').read()+open('bgai.js').read()+open('bgpr.js').read()+open('bg5.js').read()+open('bg7.js').read()+open('bg6.js').read()+open('social.js').read()+open('setup.js').read()+open('oneblock.js').read().replace('/*@OBX_DATA@*/',open('obx_data.js').read()).replace('/*@OBX_LOGIC@*/',open('obx_logic.js').read()+open('obx_more.js').read()+open('obx_red.js').read()+open('obx_world.js').read()+open('obx_ice.js').read()+open('obx_vil.js').read())
 # convert static svg icons to pixel at start
 main+="\ndocument.querySelectorAll('#topb svg,#bDash svg,#netBar svg').forEach(e=>{e.outerHTML=pxIcon(e.outerHTML,e.closest('#bDash')?18:16)});\n"
 import hashlib as _h

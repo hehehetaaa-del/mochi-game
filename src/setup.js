@@ -142,7 +142,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-19e',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-19f',title:'새 소식이 있어요!',items:[
+ ['친구 기능을 없앴어요','위쪽 「친구」 버튼과 친구 신청 · 친구 목록을 없앴어요. 같이 하기 · 관전하기 · 선물 보내기 · 친구 고스트는 닉네임으로 그대로 할 수 있어요.'],
  ['설정: 화면 방향 바꾸기','설정의 「지도」 버튼 자리에 「화면 방향」 버튼이 생겼어요. 누를 때마다 자동 → 가로 → 세로로 바뀌어요. 폰을 세워 들고도 가로 화면으로 할 수 있어요.'],
  ['음성 채팅을 없앴어요','잘 쓰지 않는 음성 채팅 기능을 없앴어요. 친구 신청 · 친구 목록은 그대로 쓸 수 있어요.'],
  ['원블록: 아이스 섬이 마을 반대쪽으로','아이스 섬이 원블록에서 100칸 거리, 마을과 정반대쪽으로 옮겨졌어요. 원블록에서 뒤를 돌아보면 보여요! (월드가 통째로 옮겨져도 지은 것 · 상자 · 침대는 그대로예요)'],

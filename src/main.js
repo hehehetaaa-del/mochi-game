@@ -156,7 +156,7 @@ function render(){const m=G.map,W=m.pw,H=m.ph,PX=G.cpx||1,Z=Math.max(1,VW/W,VH/H
   const me=G.soc.me;const up=nameStack(P.x,P.y+4,me&&me.rank&&me.rank.games>0?me.rank.t:-1,G.settings.nick||'나',me&&me.tt,me&&me.lv,'rgba(58,42,12,.94)','#ffe7a6',G.settings.top,P.y-44-(mszOf()-1)*58);if(P.bubble)G.labels.push(['bubble',P.x,P.y-62-up-(mszOf()-1)*58,P.bubble.text]);if(P.emo){const k=(performance.now()-P.emo.t0)/3000;if(k<1)G.labels.push(['emo',P.x,P.y-66-up-(mszOf()-1)*58,P.emo.id,k])}}});
  if(G.soc.ev)ents.push({y:-1e9,d:()=>G.soc.draw(ctx)});
  ents.sort((a,b)=>a.y-b.y).forEach(e=>e.d());beamDraw(ctx);
- if(G.Voice){const V=G.Voice,mic=(x,y)=>{ctx.save();ctx.globalAlpha=1;ctx.fillStyle='rgba(30,160,70,.92)';ctx.beginPath();ctx.arc(x,y-5,10,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('🎤',x,y-4);ctx.restore()};for(const r of NET.remotes.values())if(r.sc===G.mapId&&V.talking(r.nick))mic(r.x+22*(r.ms||1),r.y-34*(r.ms||1));if(V.state.talking)mic(P.x+22*mszOf(),P.y-34*mszOf())}skpDraw(ctx,SKP.plaza);
+ skpDraw(ctx,SKP.plaza);
  for(const f of fx){const k=Math.min(1,f.t/f.life);
   if(f.k==='ghost'){ctx.globalAlpha=(1-k)*.32;ctx.fillStyle='#bfe9ff';ell(f.x,f.y-21,20,18);ctx.fill()}
   else if(f.k==='ring'){ctx.globalAlpha=1-k;ctx.strokeStyle=f.col;ctx.lineWidth=3;ell(f.x,f.y,f.r*(.4+.6*k),f.r*(.4+.6*k)*.6);ctx.stroke()}}
@@ -348,7 +348,7 @@ function wsNet(base){const url=base.replace(/^http/,'ws')+'/ws',TAB=Math.random(
   G.wsTx=tx;
   ws.onopen=()=>{wait=1000;G.emit('wsstate',true);setTimeout(()=>G.updCheck&&G.updCheck(),1500);for(const r of rooms.values())r._join();setOn(true)};
   ws.onclose=()=>{ws=null;setOn(false);G.emit('wsstate',false);setTimeout(open,wait);wait=Math.min(wait*1.6,10000)};ws.onerror=()=>{};
-  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.t==='sys'){G.emit('sys',m);return}if(m.t==='fr'||m.t==='va'||m.t==='vd'||m.t==='ve'||m.t==='vk'){G.emit('vmsg',m);return}const r=rooms.get(m.r);if(r)r._msg(m)}}
+  ws.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch(x){return}if(m.t==='sys'){G.emit('sys',m);return}const r=rooms.get(m.r);if(r)r._msg(m)}}
  function mkRoom(name,isRoot){const id=++rid,peers=new Map(),subs=new Set();let pres={},ready=null;
   const meP=()=>({peer:TAB,by:NET.uid,isMe:true,sameTab:true,kind:'viewer',guest:false,presence:pres,updatedAt:Date.now()});
   const mk=(k,by,v)=>({peer:k,by:by||k,isMe:by===NET.uid,sameTab:false,kind:'viewer',guest:false,presence:v||{},updatedAt:Date.now()});
