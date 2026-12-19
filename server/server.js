@@ -105,7 +105,7 @@ function mergeIn(d) {
     for (const [c, w] of Object.entries(d.worlds || {})) if (!DB.worlds[c]) DB.worlds[c] = w;
     for (const [day, G2] of Object.entries(d.stats || {})) { const cur = DB.stats[day] || (DB.stats[day] = {}); for (const [g, v] of Object.entries(G2 || {})) { const c = cur[g] || (cur[g] = { n: 0, u: [] }); c.n = Math.max(c.n | 0, v.n | 0); for (const k of v.u || []) if (!c.u.includes(k) && c.u.length < 2000) c.u.push(k); } }
   if (d.sys && !Object.keys(DB.sys || {}).length) DB.sys = d.sys;
-  for (const u of Object.values(DB.users)) gifts(u); resetAll();
+  for (const [id, u] of Object.entries(DB.users)) gifts(u, id); resetAll();
 }
 async function ghLoad() {
   if (!GH.token) return;
@@ -187,13 +187,21 @@ function resetAll() { for (const [id, u] of Object.entries(DB.users)) resetAcc(i
 // addCoins: 지금 코인에 더해 줘요 · msg: 받은 사람의 알림함에 남길 말
 const GRANTS = [{ nick: 'ㅁㄱㅈ', flag: 'gr1', lv: 11, coins: 9760, skin: 'sk_rainbow', tier: 4, p: 710 },
   { nick: 'ㄱㅅㅇ', flag: 'gr2', tier: 4, p: 0, addCoins: 7050, msg: '관리자가 경쟁전 신화 랭크와 코인 7050개를 줬어요' },
-  { nick: 'ㅎㅇㅇ', flag: 'gr3', lv: 16, tier: 6, addP: 2600, addCoins: 11000, msg: '관리자가 경쟁전 마스터 랭크 +2600점 · 레벨 16 · 코인 11000개를 줬어요' }];
-function grants(u) { for (const g of GRANTS) if (u && u.nick === g.nick && !u[g.flag]) {
+  { nick: 'ㅎㅇㅇ', flag: 'gr3', lv: 16, tier: 6, addP: 2600, addCoins: 11000, msg: '관리자가 경쟁전 마스터 랭크 +2600점 · 레벨 16 · 코인 11000개를 줬어요' },
+  // 아이디 정성윤 · 옛 서버 계정 복구: 패스 끝까지(무료 줄) · 과일 모찌 전부 · 눈꽃 · 불꽃 · 무지개(3단계 진화, 장착) · 마스터 · 원블록 7일차(SEED_RECS)
+  { nick: '정성윤석열', id: '정성윤', flag: 'gr4', lv: 13, coins: 9000, tier: 6, p: 0, skin: 'sk_rainbow', skx: { sk_rainbow: 1200 }, passFree: 1,
+    own: ['sk_tangerine', 'sk_strawberry', 'sk_peach', 'sk_lemon', 'sk_blueberry', 'sk_grape', 'sk_pineapple', 'sk_watermelon', 'sk_melon', 'sk_snow', 'sk_fire', 'sk_rainbow'],
+    msg: '옛 서버 계정을 복구했어요: 코인 9000 · 레벨 13 · 시즌 패스 끝까지 · 과일 · 눈꽃 · 불꽃 · 무지개 모찌(3단계) · 경쟁전 마스터 · 원블록 7일차' }];
+function grants(u, uid) { for (const g of GRANTS) if (u && u.nick === g.nick && (!g.id || uid === g.id) && !u[g.flag]) {
   if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
-  if (g.tier != null) { const r = rankOf(u), was = r.t; r.t = g.tier; r.p = g.addP ? Math.min(TIERS[g.tier].need ? TIERS[g.tier].need - 1 : 1e6, (was === g.tier ? r.p | 0 : 0) + g.addP) : g.p | 0; r.best = Math.max(r.best | 0, g.tier);
+  if (g.tier != null) { const r = rankOf(u), was = r.t; r.t = g.tier; r.p = g.addP ? Math.min(TIERS[g.tier].need ? TIERS[g.tier].need - 1 : 1e6, (was === g.tier ? r.p | 0 : 0) + g.addP) : g.p | 0; r.best = Math.max(r.best | 0, g.tier); r.gr = 1; // 판수가 0이어도 순위표에 나와요
     u.ach = u.ach || []; for (const a of ACH) if (/^a_(silver|gold|dia|myth|legend|master|pro)$/.test(a.id) && a.f(u) && !u.ach.includes(a.id)) u.ach.push(a.id); }
   if (g.skin) { u.own = u.own || ['basic']; if (!u.own.includes(g.skin)) u.own.push(g.skin); u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.skin }); }
-  if (g.coins != null) u.coins = g.coins;
+  if (g.own) { u.own = u.own || ['basic']; for (const it of g.own) if (!u.own.includes(it)) u.own.push(it); }
+  if (g.skx) { u.skx = u.skx || {}; for (const [k, v] of Object.entries(g.skx)) u.skx[k] = Math.max(u.skx[k] || 0, v); }
+  if (g.passFree && seasonNo() === 1) { const s = 1, T = passTable(s); if (!u.ps || u.ps.s !== s) u.ps = { s, xp: 0, f: [], p: [], pr: 0 }; u.ps.xp = PASS_MAX * PASS_XP; u.own = u.own || ['basic'];
+    for (let lv = 1; lv <= PASS_MAX; lv++) if (!u.ps.f.includes(lv)) { u.ps.f.push(lv); const o = T[lv - 1][0]; for (const key of ['sk', 'tr']) if (o[key] && !u.own.includes(o[key])) u.own.push(o[key]); if (o.tt) { u.ptt = u.ptt || []; if (!u.ptt.includes(o.tt)) u.ptt.push(o.tt); } } }
+  if (g.coins != null) { u.coins = g.coins; u.ach = u.ach || []; for (const a of ACH) if (!u.ach.includes(a.id) && a.f(u)) u.ach.push(a.id); chalCheck(u, null); } // 복구: 이미 이룬 업적은 코인 없이 달성으로
   if (g.addCoins) u.coins = Math.min(1e7, (u.coins || 0) + g.addCoins);
   if (g.msg) inbox(u, { f: '관리자', k: 'msg', m: g.msg });
   u[g.flag] = 1; markDirty(); console.log('계정 맞춰 주기', g.nick, g.flag); } }
@@ -201,7 +209,7 @@ function grants(u) { for (const g of GRANTS) if (u && u.nick === g.nick && !u[g.
 const SD200_END = Date.parse('2026-12-27T00:00:00+09:00');
 function sd200(u) { if (!u || u.sd200 || !((u.created || 0) < SD200_END)) return; sdAdd(u, 200, false); u.sd200 = 1;
   inbox(u, { f: '모찌 광장', k: 'msg', m: '별가루 200개 선물을 받았어요! (12월 26일까지 가입한 모든 모찌에게)' }); markDirty(); }
-function gifts(u) { grants(u); sd200(u); for (const g of GIFTS) if (u && u.nick === g.nick && !u[g.flag]) {
+function gifts(u, uid) { grants(u, uid); sd200(u); for (const g of GIFTS) if (u && u.nick === g.nick && !u[g.flag]) {
   if (g.coins) u.coins = Math.min(1e7, (u.coins || 0) + g.coins);
   if (g.items) { u.own = u.own || ['basic']; for (const it of g.items) if (!u.own.includes(it)) u.own.push(it); }
   if (g.equip) u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.equip });
@@ -212,7 +220,9 @@ const ADMIN_IDS = ['이태희'];
 const isAdmin = id => ADMIN_IDS.includes(id);
 // 관리자는 코인이 무한이에요: 요청할 때마다 가득 채워요
 const INF_COINS = 9999999;
-function admFill(id, u) { if (u && isAdmin(id) && (u.coins || 0) < INF_COINS) { u.coins = INF_COINS; markDirty(); } }
+function admFill(id, u) { if (u && isAdmin(id) && (u.coins || 0) < INF_COINS) { u.coins = INF_COINS; markDirty(); }
+  // 관리자는 모든 스킨을 가져요 (사진 모찌는 사진을 올려야 해서 빼요 · 새 스킨이 생기면 저절로 들어가요)
+  if (u && isAdmin(id)) { u.own = u.own || ['basic']; let add = 0; for (const k of Object.keys(SK_TIER)) if (!u.own.includes(k)) { u.own.push(k); add++; } if (add) markDirty(); } }
 DB.sys = DB.sys || {};
 const kstDay = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 function lvOf(xp) { xp = Math.max(0, xp | 0); let L = 1, need = 100; while (xp >= need && L < 99) { xp -= need; L++; need = 100 + (L - 1) * 40; } return { lv: L, cur: xp, need }; }
@@ -330,7 +340,8 @@ function compScore(T, g, r) {
 const compLoss = T => -Math.round(TIERS[T].G * .4 * TIERS[T].L);
 setInterval(() => { try { compSeasonTick(); } catch (e) {} }, 60000);
 // 경쟁전에서 세운 기록을 순위표에 넣어 줘요 (경쟁전 기록이 순위표에 안 들어가던 때의 기록)
-const SEED_RECS = [{ nick: 'ㄱㅅㅇ', g: 'jump', v: 22.8, k: 'gso-jump-228' }, { nick: 'ㄱㅅㅇ', g: 'jump', v: 22.8, k: 'gso-jump-228b' }];
+const SEED_RECS = [{ nick: 'ㄱㅅㅇ', g: 'jump', v: 22.8, k: 'gso-jump-228' }, { nick: 'ㄱㅅㅇ', g: 'jump', v: 22.8, k: 'gso-jump-228b' },
+  { nick: '정성윤석열', g: 'oneblock', v: 7, k: 'jsy-ob-7' }];
 function seedRecs() { if (GH.token && !GH.ready) return; DB.sys = DB.sys || {}; DB.sys.seed = DB.sys.seed || {};
   for (const r of SEED_RECS) { if (DB.sys.seed[r.k]) continue; const id = idOfNick(r.nick); if (!id) continue; setRec(id, r.g, r.v, ''); DB.sys.seed[r.k] = 1; markDirty(); console.log('기록 넣음', r.nick, r.g, r.v); } }
 setInterval(() => { try { seedRecs(); } catch (e) {} }, 15000);
@@ -504,11 +515,11 @@ function adminCmd(id, u, d, res) {
     json(res, 200, { ok: true, msg: `${v.nick}님에게 경험치 ${n}을(를) 보냈어요 (Lv.${before}${after > before ? ' → Lv.' + after : ''})` }); return; }
   json(res, 400, { error: '모르는 명령어예요' });
 }
-function auth(d) { const id = normId(d.id), u = DB.users[id]; if (u && eqHex(String(d.key || ''), u.hash)) { resetAcc(id, u); gifts(u); admFill(id, u); lvBonus(u, null); return [id, u]; } return null; }
+function auth(d) { const id = normId(d.id), u = DB.users[id]; if (u && eqHex(String(d.key || ''), u.hash)) { resetAcc(id, u); gifts(u, id); admFill(id, u); lvBonus(u, null); return [id, u]; } return null; }
 function api(req, res, p, u) {
   const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
   if (req.method === 'GET') {
-    if (p === '/api/comp/top') { const cs = seasonNo(), L = Object.values(DB.users).filter(v => v.rank && v.rank.n > 0 && (v.rank.s == null || v.rank.s === cs)).map(v => ({ nick: v.nick, t: v.rank.t, p: v.rank.p, n: TIERS[v.rank.t].n })).sort((a, b) => b.t - a.t || b.p - a.p).slice(0, 10); json(res, 200, L); return; }
+    if (p === '/api/comp/top') { const cs = seasonNo(), L = Object.values(DB.users).filter(v => v.rank && (v.rank.n > 0 || v.rank.gr || GRANTS.some(g => g.tier != null && v[g.flag] && v.nick === g.nick)) && (v.rank.s == null || v.rank.s === cs)).map(v => ({ nick: v.nick, t: v.rank.t, p: v.rank.p, n: TIERS[v.rank.t].n })).sort((a, b) => b.t - a.t || b.p - a.p).slice(0, 10); json(res, 200, L); return; }
     if (p === '/api/photo') { const k = String(u.searchParams.get('k') || ''); const v = /^[0-9a-f]{10}$/.test(k) && Object.values(DB.users).find(v => v.photo && v.photo.k === k); if (!v) { json(res, 404, { error: 'none' }); return; } json(res, 200, { img: v.photo.img }); return; }
     if (p === '/api/rank') {
       const g = u.searchParams.get('g');
@@ -553,7 +564,7 @@ function api(req, res, p, u) {
       const id = normId(d.id), x = DB.users[id];
       if (!x) { addFail(ip); json(res, 401, { error: 'noid' }); return; }
       if (!eqHex(hashPw(d.pw, x.salt), x.hash)) { addFail(ip); json(res, 401, { error: 'badpw' }); return; }
-      x.lastSeen = Date.now(); resetAcc(id, x); gifts(x); admFill(id, x); lvBonus(x, null); markDirty(); json(res, 200, pub(id, x)); return;
+      x.lastSeen = Date.now(); resetAcc(id, x); gifts(x, id); admFill(id, x); lvBonus(x, null); markDirty(); json(res, 200, pub(id, x)); return;
     }
     if (p === '/api/restore') { // 이 기기에 저장된 계정으로 다시 확인 (서버가 지워졌으면 되살려요)
       const id = normId(d.id), x = DB.users[id];
