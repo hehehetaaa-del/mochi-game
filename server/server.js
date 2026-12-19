@@ -186,10 +186,11 @@ function resetAll() { for (const [id, u] of Object.entries(DB.users)) resetAcc(i
 // lv: 레벨 · coins: 코인(정확히 이 값) · skin: 갖고 입을 스킨 · tier/p: 경쟁전 랭크와 포인트
 // addCoins: 지금 코인에 더해 줘요 · msg: 받은 사람의 알림함에 남길 말
 const GRANTS = [{ nick: 'ㅁㄱㅈ', flag: 'gr1', lv: 11, coins: 9760, skin: 'sk_rainbow', tier: 4, p: 710 },
-  { nick: 'ㄱㅅㅇ', flag: 'gr2', tier: 4, p: 0, addCoins: 7050, msg: '관리자가 경쟁전 신화 랭크와 코인 7050개를 줬어요' }];
+  { nick: 'ㄱㅅㅇ', flag: 'gr2', tier: 4, p: 0, addCoins: 7050, msg: '관리자가 경쟁전 신화 랭크와 코인 7050개를 줬어요' },
+  { nick: 'ㅎㅇㅇ', flag: 'gr3', lv: 16, tier: 6, addP: 2600, addCoins: 11000, msg: '관리자가 경쟁전 마스터 랭크 +2600점 · 레벨 16 · 코인 11000개를 줬어요' }];
 function grants(u) { for (const g of GRANTS) if (u && u.nick === g.nick && !u[g.flag]) {
   if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
-  if (g.tier != null) { const r = rankOf(u); r.t = g.tier; r.p = g.p | 0; r.best = Math.max(r.best | 0, g.tier);
+  if (g.tier != null) { const r = rankOf(u), was = r.t; r.t = g.tier; r.p = g.addP ? Math.min(TIERS[g.tier].need ? TIERS[g.tier].need - 1 : 1e6, (was === g.tier ? r.p | 0 : 0) + g.addP) : g.p | 0; r.best = Math.max(r.best | 0, g.tier);
     u.ach = u.ach || []; for (const a of ACH) if (/^a_(silver|gold|dia|myth|legend|master|pro)$/.test(a.id) && a.f(u) && !u.ach.includes(a.id)) u.ach.push(a.id); }
   if (g.skin) { u.own = u.own || ['basic']; if (!u.own.includes(g.skin)) u.own.push(g.skin); u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.skin }); }
   if (g.coins != null) u.coins = g.coins;
