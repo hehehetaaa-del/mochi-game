@@ -140,24 +140,26 @@ function iceLoot(t,x,y,z){const r=n=>Math.floor(Math.random()*(n+1));
 // ================= 보스방 (차원 b) =================
 DIMS.push('b');
 const BR={x0:12,x1:51,z0:12,z1:51,fy:20,cy:36};
-function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x;
- for(let x=BR.x0-1;x<=BR.x1+1;x++)for(let z=BR.z0-1;z<=BR.z1+1;z++)for(let y=BR.fy;y<=BR.cy+1;y++){const wall=x<BR.x0||x>BR.x1||z<BR.z0||z>BR.z1,fl=y===BR.fy,ce=y===BR.cy+1;if(wall||fl||ce){const lit=(ce&&(x%4===2)&&(z%4===2))||(wall&&!fl&&!ce&&(y===BR.fy+4||y===BR.fy+10)&&((x+z)%5===0));w[I(x,y,z)]=lit?B.PRIMAL_ICE_LIT:B.PRIMAL_ICE}}
+function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x,FIRE=S.bossK==='fire',PB=FIRE?B.PRIMAL_BASALT:B.PRIMAL_ICE,PL2=FIRE?B.PRIMAL_BASALT_LIT:B.PRIMAL_ICE_LIT;
+ for(let x=BR.x0-1;x<=BR.x1+1;x++)for(let z=BR.z0-1;z<=BR.z1+1;z++)for(let y=BR.fy;y<=BR.cy+1;y++){const wall=x<BR.x0||x>BR.x1||z<BR.z0||z>BR.z1,fl=y===BR.fy,ce=y===BR.cy+1;if(wall||fl||ce){const lit=(ce&&(x%4===2)&&(z%4===2))||(wall&&!fl&&!ce&&(y===BR.fy+4||y===BR.fy+10)&&((x+z)%5===0));w[I(x,y,z)]=lit?PL2:PB}}
  // 숨을 수 있는 기둥 4개
- for(const [px,pz] of [[22,22],[41,22],[22,41],[41,41]])for(let y=BR.fy+1;y<=BR.fy+7;y++)for(let a=0;a<2;a++)for(let c=0;c<2;c++)w[I(px+a,y,pz+c)]=y===BR.fy+7?B.PRIMAL_ICE_LIT:B.PRIMAL_ICE;
+ for(const [px,pz] of [[22,22],[41,22],[22,41],[41,41]])for(let y=BR.fy+1;y<=BR.fy+7;y++)for(let a=0;a<2;a++)for(let c=0;c<2;c++)w[I(px+a,y,pz+c)]=y===BR.fy+7?PL2:PB;
  return w}
 // 보스방은 하나예요: 같이 하기에서는 방장이 먼저 들어가서 방을 열고, 포탈을 탄 사람은 모두 같은 방에서 같이 싸워요
-function enterBoss(){if(MP.on&&!MP.host){if(MP.mdim!=='b'){toast('방장이 먼저 보스방에 들어가야 같이 싸울 수 있어요');return}
-  if(!S.worlds.b)S.worlds.b=genBoss();S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner('아이스 엘프들의 왕','같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
+const BOSS_N={ice:'아이스 엘프들의 왕',fire:'화염 거인'};
+function enterBoss(kind){kind=kind==='fire'?'fire':'ice';if(MP.on&&!MP.host){if(MP.mdim!=='b'){toast('방장이 먼저 보스방에 들어가야 같이 싸울 수 있어요');return}
+  S.bossK=MP.bk||kind;if(!S.worlds.b||S.bossKW!==S.bossK){S.worlds.b=genBoss();S.bossKW=S.bossK}S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner(BOSS_N[S.bossK],'같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
  if(S.dim==='b')return;
- S.worlds.b=genBoss();if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
- switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;const k=newMob('ice_king',32.5,BR.fy+1,46.5);k.keep=1;k.yaw=Math.PI;k.spT=3;k.p1=2;S.mobs=[k];
- S.bossT0=S.t;$('ob').classList.add('boss');banner('아이스 엘프들의 왕','대시로 굴러서 피해요! (대시 버튼 · X 키)');
+ S.bossK=kind;S.worlds.b=genBoss();S.bossKW=kind;if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
+ switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;const k=newMob(kind==='fire'?'fire_giant':'ice_king',32.5,BR.fy+1,46.5);k.keep=1;k.yaw=Math.PI;k.spT=3;k.p1=2;S.mobs=[k];
+ S.bossT0=S.t;$('ob').classList.add('boss');banner(BOSS_N[kind],'대시로 굴러서 피해요! (대시 버튼 · X 키)');
  setTimeout(()=>{if(!running||S.dim!=='b')return;if(fp)showDialog('3인칭을 추천해요','보스의 공격 범위가 잘 보이도록 3인칭 시점으로 싸우는 걸 추천해요!',[{label:'3인칭으로 바꾸기',main:true,fn:()=>{if(fp)$('obView').click()}},{label:'이대로 할래요'}]);else toast('보스방에서는 3인칭이 좋아요! 바닥에 나타나는 공격 표시를 피하세요')},700)}
-function leaveBoss(silent){$('ob').classList.remove('boss');revertSlick();S.bfx=[];S.bfxv=[];if(!silent&&S.dim==='b'){switchDim('o',[ICX+.5,ITOP+1,ICZ+5.5])}}
-function revertSlick(){if(!S.slicks||!S.worlds.b)return;const keep=world;for(const [x,y,z] of S.slicks)if(S.dim==='b')ed(x,y,z,B.PRIMAL_ICE);else S.worlds.b[(y*64+z)*64+x]=B.PRIMAL_ICE;S.slicks=[]}
+function leaveBoss(silent){$('ob').classList.remove('boss');revertSlick();S.bfx=[];S.bfxv=[];if(!silent&&S.dim==='b'){switchDim('o',bossHome())}}
+function bossHome(){return S.bossK==='fire'?[FCX+.5,FTOP+VOLH-2,FCZ+3.5]:[ICX+.5,ITOP+1,ICZ+5.5]}
+function revertSlick(){if(!S.slicks||!S.worlds.b)return;for(const [x,y,z,o] of S.slicks){const b=o||B.PRIMAL_ICE;if(S.dim==='b')ed(x,y,z,b);else S.worlds.b[(y*64+z)*64+x]=b}S.slicks=[]}
 // 포탈 밟기: 섬 가운데 → 보스방 · 보스를 잡은 뒤 생기는 포탈 → 섬
-function iceGate(dt){const b=getB(Math.floor(PL.x),Math.floor(PL.y+.3),Math.floor(PL.z));if(b!==B.ICE_PORTAL){S.iceGT=0;S.iceLock=false;return false}if(S.iceLock)return true;S.iceGT=(S.iceGT||0)+dt;
- if(S.iceGT>(creative()?.2:.9)){S.iceGT=0;S.iceLock=true;if(S.dim==='o')enterBoss();else if(S.dim==='b'){leaveBoss();toast('아이스 섬으로 돌아왔어요')}}return true}
+function iceGate(dt){const b=getB(Math.floor(PL.x),Math.floor(PL.y+.3),Math.floor(PL.z));if(b!==B.ICE_PORTAL&&b!==B.FIRE_PORTAL){S.iceGT=0;S.iceLock=false;return false}if(S.iceLock)return true;S.iceGT=(S.iceGT||0)+dt;
+ if(S.iceGT>(creative()?.2:.9)){S.iceGT=0;S.iceLock=true;if(S.dim==='o')enterBoss(b===B.FIRE_PORTAL?'fire':'ice');else if(S.dim==='b'){leaveBoss();toast(S.bossK==='fire'?'파이어 섬으로 돌아왔어요':'아이스 섬으로 돌아왔어요')}}return true}
 // ---- 보스 패턴 ----
 // 1: 얼음 화살 (날아갈 길을 보여 주고 3초 뒤에 쏴요) · 계속
 // 2: 얼음창 던지기 (3×3 범위를 보여 주고 2초 뒤에 떨어져요 · 그 자리에 미끄러운 얼음이 생겨요)
@@ -186,7 +188,7 @@ function bfxStep(dt){if(S.dim!=='b'||!S.bfx)return;for(const f of S.bfx){f.t-=dt
  // 미끄러운 얼음 위에 있으면 이동이 미끄러워요 (playerStep에서 처리)
 }
 const onFloor=()=>PL.y<BR.fy+3.2;
-function bfxFire(f){const k=KING();
+function bfxFire(f){if(f.k[0]==='f'){fireBfx(f);return}const k=KING();
  if(f.k==='line'){if(!MP.on||MP.host){const o=k||{x:f.x,z:f.z,y:BR.fy+1},sx=k?k.x:f.x,sz=k?k.z:f.z;shootArrow({x:sx+Math.sin(f.a)*1.2,y:BR.fy+2.1,z:sz+Math.cos(f.a)*1.2,vx:Math.sin(f.a)*34,vy:-.35,vz:Math.cos(f.a)*34,own:'m',dmg:[0,5,6][DIFF_I()]||5,kb:1.5,ice:1,ng:1,big:1,src:'ice_king'})}snd('bow')}
  else if(f.k==='sq'){S.bfxv.push({k:'spear',x:f.x,y:BR.fy+9,z:f.z,vx:0,vy:-30,vz:0,t:0,life:.28});setTimeout(()=>{if(!S||S.dim!=='b')return;S.shake=.35;snd('boom',null,f.x,BR.fy+1,f.z);
    for(let i=0;i<24;i++)S.parts.push({x:f.x,y:BR.fy+1.2,z:f.z,vx:(Math.random()-.5)*7,vy:Math.random()*4,vz:(Math.random()-.5)*7,t:0,c:i%2?'#bff0ff':'#ffffff'});
@@ -205,12 +207,12 @@ const ringMesh=v=>{const bx=G.Vox.box;for(let i=0;i<20;i++){const a=i/20*6.283,x
 const dotFill=v=>{const bx=G.Vox.box;bx(v,-1.1,0,-1.1,1.1,.02,1.1,TG_FILL)};
 const SPEAR_MESH=v=>{const bx=G.Vox.box;bx(v,-.08,0,-.08,.08,3.2,.08,'#bff0ff');bx(v,-.18,-.4,-.18,.18,0,.18,'#e8fbff');bx(v,-.08,-.8,-.08,.08,-.4,.08,'#ffffff')};
 const SHARD_MESH=v=>{const bx=G.Vox.box;bx(v,-.18,0,-.18,.18,.7,.18,'#bff0ff');bx(v,-.1,-.3,-.1,.1,0,.1,'#e8fbff');bx(v,-.05,.7,-.05,.05,.9,.05,'#ffffff')};
-function iceMeshes(ml){if(S.dim!=='b')return;const now=performance.now()/1000;
- for(const f of S.bfx||[]){if(f.done)continue;const p=1-Math.max(0,f.t)/f.t0,blink=f.t<1.2?Math.floor(now*(f.t<.5?16:9))%2:Math.floor(now*3)%2,tint=blink?[1,1,.7,.55]:null;
+function iceMeshes(ml){if(S.dim!=='b')return;const now=performance.now()/1000;fireMeshes(ml,now);
+ for(const f of S.bfx||[]){if(f.done||f.k[0]==='f')continue;const p=1-Math.max(0,f.t)/f.t0,blink=f.t<1.2?Math.floor(now*(f.t<.5?16:9))%2:Math.floor(now*3)%2,tint=blink?[1,1,.7,.55]:null;
   if(f.k==='line'){const k=KING(),x=k?k.x:f.x,z=k?k.z:f.z;ml.push({key:'tgl42',make:lineMesh(42),x,y:f.y+.02,z,yaw:f.a,tint,lit:1,glow:1})}
   else if(f.k==='sq'){ml.push({key:'tgsq',make:sqMesh,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'tgsqf',make:sqFill,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}
   else if(f.k==='dot'){ml.push({key:'tgring',make:ringMesh,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'tgdot',make:dotFill,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}}
- for(const v of S.bfxv||[])ml.push({key:v.k==='spear'?'ispear':'ishard',make:v.k==='spear'?SPEAR_MESH:SHARD_MESH,x:v.x,y:v.y,z:v.z,yaw:now*3,lit:1,glow:1})}
+ for(const v of S.bfxv||[])if(v.k==='spear'||v.k==='shard')ml.push({key:v.k==='spear'?'ispear':'ishard',make:v.k==='spear'?SPEAR_MESH:SHARD_MESH,x:v.x,y:v.y,z:v.z,yaw:now*3,lit:1,glow:1})}
 // ---- 대시: 옆으로 데굴! (보스방에서만) ----
 function doDash(){if(S.dim!=='b'||S.dead||S.ride)return;if((S.dashCd||0)>0){return}const f=[Math.sin(PL.yaw),Math.cos(PL.yaw)],R=[-Math.cos(PL.yaw),Math.sin(PL.yaw)];
  let mx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0)+joy.x,mz=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0)-joy.y;let side=1;
@@ -228,5 +230,6 @@ function camUp(cam){S.roll=null;return nauseaUp(cam)||[0,1,0];const r=S.roll;if(
 // 보스방 화면: 대시 쿨타임
 function drawIceHud(x){if(S.dim!=='b')return;if(MP.on&&!MP.host&&MP.mdim&&MP.mdim!=='b'){const nw=performance.now();if(!S.bxT)S.bxT=nw;if(nw-S.bxT>3000){S.bxT=0;leaveBoss();toast('방장이 보스방을 나가서 섬으로 돌아왔어요');return}}else S.bxT=0;const b=$('obDash');if(b){const cd=S.dashCd||0;b.style.setProperty('--cd',(cd/1)*100+'%');b.classList.toggle('cd',cd>0)}}
 // 친구 서버: 보스 공격 표시 나누기
-function iceSyncOut(o){vilSyncOut(o);if(MP.host&&S.dim==='b'&&S.bfx&&S.bfx.length)o.bx=S.bfx.filter(f=>!f.done).slice(-24).map(f=>[f.id,['line','sq','dot'].indexOf(f.k),Math.round(f.x*10),Math.round(f.z*10),Math.round((f.a||0)*100),Math.round(f.t*10),Math.round(f.t0*10)])}
-function iceSyncIn(o){vilSyncIn(o);if(!Array.isArray(o.bx)||S.dim!=='b')return;S.bfx=S.bfx||[];S.bfxv=S.bfxv||[];const have=new Set(S.bfx.map(f=>f.id));for(const a of o.bx){if(!Array.isArray(a)||have.has(a[0]))continue;S.bfx.push({id:a[0],k:['line','sq','dot'][a[1]|0]||'dot',x:a[2]/10,z:a[3]/10,a:a[4]/100,t:a[5]/10,t0:a[6]/10||2,y:BR.fy+1,len:42,remote:1})}}
+const BFXK=['line','sq','dot','fline','fsq','fdot'];
+function iceSyncOut(o){vilSyncOut(o);if(MP.host&&S.bossK)o.bk=S.bossK==='fire'?1:0;if(MP.host&&S.dim==='b'&&S.bfx&&S.bfx.length)o.bx=S.bfx.filter(f=>!f.done).slice(-24).map(f=>[f.id,BFXK.indexOf(f.k),Math.round(f.x*10),Math.round(f.z*10),Math.round((f.a||0)*100),Math.round(f.t*10),Math.round(f.t0*10)])}
+function iceSyncIn(o){vilSyncIn(o);if(o.bk!=null)MP.bk=o.bk===1?'fire':'ice';if(!Array.isArray(o.bx)||S.dim!=='b')return;S.bfx=S.bfx||[];S.bfxv=S.bfxv||[];const have=new Set(S.bfx.map(f=>f.id));for(const a of o.bx){if(!Array.isArray(a)||have.has(a[0]))continue;S.bfx.push({id:a[0],k:BFXK[a[1]|0]||'dot',x:a[2]/10,z:a[3]/10,a:a[4]/100,t:a[5]/10,t0:a[6]/10||2,y:BR.fy+1,len:42,remote:1})}}

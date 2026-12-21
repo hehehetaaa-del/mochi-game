@@ -947,7 +947,7 @@ body:not(.x) .land-only{}
   </div>
 </div>
 </div>
-<script>window.__build="c1cac58d3bbc";</script>
+<script>window.__build="993f8eab9735";</script>
 <script>
 {
 'use strict';
@@ -6547,7 +6547,10 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-19g',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-21a',title:'새 소식이 있어요!',items:[
+ ['원블록: 파이어 섬 🔥','원블록에서 약 100칸 떨어진 곳에 불타는 파이어 섬이 생겼어요! 섬에 내리면 화산 도깨비 6마리가 불덩이를 던져요. 흑요석 금고 속 보물 상자(다이아몬드 곡괭이나 TNT로 열어요)와 불씨 광석도 찾아보세요.'],
+ ['원블록: 화염 거인 👹','화산 꼭대기 분화구의 불꽃 포탈로 들어가면 보스방! 화염 숨결 · 운석(바닥이 8초 동안 타올라요) · 불기둥을 대시로 피하세요. 체력이 절반이 되면 화를 내며 도깨비를 불러요.'],
+ ['원블록: 불씨 장비 · 화염 지팡이 · 불꽃 고추','불씨 조각으로 불씨 도구와 갑옷을 만들어요 (2개 입으면 불이 금방 꺼지고, 4개면 불에 타지 않아요). 화염 지팡이는 화살 없이 몬스터를 태우는 불덩이를 쏴요. 불꽃 고추를 먹으면 잠깐 화염 저항!'],
  ['✨ 별가루 200개 선물!','12월 26일까지 가입한 모든 모찌에게 별가루 200개를 드려요. 이미 가입한 모찌도 받아요! 알림함을 확인해 보세요.'],
  ['친구 기능을 없앴어요','위쪽 「친구」 버튼과 친구 신청 · 친구 목록을 없앴어요. 같이 하기 · 관전하기 · 선물 보내기 · 친구 고스트는 닉네임으로 그대로 할 수 있어요.'],
  ['설정: 화면 방향 바꾸기','설정의 「지도」 버튼 자리에 「화면 방향」 버튼이 생겼어요. 누를 때마다 자동 → 가로 → 세로로 바뀌어요. 폰을 세워 들고도 가로 화면으로 할 수 있어요.'],
@@ -7154,7 +7157,7 @@ function unpackWorld(b64,len){const w=new Uint16Array(len||WX*WY*WZ);if(b64.star
 function growOld(w64){const w=new Uint16Array(OWX*64*OWZ);for(let y=0;y<64;y++)for(let z=0;z<64;z++){const a=(y*64+z)*64,b=(y*OWZ+z)*OWX;w.set(w64.subarray(a,a+64),b)}return w}
 function unpackO(d){if(d.__w)return d.__w;if(!d.w)return null;if(d.sz&&d.sz[0]===OWX&&d.sz[2]===OWZ)return unpackWorld(d.w,OWX*64*OWZ);if(d.sz&&d.sz[0]>64)return regrow(unpackWorld(d.w,d.sz[0]*64*d.sz[2]),d.sz[0],d.sz[2]);return growOld(unpackWorld(d.w,64*64*64))}
 const W64=64*64*64;
-function snapshot(){return{v:4,org:CX,sz:[OWX,64,OWZ],ice:S.ice|0,elf:S.elf||null,vil:vilSnap(),w:packWorld(),...(S.worlds&&S.worlds.n?{wn:packWorld(S.worlds.n)}:{}),...(S.worlds&&S.worlds.e?{we:packWorld(S.worlds.e)}:{}),dim:S.dim==='b'?'o':(S.dim||'o'),dragonDead:S.dragonDead|0,set:S.set,slots:packSlots(),furn:S.furn||{},mined:S.mined,t:Math.round(S.t),pos:S.dim==='b'?[ICX+.5,ITOP+1,ICZ+5.5]:[+PL.x.toFixed(2),+PL.y.toFixed(2),+PL.z.toFixed(2)],seq:MP.seq,boots:S.boots|0,wings:S.wings|0,...lifeSnap(),chests:Object.fromEntries(Object.entries(S.chests||{}).map(([k,a])=>[k,a.map(packQ)])),grow:Object.keys(S.grow||{}),ents:(S.ents||[]).map(e=>({t:e.t,x:+e.x.toFixed(2),y:+e.y.toFixed(2),z:+e.z.toFixed(2),ax:e.ax,dir:e.dir,v:0,vx:0,vz:0,yaw:e.yaw||0})),fx:S.fx||{},notes:S.notes||{},signs:S.signs||{},jukes:S.jukes||{},frames:Object.fromEntries(Object.entries(S.frames||{}).filter(([,v])=>v).map(([k,v])=>[k,packQ(v)])),stands:Object.fromEntries(Object.entries(S.stands||{}).map(([k,v])=>[k,v.map(packQ)])),brew:Object.fromEntries(Object.entries(S.brew||{}).map(([k,v])=>[k,{b:v.b.map(packQ),i:packQ(v.i),f:packQ(v.f),fuel:v.fuel}])),mobs:(S.mobs||[]).filter(m=>MOB[m.t].pass).slice(0,12).map(m=>[m.t,+m.x.toFixed(1),+m.y.toFixed(1),+m.z.toFixed(1)])}}
+function snapshot(){return{v:4,org:CX,sz:[OWX,64,OWZ],ice:S.ice|0,elf:S.elf||null,fire:S.fire|0,fgob:S.fgob||null,vil:vilSnap(),w:packWorld(),...(S.worlds&&S.worlds.n?{wn:packWorld(S.worlds.n)}:{}),...(S.worlds&&S.worlds.e?{we:packWorld(S.worlds.e)}:{}),dim:S.dim==='b'?'o':(S.dim||'o'),dragonDead:S.dragonDead|0,set:S.set,slots:packSlots(),furn:S.furn||{},mined:S.mined,t:Math.round(S.t),pos:S.dim==='b'?bossHome():[+PL.x.toFixed(2),+PL.y.toFixed(2),+PL.z.toFixed(2)],seq:MP.seq,boots:S.boots|0,wings:S.wings|0,...lifeSnap(),chests:Object.fromEntries(Object.entries(S.chests||{}).map(([k,a])=>[k,a.map(packQ)])),grow:Object.keys(S.grow||{}),ents:(S.ents||[]).map(e=>({t:e.t,x:+e.x.toFixed(2),y:+e.y.toFixed(2),z:+e.z.toFixed(2),ax:e.ax,dir:e.dir,v:0,vx:0,vz:0,yaw:e.yaw||0})),fx:S.fx||{},notes:S.notes||{},signs:S.signs||{},jukes:S.jukes||{},frames:Object.fromEntries(Object.entries(S.frames||{}).filter(([,v])=>v).map(([k,v])=>[k,packQ(v)])),stands:Object.fromEntries(Object.entries(S.stands||{}).map(([k,v])=>[k,v.map(packQ)])),brew:Object.fromEntries(Object.entries(S.brew||{}).map(([k,v])=>[k,{b:v.b.map(packQ),i:packQ(v.i),f:packQ(v.f),fuel:v.fuel}])),mobs:(S.mobs||[]).filter(m=>MOB[m.t].pass).slice(0,12).map(m=>[m.t,+m.x.toFixed(1),+m.y.toFixed(1),+m.z.toFixed(1)])}}
 const packQ=q=>q?[q.k,q.n,...(q.d!=null||q.e||q.c?[q.d??0]:[]),...(q.e||q.c?[q.e||0]:[]),...(q.c?[q.c]:[])]:0,unpackQ=v=>{if(!Array.isArray(v)||!ITEM[v[0]])return null;const q={k:v[0],n:Math.max(1,v[1]|0)};if(ITEM[v[0]].dur)q.d=v[2]||ITEM[v[0]].dur;const e=v[3]&&typeof v[3]==='object'?cleanE(v[3]):null;if(e)q.e=e;if(Array.isArray(v[4]))q.c=v[4].slice(0,27);return q};
 function lifeSnap(){return{enchSeed:S.enchSeed|0,hp:+(S.hp??20).toFixed(1),food:S.food??20,sat:+(S.sat??5).toFixed(1),xp:S.xp|0,armor:(S.armor||[]).map(packQ),spawn:S.spawn||null,gm:S.gm==='s'?'s':'c'}}
 function lifeLoad(d){S.hp=typeof d.hp==='number'&&d.hp>0?Math.min(20,d.hp):20;S.food=typeof d.food==='number'?clamp(d.food,0,20):20;S.sat=typeof d.sat==='number'?d.sat:5;S.gm=d.gm==='s'?'s':'c';S.xp=d.xp|0;S.armor=[0,1,2,3].map(i=>{const q=unpackQ((d.armor||[])[i]);return q&&ITEM[q.k].kind==='armor'&&ITEM[q.k].part===i?q:null});S.spawn=Array.isArray(d.spawn)&&d.spawn.length===3?d.spawn:null;S.enchSeed=d.enchSeed|0||Math.floor(Math.random()*1e9)}
@@ -7350,7 +7353,7 @@ function respawn(){let y=CY+1;while(getB(CX,y,CZ)&&y<WY-2)y++;Object.assign(PL,{
 function step(dt){if(!MP.on||MP.host){S.t+=dt}else S.t+=dt;
  const d=dayNo();if(d!==S.day){if(S.day&&d>S.day){banner(`${d}일째`,'하루가 지났어요!');if(S.set.mode==='survival'&&G.rec)G.rec('oneblock',d,S.set.name);if(S.owner)save(true)}S.day=d}
  if(S.regen>0&&S.dim==='o'){S.regen-=dt;if(S.regen<=0&&!getB(CX,CY,CZ)){const insideP=Math.abs(PL.x-(CX+.5))<.8&&PL.y>CY-.9&&PL.y<CY+1&&Math.abs(PL.z-(CZ+.5))<.8;if(insideP)PL.y=CY+1.01;edit(CX,CY,CZ,nextBlock())}}
- lifeStep(dt);dropStep(dt);orbStep(dt);wxStep(dt);mobStep(dt);arrowStep(dt);elfStep(dt);vilTick(dt);bfxStep(dt);drawIceHud();sandStep(dt);growStep(dt);flowStep(dt);tntStep(dt);fishStep(dt);rsStep(dt);entStep(dt);portalStep(dt);if((S.bcTT=(S.bcTT||0)-dt)<=0){S.bcTT=1;beaconStep()}fxStep(dt);brewStep(dt);if(panelKind==='obinv'&&S.ui&&S.ui.kind==='brew'&&!DR&&(furnRT-=dt)<=0){furnRT=.25;renderInv()}if((S.plT=(S.plT||0)-dt)<=0){S.plT=.2;plateStep()}for(const T of S.timers)if((T.t-=dt)<=0){T.done=1;T.fn()}S.timers=S.timers.filter(T=>!T.done);if(S.sleep)S.sleep=Math.max(0,S.sleep-dt);if(S.shake)S.shake=Math.max(0,S.shake-dt);
+ lifeStep(dt);dropStep(dt);orbStep(dt);wxStep(dt);mobStep(dt);arrowStep(dt);elfStep(dt);fireTick(dt);vilTick(dt);bfxStep(dt);drawIceHud();sandStep(dt);growStep(dt);flowStep(dt);tntStep(dt);fishStep(dt);rsStep(dt);entStep(dt);portalStep(dt);if((S.bcTT=(S.bcTT||0)-dt)<=0){S.bcTT=1;beaconStep()}fxStep(dt);brewStep(dt);if(panelKind==='obinv'&&S.ui&&S.ui.kind==='brew'&&!DR&&(furnRT-=dt)<=0){furnRT=.25;renderInv()}if((S.plT=(S.plT||0)-dt)<=0){S.plT=.2;plateStep()}for(const T of S.timers)if((T.t-=dt)<=0){T.done=1;T.fn()}S.timers=S.timers.filter(T=>!T.done);if(S.sleep)S.sleep=Math.max(0,S.sleep-dt);if(S.shake)S.shake=Math.max(0,S.shake-dt);
  furnStep(dt);if(panelKind==='obinv'&&S.ui&&S.ui.kind==='furnace'&&!DR&&(furnRT-=dt)<=0){furnRT=.25;renderInv()}if(panelKind!=='obinv'&&(S.hold||S.grid.some(Boolean)||S.encQ||S.anv[0]||S.anv[1]))returnGrid();
  for(const p of S.parts){p.t+=dt;p.vy-=14*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt}S.parts=S.parts.filter(p=>p.t<.8);
  for(const f of S.fl)f.t+=dt;S.fl=S.fl.filter(f=>f.t<1.4);if(S.banner){S.banner.t-=dt;if(S.banner.t<=0)S.banner=null}
@@ -7546,7 +7549,7 @@ function mobStep(dt){if(MP.on&&!MP.host)return;S.spawnT=(S.spawnT||0)-dt;if(S.sp
   if(!M.pass&&!M.ice&&!M.vil&&S.set.diff==='peace'){m.gone=true;continue}
   let mx=0,mz=0,sp=M.sp,near=null,nd=99;if(m.slowT>0){m.slowT-=dt;sp*=.5}
   if(!M.pass&&(!M.neutral||m.angry))for(const p of tg){const d=Math.hypot(p[0]-m.x,p[1]-m.y,p[2]-m.z);if(d<nd){nd=d;near=p}}
-  if((M.boss||M.turret||M.ice||M.vil)&&bossStep(m,dt,tg,near,nd))continue;
+  if((M.boss||M.turret||M.ice||M.vil||M.fi)&&bossStep(m,dt,tg,near,nd))continue;
   if(M.fire&&near&&nd<(M.big?24:16)){m.shoot=(m.shoot??2)-dt;if(m.shoot<=0){m.shoot=M.big?3.5:2.2+Math.random();mobFire(m,near)}}
   if(near&&nd<16){const dx=near[0]-m.x,dz=near[2]-m.z,l=Math.hypot(dx,dz)||1;m.yaw=Math.atan2(dx,dz);mx=dx/l;mz=dz/l;
    if(M.fire){if(nd<(M.big?9:6)){mx=-mx;mz=-mz}else if(nd<(M.big?16:10)){mx=mz=0}}
@@ -7579,7 +7582,7 @@ function hitMob(m,dmg,kx,kz,killer){if(m.hurt>.25||(MOB[m.t]&&MOB[m.t].npc))retu
  if(MOB[m.t].pass){m.flee=4;m.yaw=Math.atan2(kx,kz)}if(MOB[m.t].neutral){m.angry=1;if(Math.random()<.5&&m.hp>dmg){for(let k=0;k<10;k++){const X=Math.floor(m.x+(Math.random()-.5)*16),Z=Math.floor(m.z+(Math.random()-.5)*16);let Y=WY-3;while(Y>0&&!solidB(getB(X,Y,Z)))Y--;if(Y>0&&!getB(X,Y+1,Z)&&!getB(X,Y+2,Z)){m.x=X+.5;m.y=Y+1;m.z=Z+.5;break}}}}
  if(m.hp<=0){m.gone=true;for(let i=0;i<10;i++)S.parts.push({x:m.x,y:m.y+.4,z:m.z,vx:(Math.random()-.5)*3,vy:1+Math.random()*3,vz:(Math.random()-.5)*3,t:0,c:'#ffffff'});
   if(MOB[m.t].boss)bossLoot(m);if(killer===MP.me||(MOB[m.t].boss&&!MP.on))mobLoot(m.t,m.x,m.y,m.z);else if(MP.on&&MP.host)MP.ev.push([++MP.evs,'k',MOBT.indexOf(m.t),Math.round(m.x*20),Math.round(m.y*20),Math.round(m.z*20),killer])}}
-function mobLoot(t,x,y,z){if(MOB[t]&&MOB[t].ice){if(t==='ice_elf')iceLoot(t,x,y,z);return}if(MOB[t]&&MOB[t].vil){vilLoot(t,x,y,z);return}const r=n=>Math.floor(Math.random()*(n+1)),lt=ench(S.slots[S.sel],'loot'),L={pig:[['raw_meat',1+r(2)]],sheep:[['wool',1],['raw_meat',1+r(1)]],slime:[['slimeball',r(2)]],boom:[['gunpowder',r(2)]],cow:[['leather',r(2)],['raw_beef',1+r(2)]],chicken:[['feather',r(2)],['raw_chicken',1]],archer:[['bone',r(2)],['arrow',r(2)]],spider:[['string',r(2)],['spider_eye',Math.random()<.33?1:0]],...Object.fromEntries(['zombie','rabbit','squid','blaze','magma_cube','enderman','ghast'].map(k=>[k,lootExtra(k)])),...Object.fromEntries(['wskel','shulker','horse','wolf','villager','wither','dragon'].map(k=>[k,lootBoss(k)]))}[t]||[];
+function mobLoot(t,x,y,z){if(MOB[t]&&MOB[t].fi){fireLoot(t,x,y,z);return}if(MOB[t]&&MOB[t].ice){if(t==='ice_elf')iceLoot(t,x,y,z);return}if(MOB[t]&&MOB[t].vil){vilLoot(t,x,y,z);return}const r=n=>Math.floor(Math.random()*(n+1)),lt=ench(S.slots[S.sel],'loot'),L={pig:[['raw_meat',1+r(2)]],sheep:[['wool',1],['raw_meat',1+r(1)]],slime:[['slimeball',r(2)]],boom:[['gunpowder',r(2)]],cow:[['leather',r(2)],['raw_beef',1+r(2)]],chicken:[['feather',r(2)],['raw_chicken',1]],archer:[['bone',r(2)],['arrow',r(2)]],spider:[['string',r(2)],['spider_eye',Math.random()<.33?1:0]],...Object.fromEntries(['zombie','rabbit','squid','blaze','magma_cube','enderman','ghast'].map(k=>[k,lootExtra(k)])),...Object.fromEntries(['wskel','shulker','horse','wolf','villager','wither','dragon'].map(k=>[k,lootBoss(k)]))}[t]||[];
  for(let [k,n] of L)if((n+=lt?r(lt):0)>0)spawnDrop(k,n,x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2);addXp(MOB[t].xp||1+r(2),x,y+1.2,z)}
 // 내 앞에 동물·몬스터가 있으면 때려요 (있으면 true)
 // 때리는 힘 (몹과 친구 모두 같은 계산)
@@ -7651,10 +7654,10 @@ function bowHold(dt){const hk=held(),isB=hk==='bow'||hk==='ice_bow',hold=isB&&(i
  if(!el&&S.bowC){el=document.createElement('div');el.id='obBowC';el.innerHTML='<i></i><b></b>';$('ob').appendChild(el)}
  if(el){el.style.display=S.bowC?'block':'none';if(S.bowC){el.firstChild.style.width=Math.round(S.bowC*100)+'%';el.classList.toggle('full',S.bowC>=1);el.lastChild.textContent=S.bowC>=1?'최대! 손을 떼요':'당기는 중'}}
  return hold}
-function useBow(pw){if(pw==null)pw=.35;const q=S.slots[S.sel];if(S.bowT>0||!q)return;const icy=q.k==='ice_bow',inf=ench(q,'inf')||creative()||icy;if(!inf&&!takeInv('arrow',1)){toast('화살이 없어요 (부싯돌 + 막대 + 깃털로 만들어요)');return}
+function useBow(pw){if(pw==null)pw=.35;const q=S.slots[S.sel];if(S.bowT>0||!q)return;const fst=q.k==='fire_staff',icy=q.k==='ice_bow'||fst,inf=ench(q,'inf')||creative()||icy;if(!inf&&!takeInv('arrow',1)){toast('화살이 없어요 (부싯돌 + 막대 + 깃털로 만들어요)');return}
  S.bowT=.6;const cam=S.lastCam;if(!cam)return;const d=aimDir(cam),h=ray(cam.eye,d,40),T=h?h.t:40,P=[cam.eye[0]+d[0]*T,cam.eye[1]+d[1]*T,cam.eye[2]+d[2]*T],e=[PL.x,PL.y+.8,PL.z];
  let v=[P[0]-e[0],P[1]-e[1],P[2]-e[2]];const l=Math.hypot(...v)||1;v=v.map(a=>a/l);let sp=30;v[1]+=Math.min(.15,l/sp*10/sp);sp*=.35+.75*pw;
- shootArrow({x:e[0]+v[0]*.4,y:e[1]+v[1]*.4,z:e[2]+v[2]*.4,vx:v[0]*sp,vy:v[1]*sp,vz:v[2]*sp,own:'p',dmg:(icy?7:6)*(1+.25*ench(q,'power'))*(.4+.8*pw)*(pw>=1?1.25:1),crit:pw>=1?1:0,kb:1+ench(q,'punch'),pick:!inf,ice:icy?1:0});if(!icy)wearTool();exhaust(.1)}
+ shootArrow({x:e[0]+v[0]*.4,y:e[1]+v[1]*.4,z:e[2]+v[2]*.4,vx:v[0]*sp,vy:v[1]*sp,vz:v[2]*sp,own:'p',dmg:(icy?7:6)*(1+.25*ench(q,'power'))*(.4+.8*pw)*(pw>=1?1.25:1),crit:pw>=1?1:0,kb:1+ench(q,'punch'),pick:!inf,ice:icy&&!fst?1:0,...(fst?{fb:1,fire:1,vx:v[0]*30,vy:v[1]*30,vz:v[2]*30}:{})});if(!icy)wearTool();exhaust(.1)}
 function mobShoot(m,tg){const o=[m.x,m.y+1.1,m.z],dx=tg[0]-o[0],dy=tg[1]+.6-o[1],dz=tg[2]-o[2],h=Math.hypot(dx,dz)||1,d3=Math.hypot(dx,dy,dz);
  const blk=ray(o,[dx/d3,dy/d3,dz/d3],d3);if(blk&&blk.t<d3-.6)return;const sp=22,t=h/sp;
  shootArrow({x:o[0]+dx/h*.5,y:o[1],z:o[2]+dz/h*.5,vx:dx/h*sp,vy:dy/t+10*t,vz:dz/h*sp,own:'m',dmg:[0,3,4][DIFF_I()],kb:1})}
@@ -7662,9 +7665,9 @@ function arrowStep(dt){for(const a of S.arrows){a.t+=dt;if(a.ice&&!a.stuck&&a.t>
   if(a.stuck){if(a.own==='p'&&a.pick&&!S.dead&&a.t>.3&&Math.hypot(PL.x-a.x,PL.y+.5-a.y,PL.z-a.z)<1.3&&roomFor('arrow')){a.gone=true;addInv('arrow',1,true);floatT(PL.x,PL.y+1.3,PL.z,'+1 화살','#ffffff')}if(a.t>25)a.gone=true;continue}
   if(!a.fb&&!a.ng)a.vy-=20*dt;const nx=a.x+a.vx*dt,ny=a.y+a.vy*dt,nz=a.z+a.vz*dt;a.yaw=Math.atan2(a.vx,a.vz);
   const sp=Math.hypot(a.vx,a.vz)||1,kx=a.vx/sp*(a.kb||1),kz=a.vz/sp*(a.kb||1);
-  if(a.own==='p'){const cr=(S.ents||[]).find(E=>E.t==='crystal'&&Math.hypot(E.x-nx,E.y+.5-ny,E.z-nz)<.8);if(cr){crystalHit(cr);a.gone=true;continue}if(pvpOn()&&!a.thr){let hp=null;for(const r of MP.peers.values()){if(r.x==null||r.dead||!r.id||(r.dim||'o')!==S.dim)continue;if(Math.hypot(r.x-nx,r.y+.45-ny,r.z-nz)<.65){hp=r;break}}if(hp){pvpSend(hp,Math.round(a.dmg*Math.min(1.5,Math.hypot(a.vx,a.vy,a.vz)/26)),kx,kz);a.gone=true;continue}}for(const m of mobList()){const Mh=MOB[m.t]||{};if(Math.hypot(m.x-nx,m.y+(Mh.hc||.45)-ny,m.z-nz)<(Mh.hr||.62)+.03){if(a.ice)m.slowT=4;const dmg=Math.round(a.dmg*Math.min(1.5,Math.hypot(a.vx,a.vy,a.vz)/26));
+  if(a.own==='p'){const cr=(S.ents||[]).find(E=>E.t==='crystal'&&Math.hypot(E.x-nx,E.y+.5-ny,E.z-nz)<.8);if(cr){crystalHit(cr);a.gone=true;continue}if(pvpOn()&&!a.thr){let hp=null;for(const r of MP.peers.values()){if(r.x==null||r.dead||!r.id||(r.dim||'o')!==S.dim)continue;if(Math.hypot(r.x-nx,r.y+.45-ny,r.z-nz)<.65){hp=r;break}}if(hp){pvpSend(hp,Math.round(a.dmg*Math.min(1.5,Math.hypot(a.vx,a.vy,a.vz)/26)),kx,kz);a.gone=true;continue}}for(const m of mobList()){const Mh=MOB[m.t]||{};if(Math.hypot(m.x-nx,m.y+(Mh.hc||.45)-ny,m.z-nz)<(Mh.hr||.62)+.03){if(a.ice)m.slowT=4;if(a.fire)m.burnT=4;const dmg=Math.round(a.dmg*Math.min(1.5,Math.hypot(a.vx,a.vy,a.vz)/26));
      if(a.thr&&a.thr!=='snowball'){thrLand(a,m);break}if(MP.on&&!MP.host){MP.hq.push([++MP.hseq,m.id,dmg,Math.round(kx*100)/100,Math.round(kz*100)/100]);if(MP.hq.length>20)MP.hq.shift();m.hurt=.4}else hitMob(m,dmg,kx,kz,MP.me);if(a.thr)thrLand(a,m);a.gone=true;break}}}
-  else if(!S.dead&&Math.hypot(PL.x-nx,PL.y+.6-ny,PL.z-nz)<(a.fb===2?.9:a.big?.85:.6)){a.gone=true;S.hurtT=Math.min(S.hurtT,0);if(a.fb){for(let i=0;i<10;i++)S.parts.push({x:nx,y:ny,z:nz,vx:(Math.random()-.5)*4,vy:Math.random()*3,vz:(Math.random()-.5)*4,t:0,c:'#ff8a1a'})}if(a.lev)S.fx.levitate={t:3,lv:1};if(a.ice)iceDebuff();if(!(a.fb&&fxLv('fire_res')))hurt(a.dmg,a.src||'archer',kx,kz);continue}
+  else if(!S.dead&&Math.hypot(PL.x-nx,PL.y+.6-ny,PL.z-nz)<(a.fb===2?.9:a.big?.85:.6)){a.gone=true;S.hurtT=Math.min(S.hurtT,0);if(a.fb){for(let i=0;i<10;i++)S.parts.push({x:nx,y:ny,z:nz,vx:(Math.random()-.5)*4,vy:Math.random()*3,vz:(Math.random()-.5)*4,t:0,c:'#ff8a1a'})}if(a.lev)S.fx.levitate={t:3,lv:1};if(a.ice)iceDebuff();if(a.fire)setBurn(a.fb===2?4:3);if(!(a.fb&&fxLv('fire_res')))hurt(a.dmg,a.src||'archer',kx,kz);continue}
   if(a.gone)continue;if(solidB(getB(Math.floor(nx),Math.floor(ny),Math.floor(nz)))||(a.thr&&isW(getB(Math.floor(nx),Math.floor(ny),Math.floor(nz))))){if(a.thr){thrLand(a);continue}if(a.fb){a.gone=true;if(a.wsk&&(!MP.on||MP.host)){boomEffect(a.x,a.y,a.z);for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++)for(let l=-1;l<=1;l++){const X=Math.floor(a.x)+i,Y=Math.floor(a.y)+j,Z=Math.floor(a.z)+l,bt=getB(X,Y,Z);if(bt&&bt!==B.OBSIDIAN&&bt!==B.BEDROCK&&!BD[bt].unb&&!(X===CX&&Y===CY&&Z===CZ)&&!FLUID.has(bt)&&Math.random()<.5)ed(X,Y,Z,0)}}for(let i=0;i<10;i++)S.parts.push({x:a.x,y:a.y,z:a.z,vx:(Math.random()-.5)*4,vy:Math.random()*3,vz:(Math.random()-.5)*4,t:0,c:'#ff8a1a'});continue}a.stuck=1;a.t=0;if(a.own==='m'&&!a.pick)a.t=18}else{a.x=nx;a.y=ny;a.z=nz}if(a.y<-12)a.gone=true}
  S.arrows=S.arrows.filter(a=>!a.gone)}
 const ARROW_MESH=v=>{const bx=G.Vox.box;bx(v,-.025,-.025,-.3,.025,.025,.28,'#8a5a2b');bx(v,-.045,-.045,.28,.045,.045,.4,'#c9ccd6');bx(v,-.07,-.01,-.34,.07,.01,-.18,'#ffffff');bx(v,-.01,-.07,-.34,.01,.07,-.18,'#ffffff')};
@@ -8193,7 +8196,7 @@ function rideHorse(dt,mx,mz){const m=S.ride.mob;if(!m||m.gone||m.hp<=0){S.ride=n
  if(Math.hypot(wx,wz)>.5)m.yaw=Math.atan2(wx,wz);moveBody(m,wx*dt,0,wz*dt);if((keys[' ']||input.jumpT>0)&&m.ground){m.vy=9;m.ground=false;input.jumpT=0}m.vy=Math.max(-26,(m.vy||0)-22*dt);moveBody(m,0,m.vy*dt,0);
  m.walk=Math.hypot(wx,wz)>.5?1:0;m.ridden=1;Object.assign(PL,{x:m.x,y:m.y+1,z:m.z,vy:0,ground:true});PL.peak=PL.y;if(m.y<-8){m.gone=true;S.ride=null}}
 // 보스 공격
-function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt,tg,near,nd);if(M.vil)return vilStep(m,dt,tg,near,nd);
+function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt,tg,near,nd);if(M.fi)return fireStep(m,dt,tg,near,nd);if(M.vil)return vilStep(m,dt,tg,near,nd);
  if(m.t==='dragon'){S.dragonSeen=1;m.ang=(m.ang||0)+dt*.35;let crystals=0;for(const E of S.ents)if(E.t==='crystal'){crystals++;if(m.hp<M.hp&&Math.random()<dt*.6)m.hp=Math.min(M.hp,m.hp+1)}
   m.mode=m.mode||'circle';m.mt=(m.mt||8)-dt;if(m.mt<=0){m.mode=m.mode==='circle'&&near?'dive':'circle';m.mt=m.mode==='dive'?5:10+Math.random()*6}
   const T=m.mode==='dive'&&near?[near[0],near[1]+1,near[2]]:[32+Math.cos(m.ang)*18,48,32+Math.sin(m.ang)*18];const dx=T[0]-m.x,dy=T[1]-m.y,dz=T[2]-m.z,l=Math.hypot(dx,dy,dz)||1,sp=m.mode==='dive'?11:8;
@@ -8204,7 +8207,7 @@ function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt
   m.shoot=(m.shoot??2)-dt;if(near&&m.shoot<=0){m.shoot=1.4;mobFire(m,near);S.arrows[S.arrows.length-1].wsk=1}return true}
  if(m.t==='shulker'&&near&&nd<16){m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);m.shoot=(m.shoot??2)-dt;if(m.shoot<=0){m.shoot=3;mobFire(m,near);const a=S.arrows[S.arrows.length-1];a.lev=1;a.fb=1}return true}
  return false}
-function bossLoot(m){if(m.t==='ice_king')kingDead(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
+function bossLoot(m){if(m.t==='ice_king')kingDead(m);if(m.t==='fire_giant')giantDead(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
  if(m.t==='wither'){spawnDrop('nether_star',1,m.x,m.y+.5,m.z,0,3,0);addXp(50);banner('해골 마왕을 물리쳤어요!','지옥의 별로 신호기를 만들 수 있어요')}}
 // 위더 소환: 영혼 모래 T자 + 검은 해골 3개
 function checkWither(x,y,z){for(const [ax,az] of [[1,0],[0,1]])for(let o=-2;o<=0;o++){const sx=x+(ax?o:0),sz=z+(az?o:0);const sk=[0,1,2].map(i=>[sx+(ax?i:0),y,sz+(az?i:0)]);if(!sk.every(([a,b2,c])=>getB(a,b2,c)===B.WITHER_SKULL))continue;
@@ -8256,7 +8259,7 @@ function crystalHit(E){if(MP.on&&!MP.host)eqReq('del',E.id);E.gone=true;boomEffe
 const CRYSTAL_MESH=v=>{G.Vox.box(v,-.35,.2,-.35,.35,.9,.35,'#e8c8ff');G.Vox.box(v,-.2,.35,-.2,.2,.75,.2,'#ff5ad8');G.Vox.box(v,-.4,0,-.4,.4,.2,.4,'#3a3a44')};
 // 보스 체력 막대
 function drawBoss(x){let best=null,bd=80;for(const m of mobList()){if(!MOB[m.t]||!MOB[m.t].boss)continue;const d=Math.hypot(m.x-PL.x,m.z-PL.z);if(d<bd){bd=d;best=m}}if(!best)return;const M=MOB[best.t],w=Math.min(320,VW*.6),x0=VW/2-w/2,y0=(window.__sat||0)+46;
- x.fillStyle='rgba(16,14,34,.8)';x.fillRect(x0-2,y0-2,w+4,12);x.fillStyle=best.t==='dragon'?'#c060ff':best.t==='ice_king'?'#6fd0ff':'#8a8a9a';x.fillRect(x0,y0,w*Math.max(0,best.hp)/M.hp,8);x.font='700 12px Galmuri11,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText(M.n,VW/2,y0-5)}
+ x.fillStyle='rgba(16,14,34,.8)';x.fillRect(x0-2,y0-2,w+4,12);x.fillStyle=best.t==='dragon'?'#c060ff':best.t==='ice_king'?'#6fd0ff':best.t==='fire_giant'?'#ff7a2a':'#8a8a9a';x.fillRect(x0,y0,w*Math.max(0,best.hp)/M.hp,8);x.font='700 12px Galmuri11,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText(M.n,VW/2,y0-5)}
 
 function lootBoss(t){const r=n=>Math.floor(Math.random()*(n+1));return{wskel:[['coal',r(1)],['bone',r(2)],...(Math.random()<.2?[['wither_skull',1]]:[])],shulker:Math.random()<.5?[['shulker_shell',1]]:[],horse:[['leather',r(2)]],wolf:[],villager:[],wither:[],dragon:[]}[t]}
 BD[B.SHULKER_BOX].d=null;
@@ -8418,24 +8421,26 @@ function iceLoot(t,x,y,z){const r=n=>Math.floor(Math.random()*(n+1));
 // ================= 보스방 (차원 b) =================
 DIMS.push('b');
 const BR={x0:12,x1:51,z0:12,z1:51,fy:20,cy:36};
-function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x;
- for(let x=BR.x0-1;x<=BR.x1+1;x++)for(let z=BR.z0-1;z<=BR.z1+1;z++)for(let y=BR.fy;y<=BR.cy+1;y++){const wall=x<BR.x0||x>BR.x1||z<BR.z0||z>BR.z1,fl=y===BR.fy,ce=y===BR.cy+1;if(wall||fl||ce){const lit=(ce&&(x%4===2)&&(z%4===2))||(wall&&!fl&&!ce&&(y===BR.fy+4||y===BR.fy+10)&&((x+z)%5===0));w[I(x,y,z)]=lit?B.PRIMAL_ICE_LIT:B.PRIMAL_ICE}}
+function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x,FIRE=S.bossK==='fire',PB=FIRE?B.PRIMAL_BASALT:B.PRIMAL_ICE,PL2=FIRE?B.PRIMAL_BASALT_LIT:B.PRIMAL_ICE_LIT;
+ for(let x=BR.x0-1;x<=BR.x1+1;x++)for(let z=BR.z0-1;z<=BR.z1+1;z++)for(let y=BR.fy;y<=BR.cy+1;y++){const wall=x<BR.x0||x>BR.x1||z<BR.z0||z>BR.z1,fl=y===BR.fy,ce=y===BR.cy+1;if(wall||fl||ce){const lit=(ce&&(x%4===2)&&(z%4===2))||(wall&&!fl&&!ce&&(y===BR.fy+4||y===BR.fy+10)&&((x+z)%5===0));w[I(x,y,z)]=lit?PL2:PB}}
  // 숨을 수 있는 기둥 4개
- for(const [px,pz] of [[22,22],[41,22],[22,41],[41,41]])for(let y=BR.fy+1;y<=BR.fy+7;y++)for(let a=0;a<2;a++)for(let c=0;c<2;c++)w[I(px+a,y,pz+c)]=y===BR.fy+7?B.PRIMAL_ICE_LIT:B.PRIMAL_ICE;
+ for(const [px,pz] of [[22,22],[41,22],[22,41],[41,41]])for(let y=BR.fy+1;y<=BR.fy+7;y++)for(let a=0;a<2;a++)for(let c=0;c<2;c++)w[I(px+a,y,pz+c)]=y===BR.fy+7?PL2:PB;
  return w}
 // 보스방은 하나예요: 같이 하기에서는 방장이 먼저 들어가서 방을 열고, 포탈을 탄 사람은 모두 같은 방에서 같이 싸워요
-function enterBoss(){if(MP.on&&!MP.host){if(MP.mdim!=='b'){toast('방장이 먼저 보스방에 들어가야 같이 싸울 수 있어요');return}
-  if(!S.worlds.b)S.worlds.b=genBoss();S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner('아이스 엘프들의 왕','같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
+const BOSS_N={ice:'아이스 엘프들의 왕',fire:'화염 거인'};
+function enterBoss(kind){kind=kind==='fire'?'fire':'ice';if(MP.on&&!MP.host){if(MP.mdim!=='b'){toast('방장이 먼저 보스방에 들어가야 같이 싸울 수 있어요');return}
+  S.bossK=MP.bk||kind;if(!S.worlds.b||S.bossKW!==S.bossK){S.worlds.b=genBoss();S.bossKW=S.bossK}S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner(BOSS_N[S.bossK],'같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
  if(S.dim==='b')return;
- S.worlds.b=genBoss();if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
- switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;const k=newMob('ice_king',32.5,BR.fy+1,46.5);k.keep=1;k.yaw=Math.PI;k.spT=3;k.p1=2;S.mobs=[k];
- S.bossT0=S.t;$('ob').classList.add('boss');banner('아이스 엘프들의 왕','대시로 굴러서 피해요! (대시 버튼 · X 키)');
+ S.bossK=kind;S.worlds.b=genBoss();S.bossKW=kind;if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
+ switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;const k=newMob(kind==='fire'?'fire_giant':'ice_king',32.5,BR.fy+1,46.5);k.keep=1;k.yaw=Math.PI;k.spT=3;k.p1=2;S.mobs=[k];
+ S.bossT0=S.t;$('ob').classList.add('boss');banner(BOSS_N[kind],'대시로 굴러서 피해요! (대시 버튼 · X 키)');
  setTimeout(()=>{if(!running||S.dim!=='b')return;if(fp)showDialog('3인칭을 추천해요','보스의 공격 범위가 잘 보이도록 3인칭 시점으로 싸우는 걸 추천해요!',[{label:'3인칭으로 바꾸기',main:true,fn:()=>{if(fp)$('obView').click()}},{label:'이대로 할래요'}]);else toast('보스방에서는 3인칭이 좋아요! 바닥에 나타나는 공격 표시를 피하세요')},700)}
-function leaveBoss(silent){$('ob').classList.remove('boss');revertSlick();S.bfx=[];S.bfxv=[];if(!silent&&S.dim==='b'){switchDim('o',[ICX+.5,ITOP+1,ICZ+5.5])}}
-function revertSlick(){if(!S.slicks||!S.worlds.b)return;const keep=world;for(const [x,y,z] of S.slicks)if(S.dim==='b')ed(x,y,z,B.PRIMAL_ICE);else S.worlds.b[(y*64+z)*64+x]=B.PRIMAL_ICE;S.slicks=[]}
+function leaveBoss(silent){$('ob').classList.remove('boss');revertSlick();S.bfx=[];S.bfxv=[];if(!silent&&S.dim==='b'){switchDim('o',bossHome())}}
+function bossHome(){return S.bossK==='fire'?[FCX+.5,FTOP+VOLH-2,FCZ+3.5]:[ICX+.5,ITOP+1,ICZ+5.5]}
+function revertSlick(){if(!S.slicks||!S.worlds.b)return;for(const [x,y,z,o] of S.slicks){const b=o||B.PRIMAL_ICE;if(S.dim==='b')ed(x,y,z,b);else S.worlds.b[(y*64+z)*64+x]=b}S.slicks=[]}
 // 포탈 밟기: 섬 가운데 → 보스방 · 보스를 잡은 뒤 생기는 포탈 → 섬
-function iceGate(dt){const b=getB(Math.floor(PL.x),Math.floor(PL.y+.3),Math.floor(PL.z));if(b!==B.ICE_PORTAL){S.iceGT=0;S.iceLock=false;return false}if(S.iceLock)return true;S.iceGT=(S.iceGT||0)+dt;
- if(S.iceGT>(creative()?.2:.9)){S.iceGT=0;S.iceLock=true;if(S.dim==='o')enterBoss();else if(S.dim==='b'){leaveBoss();toast('아이스 섬으로 돌아왔어요')}}return true}
+function iceGate(dt){const b=getB(Math.floor(PL.x),Math.floor(PL.y+.3),Math.floor(PL.z));if(b!==B.ICE_PORTAL&&b!==B.FIRE_PORTAL){S.iceGT=0;S.iceLock=false;return false}if(S.iceLock)return true;S.iceGT=(S.iceGT||0)+dt;
+ if(S.iceGT>(creative()?.2:.9)){S.iceGT=0;S.iceLock=true;if(S.dim==='o')enterBoss(b===B.FIRE_PORTAL?'fire':'ice');else if(S.dim==='b'){leaveBoss();toast(S.bossK==='fire'?'파이어 섬으로 돌아왔어요':'아이스 섬으로 돌아왔어요')}}return true}
 // ---- 보스 패턴 ----
 // 1: 얼음 화살 (날아갈 길을 보여 주고 3초 뒤에 쏴요) · 계속
 // 2: 얼음창 던지기 (3×3 범위를 보여 주고 2초 뒤에 떨어져요 · 그 자리에 미끄러운 얼음이 생겨요)
@@ -8464,7 +8469,7 @@ function bfxStep(dt){if(S.dim!=='b'||!S.bfx)return;for(const f of S.bfx){f.t-=dt
  // 미끄러운 얼음 위에 있으면 이동이 미끄러워요 (playerStep에서 처리)
 }
 const onFloor=()=>PL.y<BR.fy+3.2;
-function bfxFire(f){const k=KING();
+function bfxFire(f){if(f.k[0]==='f'){fireBfx(f);return}const k=KING();
  if(f.k==='line'){if(!MP.on||MP.host){const o=k||{x:f.x,z:f.z,y:BR.fy+1},sx=k?k.x:f.x,sz=k?k.z:f.z;shootArrow({x:sx+Math.sin(f.a)*1.2,y:BR.fy+2.1,z:sz+Math.cos(f.a)*1.2,vx:Math.sin(f.a)*34,vy:-.35,vz:Math.cos(f.a)*34,own:'m',dmg:[0,5,6][DIFF_I()]||5,kb:1.5,ice:1,ng:1,big:1,src:'ice_king'})}snd('bow')}
  else if(f.k==='sq'){S.bfxv.push({k:'spear',x:f.x,y:BR.fy+9,z:f.z,vx:0,vy:-30,vz:0,t:0,life:.28});setTimeout(()=>{if(!S||S.dim!=='b')return;S.shake=.35;snd('boom',null,f.x,BR.fy+1,f.z);
    for(let i=0;i<24;i++)S.parts.push({x:f.x,y:BR.fy+1.2,z:f.z,vx:(Math.random()-.5)*7,vy:Math.random()*4,vz:(Math.random()-.5)*7,t:0,c:i%2?'#bff0ff':'#ffffff'});
@@ -8483,12 +8488,12 @@ const ringMesh=v=>{const bx=G.Vox.box;for(let i=0;i<20;i++){const a=i/20*6.283,x
 const dotFill=v=>{const bx=G.Vox.box;bx(v,-1.1,0,-1.1,1.1,.02,1.1,TG_FILL)};
 const SPEAR_MESH=v=>{const bx=G.Vox.box;bx(v,-.08,0,-.08,.08,3.2,.08,'#bff0ff');bx(v,-.18,-.4,-.18,.18,0,.18,'#e8fbff');bx(v,-.08,-.8,-.08,.08,-.4,.08,'#ffffff')};
 const SHARD_MESH=v=>{const bx=G.Vox.box;bx(v,-.18,0,-.18,.18,.7,.18,'#bff0ff');bx(v,-.1,-.3,-.1,.1,0,.1,'#e8fbff');bx(v,-.05,.7,-.05,.05,.9,.05,'#ffffff')};
-function iceMeshes(ml){if(S.dim!=='b')return;const now=performance.now()/1000;
- for(const f of S.bfx||[]){if(f.done)continue;const p=1-Math.max(0,f.t)/f.t0,blink=f.t<1.2?Math.floor(now*(f.t<.5?16:9))%2:Math.floor(now*3)%2,tint=blink?[1,1,.7,.55]:null;
+function iceMeshes(ml){if(S.dim!=='b')return;const now=performance.now()/1000;fireMeshes(ml,now);
+ for(const f of S.bfx||[]){if(f.done||f.k[0]==='f')continue;const p=1-Math.max(0,f.t)/f.t0,blink=f.t<1.2?Math.floor(now*(f.t<.5?16:9))%2:Math.floor(now*3)%2,tint=blink?[1,1,.7,.55]:null;
   if(f.k==='line'){const k=KING(),x=k?k.x:f.x,z=k?k.z:f.z;ml.push({key:'tgl42',make:lineMesh(42),x,y:f.y+.02,z,yaw:f.a,tint,lit:1,glow:1})}
   else if(f.k==='sq'){ml.push({key:'tgsq',make:sqMesh,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'tgsqf',make:sqFill,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}
   else if(f.k==='dot'){ml.push({key:'tgring',make:ringMesh,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'tgdot',make:dotFill,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}}
- for(const v of S.bfxv||[])ml.push({key:v.k==='spear'?'ispear':'ishard',make:v.k==='spear'?SPEAR_MESH:SHARD_MESH,x:v.x,y:v.y,z:v.z,yaw:now*3,lit:1,glow:1})}
+ for(const v of S.bfxv||[])if(v.k==='spear'||v.k==='shard')ml.push({key:v.k==='spear'?'ispear':'ishard',make:v.k==='spear'?SPEAR_MESH:SHARD_MESH,x:v.x,y:v.y,z:v.z,yaw:now*3,lit:1,glow:1})}
 // ---- 대시: 옆으로 데굴! (보스방에서만) ----
 function doDash(){if(S.dim!=='b'||S.dead||S.ride)return;if((S.dashCd||0)>0){return}const f=[Math.sin(PL.yaw),Math.cos(PL.yaw)],R=[-Math.cos(PL.yaw),Math.sin(PL.yaw)];
  let mx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0)+joy.x,mz=(keys['w']||keys['arrowup']?1:0)-(keys['s']||keys['arrowdown']?1:0)-joy.y;let side=1;
@@ -8506,8 +8511,9 @@ function camUp(cam){S.roll=null;return nauseaUp(cam)||[0,1,0];const r=S.roll;if(
 // 보스방 화면: 대시 쿨타임
 function drawIceHud(x){if(S.dim!=='b')return;if(MP.on&&!MP.host&&MP.mdim&&MP.mdim!=='b'){const nw=performance.now();if(!S.bxT)S.bxT=nw;if(nw-S.bxT>3000){S.bxT=0;leaveBoss();toast('방장이 보스방을 나가서 섬으로 돌아왔어요');return}}else S.bxT=0;const b=$('obDash');if(b){const cd=S.dashCd||0;b.style.setProperty('--cd',(cd/1)*100+'%');b.classList.toggle('cd',cd>0)}}
 // 친구 서버: 보스 공격 표시 나누기
-function iceSyncOut(o){vilSyncOut(o);if(MP.host&&S.dim==='b'&&S.bfx&&S.bfx.length)o.bx=S.bfx.filter(f=>!f.done).slice(-24).map(f=>[f.id,['line','sq','dot'].indexOf(f.k),Math.round(f.x*10),Math.round(f.z*10),Math.round((f.a||0)*100),Math.round(f.t*10),Math.round(f.t0*10)])}
-function iceSyncIn(o){vilSyncIn(o);if(!Array.isArray(o.bx)||S.dim!=='b')return;S.bfx=S.bfx||[];S.bfxv=S.bfxv||[];const have=new Set(S.bfx.map(f=>f.id));for(const a of o.bx){if(!Array.isArray(a)||have.has(a[0]))continue;S.bfx.push({id:a[0],k:['line','sq','dot'][a[1]|0]||'dot',x:a[2]/10,z:a[3]/10,a:a[4]/100,t:a[5]/10,t0:a[6]/10||2,y:BR.fy+1,len:42,remote:1})}}
+const BFXK=['line','sq','dot','fline','fsq','fdot'];
+function iceSyncOut(o){vilSyncOut(o);if(MP.host&&S.bossK)o.bk=S.bossK==='fire'?1:0;if(MP.host&&S.dim==='b'&&S.bfx&&S.bfx.length)o.bx=S.bfx.filter(f=>!f.done).slice(-24).map(f=>[f.id,BFXK.indexOf(f.k),Math.round(f.x*10),Math.round(f.z*10),Math.round((f.a||0)*100),Math.round(f.t*10),Math.round(f.t0*10)])}
+function iceSyncIn(o){vilSyncIn(o);if(o.bk!=null)MP.bk=o.bk===1?'fire':'ice';if(!Array.isArray(o.bx)||S.dim!=='b')return;S.bfx=S.bfx||[];S.bfxv=S.bfxv||[];const have=new Set(S.bfx.map(f=>f.id));for(const a of o.bx){if(!Array.isArray(a)||have.has(a[0]))continue;S.bfx.push({id:a[0],k:BFXK[a[1]|0]||'dot',x:a[2]/10,z:a[3]/10,a:a[4]/100,t:a[5]/10,t0:a[6]/10||2,y:BR.fy+1,len:42,remote:1})}}
 
 // =====================================================================
 //  원블록 업데이트: 식량의 마을 · 촌장 · 역병의 모찌 · 역병의 왕 · 멀미 · 물약 제작대 제작
@@ -8759,6 +8765,202 @@ function nauseaUp(cam){const k=nauseaK();if(!k)return null;const t=performance.n
 function nauseaCss(){if(!cv)return;const k=nauseaK();if(!k){if(S.nCss){S.nCss=0;cv.style.transform='';cv.style.filter=''}return}S.nCss=1;const t=performance.now()/1000;
  cv.style.transform=`scale(${1.06+.04*k}) skewX(${(Math.sin(t*2.2)*5*k).toFixed(2)}deg) skewY(${(Math.sin(t*1.7)*3*k).toFixed(2)}deg)`;cv.style.filter=`hue-rotate(${Math.round(Math.sin(t*1.1)*35*k)}deg) saturate(${(1+.5*k).toFixed(2)})`}
 function clearNausea(){chiefHide();if(cv){cv.style.transform='';cv.style.filter=''}if(S)S.nCss=0}
+
+// =====================================================================
+//  원블록 업데이트: 파이어 섬 · 화산 도깨비 · 화염 거인(보스) · 불씨 장비 · 화염 지팡이 · 불꽃 고추
+// =====================================================================
+// ---------- 새 블록 ----------
+const tFire={
+ scorch:tl((px,py,P)=>{const v=fbm(px,py,131),c=vhash(px>>1,py>>1,132);return c<.05?'#ff7a1a':c<.09?'#c8400e':palQ(v,['#2a2226','#352a2c','#3f3134','#241c20'])}),
+ ash:tl((px,py,P)=>{const v=fbm(px,py,133);return vhash(px,py,134)<.06?'#e8e0d8':palQ(v,['#6f6a6a','#7c7676','#8a8282','#625c5e'])}),
+ ore:tl((px,py,P)=>{const d=vhash(px>>1,py>>1,135);return d<.16?(vhash(px,py,136)<.5?'#ffb030':'#ff6a1a'):palQ(fbm(px,py,137),['#5a5258','#666068','#4e4850'])}),
+ primal:tl((px,py,P)=>{const v=fbm(px,py,138);return(px+py*3)%11===0?'#7a1a10':palQ(v,['#2c1414','#381a18','#24100f','#40201c'])}),
+ primalLit:tl((px,py,P)=>{const d=Math.hypot(px-7.5,py-7.5);return d<3?'#fff0a0':d<5?'#ff9a2a':palQ(fbm(px,py,139),['#381a18','#2c1414','#40201c'])}),
+ burn:tl((px,py,P)=>{const v=(Math.sin(px*.9+py*.4)+Math.sin(py*1.1-px*.3)+2)/4;return v>.78?'#fff0a0':v>.55?'#ffb030':v>.3?'#ff6a1a':'#c8300e'}),
+ portal:tl((px,py,P)=>{const a=Math.atan2(py-7.5,px-7.5),r=Math.hypot(px-7.5,py-7.5),v=(Math.sin(a*3-r*.9)+1)/2;return v>.75?'#fff4c0':v>.45?'#ffb030':v>.2?'#ff5a1a':'#a8200e'}),
+ emberB:tl((px,py,P)=>{const e=px===0||py===0||px===15||py===15;if(e)return'#8a2a0a';return palQ(fbm(px,py,140),['#ff6a1a','#ff8a2a','#ffb030','#e8500e'])})
+};
+defB('scorched_rock','그을린 바위',{all:tFire.scorch,h:2.2,tool:'pick',need:1});
+defB('ash_block','화산재',{all:tFire.ash,h:.6,tool:'shovel'});
+defB('ember_ore','불씨 광석',{all:tFire.ore,h:4,tool:'pick',need:3,drop:'ember',light:1});
+defB('ember_block','불씨 블록',{all:tFire.emberB,h:3,tool:'pick',need:1,light:1});
+defB('primal_basalt','태초의 현무암',{all:tFire.primal,h:999999,drop:null,x:{unb:1}});
+defB('primal_basalt_lit','빛나는 태초의 현무암',{all:tFire.primalLit,h:999999,drop:null,light:1,x:{unb:1}});
+defB('burning_floor','타오르는 바닥',{all:tFire.burn,h:999999,drop:null,light:1,x:{unb:1,burn:1}});
+defB('fire_portal','불꽃 포탈',{all:tFire.portal,h:999999,drop:null,light:1,pass:1,x:{unb:1}});
+LIGHT_LV.primal_basalt_lit=15;LIGHT_LV.fire_portal=13;LIGHT_LV.burning_floor=12;LIGHT_LV.ember_block=11;LIGHT_LV.ember_ore=6;
+for(const k of ['primal_basalt','primal_basalt_lit','burning_floor','fire_portal'])delete ITEM[k];
+// ---------- 새 물건 ----------
+IT('ember','불씨 조각','#ff8a2a');
+IT('fire_pepper','불꽃 고추','#ff3a1a',{food:3,heal:3});
+ITEM.giant_horns={n:'화염 거인의 뿔 투구',c:'#ff6a1a',kind:'armor',part:0,def:4,dur:700,trophy:1};
+ITEM.fire_staff={n:'화염 지팡이',c:'#ff6a1a',kind:'bow',firestaff:1};
+FX.burn=['불붙음','#ff6a1a'];
+const FRC='#ff7a2a';
+gearSet('fr','불씨',FRC,10,9,2600,[3,8,6,3],40,{fire:1});
+for(const [k,p] of [['pick_fr',['MMM','.S.','.S.']],['axe_fr',['MM','MS','.S']],['shovel_fr',['M','S','S']],['sword_fr',['M','M','S']]])R(k,1,p,{M:'ember',S:'stick'});
+R('helm_fr',1,['MMM','M.M'],{M:'ember'});R('chest_fr',1,['M.M','MMM','MMM'],{M:'ember'});R('legs_fr',1,['MMM','M.M','M.M'],{M:'ember'});R('feet_fr',1,['M.M','M.M'],{M:'ember'});
+R('ember_block',1,['EEE','EEE','EEE'],{E:'ember'});SL('ember',9,['ember_block']);
+R('fire_staff',1,['..E','.B.','B..'],{E:'ember_block',B:'blaze_rod'});
+for(const r of RCP)if(!r.h)prepR(r);
+// 아이콘
+{const STK={S:'#8a5a2b',T:'#5e3a1a',U:'#b07a45'};
+ const frPaint=x=>{x.globalCompositeOperation='source-atop';const g=x.createLinearGradient(0,16,0,0);['#c8300e','#ff6a1a','#ffb030','#fff0a0'].forEach((c,i,a)=>g.addColorStop(i/(a.length-1),c));x.globalAlpha=.45;x.fillStyle=g;x.fillRect(0,0,16,16);x.globalAlpha=1;x.globalCompositeOperation='source-over'};
+ for(const t of ['pick','axe','shovel','sword'])ITEM[t+'_fr'].spr=(x,it)=>{spr(x,SP[t],Object.assign({},RAMP(it.c),STK,{G:shade(it.c,.55)}));frPaint(x);return true};
+ ARM_P.forEach(([p],i)=>{ITEM[p+'_fr'].spr=(x,it)=>{spr(x,SP[['helm','chest','legs','feet'][i]],RAMP(it.c));frPaint(x);return true}});
+ ITEM.ember.spr=x=>{spr(x,SP.shard,RAMP('#ff8a2a'));return true};
+ ITEM.fire_pepper.spr=x=>{x.fillStyle='#3a8a2a';x.fillRect(7,1,2,3);x.fillRect(9,2,2,1);x.fillStyle='#c81a0e';x.fillRect(5,4,6,4);x.fillRect(6,8,5,3);x.fillRect(7,11,3,2);x.fillRect(8,13,2,2);x.fillStyle='#ff5a3a';x.fillRect(6,5,2,4);x.fillStyle='#ffd0a0';x.fillRect(6,5,1,1);return true};
+ ITEM.fire_staff.spr=x=>{x.fillStyle='#5e3a1a';for(let i=0;i<10;i++)x.fillRect(2+i,13-i,2,2);x.fillStyle='#ffb030';x.fillRect(11,2,4,4);x.fillStyle='#ff5a1a';x.fillRect(12,1,2,1);x.fillRect(10,3,1,2);x.fillRect(15,3,1,2);x.fillRect(12,6,2,1);x.fillStyle='#fff0a0';x.fillRect(12,3,2,2);return true};
+ ITEM.giant_horns.spr=x=>{x.fillStyle='#3a2226';x.fillRect(3,5,10,9);x.fillStyle='#ff6a1a';x.fillRect(3,5,10,2);x.fillStyle='#e8d8c0';x.fillRect(1,1,2,5);x.fillRect(13,1,2,5);x.fillRect(0,0,2,2);x.fillRect(14,0,2,2);x.fillStyle='#ffb030';x.fillRect(5,9,2,2);x.fillRect(9,9,2,2);x.fillStyle='#7a1a10';x.fillRect(6,12,4,1);return true};
+}
+function frSet(){return gearSetCount('fr')}
+// 불꽃 고추: 먹으면 잠깐 화염 저항 · 몸이 후끈!
+const _eatSp=eatSpecial;eatSpecial=function(k){_eatSp(k);if(k==='fire_pepper'){S.fx.fire_res={t:90,lv:1};S.fx.speed={t:20,lv:1};floatT(PL.x,PL.y+1.9,PL.z,'맵다! 화염 저항','#ff6a1a')}};
+// 불붙음 (플레이어): 1초마다 1씩 · 불씨 갑옷 2개면 짧게, 4개면 안 붙어요 · 물에 들어가면 꺼져요
+function setBurn(t){if(fxLv('fire_res')||frSet()>=4)return;const du=frSet()>=2?t/2:t;S.fx.burn={t:Math.max((S.fx.burn&&S.fx.burn.t)||0,du),lv:1}}
+function burnTick(dt){if(frSet()>=4&&S.dim!=='n'){S.fx.fire_res={t:Math.max(1.5,(S.fx.fire_res&&S.fx.fire_res.t)||0),lv:1}}
+ if(S.fx.burn){if(fxLv('fire_res')){delete S.fx.burn}else{S.burnA=(S.burnA||0)+dt;if(S.burnA>=1){S.burnA=0;S.hurtT=Math.min(S.hurtT,0);hurt(1,'fire');for(let i=0;i<6;i++)S.parts.push({x:PL.x,y:PL.y+.3+Math.random()*1.2,z:PL.z,vx:(Math.random()-.5),vy:1.5+Math.random(),vz:(Math.random()-.5),t:0,c:i%2?'#ffb030':'#ff5a1a'})}}}
+ // 몬스터 불붙음 (화염 지팡이)
+ if(MP.on&&!MP.host)return;for(const m of S.mobs){if(!(m.burnT>0))continue;m.burnT-=dt;m.burnA=(m.burnA||0)+dt;if(Math.random()<dt*8)S.parts.push({x:m.x+(Math.random()-.5)*.6,y:m.y+Math.random()*1.4,z:m.z+(Math.random()-.5)*.6,vx:0,vy:1.5,vz:0,t:0,c:'#ff8a2a'});
+  if(m.burnA>=1&&!(MOB[m.t]&&MOB[m.t].fi)){m.burnA=0;if(m.hp<=2){m.hurt=0;hitMob(m,2,0,0,MP.me)}else{m.hp-=2;m.hurt=.3}}}}
+
+// ================= 파이어 섬 =================
+const FCX=CX+115,FCZ=CZ-115,FIR=60,FTOP=32,FDEP=28,FGEN=1,VOLR=17,VOLH=12;// 아이스 섬 · 마을과 떨어진 곳 · 원블록에서 섬 끝까지 약 100칸
+const inFire=(x,z)=>Math.hypot(x-FCX,z-FCZ)<=FIR;
+const volH=d=>d>=VOLR?0:Math.max(0,Math.round(VOLH*(1-d/VOLR)**.9));// 화산 높이 (가운데로 갈수록 높아요 · 한 칸씩이라 걸어서 올라가요)
+const CRAT=4;// 분화구 반지름
+function genFire(w,seed){const r=rng(seed^0xf1e),I=(x,y,z)=>(y*OWZ+z)*OWX+x,put=(x,y,z,b,force)=>{if(x<0||y<0||z<0||x>=OWX||y>=64||z>=OWZ)return;const i=I(x,y,z);if(force||!w[i])w[i]=b};
+ const chests=[];
+ // 섬: 위는 화산재와 그을린 바위, 아래는 둥글게 (바닥에는 마그마)
+ for(let x=FCX-FIR;x<=FCX+FIR;x++)for(let z=FCZ-FIR;z<=FCZ+FIR;z++){const d=Math.hypot(x-FCX,z-FCZ);if(d>FIR)continue;const dep=Math.max(1,Math.floor(FDEP*Math.sqrt(Math.max(0,1-(d/FIR)**2)))),vh=volH(d),top=FTOP+vh;
+  for(let y=FTOP-dep;y<=top;y++){const fromTop=top-y,fromBot=y-(FTOP-dep);let b=fromTop===0?(vh>0||vhash(x,z,141)<.45?B.SCORCHED_ROCK:B.ASH_BLOCK):fromTop<=2?B.SCORCHED_ROCK:fromBot<=1?B.MAGMA:B.STONE;put(x,y,z,b)}}
+ // 분화구: 가운데를 파내고 바닥에 포탈 (보스방으로)
+ const ct=FTOP+VOLH-3;
+ for(let x=FCX-CRAT-1;x<=FCX+CRAT+1;x++)for(let z=FCZ-CRAT-1;z<=FCZ+CRAT+1;z++){const d=Math.hypot(x-FCX,z-FCZ);if(d>CRAT+.5)continue;for(let y=ct+1;y<=FTOP+VOLH+1;y++)put(x,y,z,0,true);put(x,ct,z,B.OBSIDIAN,true)}
+ for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)put(FCX+a,ct,FCZ+c,B.FIRE_PORTAL,true);
+ for(const [a,c] of [[-3,-3],[3,-3],[-3,3],[3,3]].map(([a,c])=>[Math.round(a*.8),Math.round(c*.8)])){put(FCX+a,ct+1,FCZ+c,B.OBSIDIAN,true);put(FCX+a,ct+2,FCZ+c,B.GLOWSTONE,true)}
+ // 화산 옆 용암 줄기 (마그마 블록 · 밟으면 데어요)
+ for(let k=0;k<4;k++){const a=k/4*6.283+r()*.5;for(let d=CRAT+2;d<VOLR+3;d++){const x=Math.round(FCX+Math.cos(a)*d),z=Math.round(FCZ+Math.sin(a)*d);let y=FTOP+VOLH+2;while(y>FTOP-2&&!w[I(x,y,z)])y--;if(w[I(x,y,z)])w[I(x,y,z)]=B.MAGMA}}
+ // 불씨 광석 · 석탄 · 금 덩어리
+ for(let k=0;k<30;k++){const a=r()*6.283,dd=r()*48,x=Math.round(FCX+Math.cos(a)*dd),z=Math.round(FCZ+Math.sin(a)*dd),y=FTOP-5-Math.floor(r()*14),ore=[B.EMBER_ORE,B.EMBER_ORE,B.EMBER_ORE,B.COAL,B.GOLD,B.IRON,B.REDSTONE_ORE][Math.floor(r()*7)];
+  for(let i=0;i<5;i++){const X=x+Math.floor(r()*2),Y=y+Math.floor(r()*2),Z=z+Math.floor(r()*2);if(w[I(X,Y,Z)]===B.STONE)w[I(X,Y,Z)]=ore}}
+ const farVol=(x,z,m)=>Math.hypot(x-FCX,z-FCZ)>VOLR+m;
+ // 흑요석 보물 금고 (안에 보물 상자) — 다이아몬드 곡괭이로 캐거나 TNT로 열어요
+ const vt=[];for(let k=0;k<5;k++){let x,z,t=0;do{const a=k/5*6.283+r()*.7,dd=VOLR+10+r()*(FIR-VOLR-20);x=Math.round(FCX+Math.cos(a)*dd);z=Math.round(FCZ+Math.sin(a)*dd);t++}while(t<20&&vt.some(g=>Math.hypot(g[0]-x,g[1]-z)<14));vt.push([x,z]);
+  for(let a=-2;a<=2;a++)for(let c=-2;c<=2;c++)for(let y=0;y<=4;y++){const e=Math.abs(a)===2||Math.abs(c)===2||y===0||y===4;if(Math.abs(a)===2&&Math.abs(c)===2&&y===4)continue;put(x+a,FTOP+y,z+c,e?B.OBSIDIAN:0,true)}
+  put(x,FTOP+1,z,B.STORE,true);put(x,FTOP+3,z,B.GLOWSTONE,true);chests.push([x,FTOP+1,z])}
+ const nearVault=(x,z,m)=>vt.some(g=>Math.hypot(g[0]-x,g[1]-z)<m);
+ // 용암 웅덩이 (작고 얕아요 · 둘레는 막혀 있어요)
+ for(let k=0;k<6;k++){const a=r()*6.283,dd=VOLR+6+r()*(FIR-VOLR-16),x=Math.round(FCX+Math.cos(a)*dd),z=Math.round(FCZ+Math.sin(a)*dd);if(nearVault(x,z,7))continue;const rr=1+Math.floor(r()*2);
+  for(let a2=-rr;a2<=rr;a2++)for(let c=-rr;c<=rr;c++){if(a2*a2+c*c>rr*rr+.5)continue;put(x+a2,FTOP,z+c,LAVA[0],true);put(x+a2,FTOP-1,z+c,B.MAGMA,true)}
+  for(let a2=-rr-1;a2<=rr+1;a2++)for(let c=-rr-1;c<=rr+1;c++){const q=a2*a2+c*c;if(q>rr*rr+.5&&q<=(rr+1)*(rr+1)+.5)put(x+a2,FTOP,z+c,B.SCORCHED_ROCK,true)}}
+ // 흑요석 가시
+ for(let k=0;k<10;k++){const a=r()*6.283,dd=VOLR+4+r()*(FIR-VOLR-10),x=Math.round(FCX+Math.cos(a)*dd),z=Math.round(FCZ+Math.sin(a)*dd);if(nearVault(x,z,6))continue;const h=4+Math.floor(r()*7);
+  for(let y=1;y<=h;y++){const rad=y<h*.4?1:0;for(let a2=-rad;a2<=rad;a2++)for(let c=-rad;c<=rad;c++)if(Math.abs(a2)+Math.abs(c)<=rad)put(x+a2,FTOP+y,z+c,B.OBSIDIAN)}if(r()<.5)put(x,FTOP+h+1,z,B.MAGMA)}
+ // 불탄 나무 (잎이 없어요)
+ for(let k=0;k<26;k++){const a=r()*6.283,dd=VOLR+3+r()*(FIR-VOLR-8),x=Math.round(FCX+Math.cos(a)*dd),z=Math.round(FCZ+Math.sin(a)*dd);if(nearVault(x,z,5)||w[I(x,FTOP+1,z)]||w[I(x,FTOP,z)]===LAVA[0])continue;const h=3+Math.floor(r()*4);
+  for(let y=1;y<=h;y++)put(x,FTOP+y,z,B.SPRUCE_LOG||B.LOG,true);const br=Math.floor(r()*4),dx=[1,-1,0,0][br],dz=[0,0,1,-1][br];put(x+dx,FTOP+h-1,z+dz,B.SPRUCE_LOG||B.LOG);put(x-dx,FTOP+h,z-dz,B.SPRUCE_LOG||B.LOG)}
+ return chests}
+function fireChestLoot(r){const P=[['ember',4],['blaze_rod',2],['fire_pepper',3],['golden_apple',2],['return_ticket',1],['magma_cream',4],['obsidian',6],['gold',6],['xp_bottle',6],['crystal',2],['ebook',1],['ember_block',1]],out=[];
+ const n=4+Math.floor(r()*3);for(let i=0;i<n;i++){const [k,m]=P[Math.floor(r()*P.length)];
+  if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(r()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(r()*2)}});continue}if(!ITEM[k])continue;out.push({k,n:1+Math.floor(r()*m)})}
+ const a=new Array(27).fill(null);out.forEach((q,i)=>{a[i*3%27]=q});return a}
+// 섬이 없는 월드(예전 월드 · 새 월드)에 파이어 섬을 놓아요
+function ensureFire(){if((S.fire|0)>=FGEN)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*64*OWZ)return;const sd=seedOf((S.code||'w')+'fire');
+ const ch=genFire(ow,sd),r=rng(sd^99);for(const [x,y,z] of ch){const k=x+','+y+','+z;if(!S.chests[k])S.chests[k]=fireChestLoot(r)}S.fire=FGEN;S.fgob=S.fgob||{sp:0,left:6,staff:0};for(const c of chunks)c.dirty=true;LT.dirty=true}
+
+// ================= 화산 도깨비 · 화염 거인 =================
+MOBT.push('fire_goblin','fire_giant');
+MOB.fire_goblin={n:'화산 도깨비',hp:30,sp:2.8,xp:14,fi:1,stay:1};
+MOB.fire_giant={n:'화염 거인',hp:420,sp:1.4,xp:260,fi:1,stay:1,boss:1,sc:2.3,hr:1.25,hc:1.7};
+Object.assign(DEATH,{fire_goblin:'화산 도깨비의 불덩이에 맞았어요',fire_giant:'화염 거인에게 당했어요'});
+MESH.fire_goblin=v=>{const bx=G.Vox.box,skin='#e8502a',dk='#9a2a14',belly='#ffb070',horn='#f4e8d0';
+ bx(v,-.16,0,-.08,-.04,.4,.06,dk);bx(v,.04,0,-.08,.16,.4,.06,dk);bx(v,-.24,.4,-.14,.24,.92,.14,skin);bx(v,-.14,.46,.14,.14,.8,.15,belly);bx(v,-.26,.4,-.16,.26,.5,.16,'#5a3a1a');
+ bx(v,-.34,.5,-.06,-.24,.9,.06,skin);bx(v,.24,.5,-.06,.34,.9,.06,skin);bx(v,-.24,.92,-.2,.24,1.34,.2,skin);
+ bx(v,-.22,1.32,-.04,-.14,1.52,.04,horn);bx(v,.14,1.32,-.04,.22,1.52,.04,horn);bx(v,-.2,1.5,-.02,-.16,1.58,.02,horn);bx(v,.16,1.5,-.02,.2,1.58,.02,horn);
+ bx(v,-.15,1.12,.2,-.05,1.2,.21,'#fff0a0');bx(v,.05,1.12,.2,.15,1.2,.21,'#fff0a0');bx(v,-.1,.98,.2,.1,1.02,.21,'#4a0a0a');bx(v,-.08,1.0,.2,-.04,1.04,.215,'#ffffff');bx(v,.04,1.0,.2,.08,1.04,.215,'#ffffff');
+ bx(v,.32,.6,.06,.38,1.3,.12,'#5e3a1a');bx(v,.28,1.28,.02,.42,1.42,.16,'#ffb030');bx(v,.31,1.42,.05,.39,1.5,.13,'#ff5a1a')};
+MESH.fire_giant=v=>{const bx=G.Vox.box,rk='#3a2226',rk2='#4a2c2e',lava='#ff6a1a',hot='#ffb030';
+ bx(v,-.22,0,-.12,-.04,.44,.1,rk);bx(v,.04,0,-.12,.22,.44,.1,rk);bx(v,-.3,.44,-.18,.3,1.02,.18,rk2);
+ for(const [a,b2] of [[-.18,.6],[.08,.78],[-.05,.52],[.16,.9],[-.2,.88]])bx(v,a,b2,.18,a+.08,b2+.04,.19,lava);bx(v,-.1,.62,.18,.1,.82,.19,hot);
+ bx(v,-.42,.5,-.1,-.3,1.0,.1,rk);bx(v,.3,.5,-.1,.42,1.0,.1,rk);bx(v,-.44,.42,-.12,-.3,.54,.12,lava);bx(v,.3,.42,-.12,.44,.54,.12,lava);
+ bx(v,-.22,1.02,-.2,.22,1.4,.2,rk2);bx(v,-.16,1.16,.2,-.06,1.24,.21,hot);bx(v,.06,1.16,.2,.16,1.24,.21,hot);bx(v,-.12,1.06,.2,.12,1.09,.21,lava);
+ bx(v,-.32,1.3,-.04,-.22,1.4,.06,'#e8d8c0');bx(v,-.38,1.38,-.03,-.3,1.58,.05,'#e8d8c0');bx(v,.22,1.3,-.04,.32,1.4,.06,'#e8d8c0');bx(v,.3,1.38,-.03,.38,1.58,.05,'#e8d8c0');
+ for(const a of [-.14,-.02,.1])bx(v,a,1.4,-.06,a+.06,1.48+Math.abs(a)*.6,.04,lava)};
+function fTop(x,z){let y=Math.min(WY-2,FTOP+VOLH+4);while(y>0&&!solidB(getB(x,y,z)))y--;return y}
+// 섬 땅을 밟으면 도깨비 6마리가 나타나요 (한 번 잡으면 다시는 안 나와요)
+function fireTick(dt){burnTick(dt);fireRoomTick(dt);if(S.dim!=='o'||!S.fgob||(MP.on&&!MP.host))return;const E=S.fgob;
+ if(!E.sp){if(S.dead||!inFire(PL.x,PL.z)||!PL.ground||PL.y<FTOP+.5||PL.y>FTOP+VOLH+6)return;E.sp=1;E.left=6;spawnGoblins(6);banner('파이어 섬','화산 도깨비들이 나타났어요! 불덩이를 조심해요');return}
+ if(E.left>0&&!S.fgobLoaded){S.fgobLoaded=1;const have=S.mobs.filter(m=>m.t==='fire_goblin'&&!m.boss2).length;if(have<E.left)spawnGoblins(E.left-have)}}
+function spawnGoblins(n,at){for(let k=0;k<n;k++){for(let t=0;t<40;t++){let x,z,y;if(at){const a=Math.random()*6.283;x=Math.floor(at[0]+Math.cos(a)*6);z=Math.floor(at[2]+Math.sin(a)*6);y=at[1]-1}else{const a=Math.random()*6.283,dd=VOLR+4+Math.random()*(FIR-VOLR-10);x=Math.floor(FCX+Math.cos(a)*dd);z=Math.floor(FCZ+Math.sin(a)*dd);if(Math.hypot(x-PL.x,z-PL.z)<10)continue;y=fTop(x,z);if(y<FTOP-2)continue}
+  if(getB(x,y+1,z)||getB(x,y+2,z)||!solidB(getB(x,y,z)))continue;const m=newMob('fire_goblin',x+.5,y+1,z+.5);m.keep=1;if(at)m.boss2=1;S.mobs.push(m);
+  for(let i=0;i<14;i++)S.parts.push({x:m.x,y:m.y+.6,z:m.z,vx:(Math.random()-.5)*3,vy:Math.random()*3,vz:(Math.random()-.5)*3,t:0,c:i%2?'#ffb030':'#ff5a1a'});break}}}
+function fireStep(m,dt,tg,near,nd){if(m.t==='fire_goblin')return goblinAI(m,dt,near,nd);if(m.t==='fire_giant')return giantAI(m,dt,tg,near,nd);return false}
+function fireShot(m,tg,o){o=o||{};const h0=o.y||1.1,org=[m.x,m.y+h0,m.z],dx=tg[0]-org[0],dy=tg[1]+.6-org[1],dz=tg[2]-org[2],d3=Math.hypot(dx,dy,dz)||1;if(!o.noBlock){const blk=ray(org,[dx/d3,dy/d3,dz/d3],d3);if(blk&&blk.t<d3-.6)return}
+ const sp=o.sp||14;shootArrow({x:org[0]+dx/d3*.7,y:org[1]+dy/d3*.7,z:org[2]+dz/d3*.7,vx:dx/d3*sp,vy:dy/d3*sp,vz:dz/d3*sp,own:'m',dmg:o.dmg||[0,3,4][DIFF_I()]||3,kb:1,fb:o.big?2:1,fire:1,src:m.t});snd('bow',null,m.x,m.y,m.z)}
+function goblinAI(m,dt,near,nd){const M=MOB[m.t];let mx=0,mz=0;m.slowT=Math.max(0,(m.slowT||0)-dt);const sp=M.sp*(m.slowT>0?.5:1);
+ if(near&&nd<24){const dx=near[0]-m.x,dz=near[2]-m.z,l=Math.hypot(dx,dz)||1;m.yaw=Math.atan2(dx,dz);
+  if(nd<2.2){m.hit=(m.hit??.6)-dt;if(m.hit<=0){m.hit=1.2;S.hurtT=Math.min(S.hurtT,0);hurt([0,3,4][DIFF_I()]||3,'fire_goblin',dx/l*.8,dz/l*.8);setBurn(3)}}
+  else if(nd<6){mx=-dx/l*.7;mz=-dz/l*.7}else if(nd>13){mx=dx/l;mz=dz/l}else{const s=(m.id%2?1:-1);mx=-dz/l*s*.6;mz=dx/l*s*.6}
+  m.shoot=(m.shoot??1.4)-dt;if(m.shoot<=0&&nd<20&&nd>=2.2){m.shoot=2.2+Math.random()*1.2;fireShot(m,near)}}
+ else{m.ai.tt-=dt;if(m.ai.tt<=0){m.ai.tt=2+Math.random()*3;m.ai.go=Math.random()<.6;m.yaw=Math.random()*6.283}if(m.ai.go){mx=Math.sin(m.yaw);mz=Math.cos(m.yaw)}}
+ if((mx||mz)&&m.ground&&!groundAhead(m.x+mx*.8,m.y+.1,m.z+mz*.8)){mx=mz=0;m.ai.tt=0}
+ const hit=moveBody(m,(mx*sp+m.kx)*dt,0,(mz*sp+m.kz)*dt);m.kx*=Math.exp(-5*dt);m.kz*=Math.exp(-5*dt);if(hit&&m.ground&&(mx||mz)){m.vy=7.4;m.ground=false}
+ m.vy=Math.max(-26,m.vy-22*dt);moveBody(m,0,m.vy*dt,0);m.walk=mx||mz?1:0;if(m.y<-8){m.gone=true}return true}
+function fireLoot(t,x,y,z){const r=n=>Math.floor(Math.random()*(n+1));
+ if(t==='fire_goblin'){spawnDrop('ember',1+r(1),x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2);if(Math.random()<.5)spawnDrop('coal',1+r(2),x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2);if(Math.random()<.3)spawnDrop('fire_pepper',1,x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2);addXp(14,x,y+1.2,z);
+  if(S.dim!=='o')return;const E=S.fgob||{};E.left=Math.max(0,(E.left||1)-1);const give=!E.staff&&(Math.random()<.3||E.left===0);if(give){E.staff=1;spawnDrop('fire_staff',1,x,y+.6,z,0,4,0);banner('화염 지팡이!','도깨비의 지팡이를 얻었어요. 화살 없이 불덩이를 쏘고 부서지지 않아요')}
+  if(E.left===0)banner('화산 도깨비를 모두 물리쳤어요!','화산 꼭대기 분화구의 포탈로 들어가면 화염 거인이 기다려요');S.fgob=E}}
+
+// ================= 화염 거인 보스방 (아이스 섬 보스방 자리를 같이 써요 · S.bossK='fire') =================
+// 1: 화염 숨결 (날아갈 길을 보여 주고 2.5초 뒤에 큰 불덩이 · 맞으면 불붙어요) · 계속
+// 2: 운석 (3×3 범위를 보여 주고 2초 뒤에 떨어져요 · 그 자리가 8초 동안 타올라요)
+// 3: 불기둥 (떨어질 곳들을 보여 주고 2초 뒤에 솟아요)
+// 체력이 절반이 되면 화를 내며 도깨비 2마리를 불러요 · 더 빨라져요
+const FKING=()=>S.mobs.find(m=>m.t==='fire_giant')||[...(MP.mobs?MP.mobs.values():[])].find(m=>m.t==='fire_giant');
+function giantAI(m,dt,tg,near,nd){const M=MOB[m.t];m.slowT=Math.max(0,(m.slowT||0)-dt);if(S.dim!=='b'){m.gone=true;return true}
+ const half=m.hp<M.hp*.5;if(half&&!m.rage){m.rage=1;S.shake=.5;banner('화염 거인이 화가 났어요!','도깨비 2마리가 나타났어요 · 공격이 빨라져요');spawnGoblins(2,[m.x,BR.fy+1,m.z])}
+ m.ang=(m.ang||0)+dt*(half?.55:.3);const T=[32+Math.cos(m.ang)*7,32+Math.sin(m.ang*1.3)*7],dx0=T[0]-m.x,dz0=T[1]-m.z,l0=Math.hypot(dx0,dz0)||1,spd=M.sp*(m.slowT>0?.5:1);
+ if(l0>.5)moveBody(m,dx0/l0*spd*dt,0,dz0/l0*spd*dt);m.vy=Math.max(-26,m.vy-22*dt);moveBody(m,0,m.vy*dt,0);m.walk=1;
+ if(Math.random()<dt*10)S.parts.push({x:m.x+(Math.random()-.5)*1.2,y:m.y+2.6+Math.random()*.8,z:m.z+(Math.random()-.5)*1.2,vx:0,vy:2,vz:0,t:0,c:Math.random()<.5?'#ffb030':'#ff5a1a'});
+ if(near){m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);
+  // 너무 가까이 오면 땅을 쾅! (밀쳐내요 · 불붙어요)
+  if(nd<2.9){m.push=(m.push||0)-dt;if(m.push<=0){m.push=1.6;const l=Math.hypot(PL.x-m.x,PL.z-m.z)||1;if(Math.hypot(PL.x-m.x,PL.z-m.z)<3.1){S.hurtT=Math.min(S.hurtT,0);hurt([0,5,7][DIFF_I()]||5,'fire_giant',(PL.x-m.x)/l*2.4,(PL.z-m.z)/l*2.4);setBurn(3)}S.shake=.25;for(let i=0;i<18;i++)S.parts.push({x:m.x,y:m.y+.4,z:m.z,vx:(Math.random()-.5)*9,vy:Math.random()*2,vz:(Math.random()-.5)*9,t:0,c:i%2?'#ff8a2a':'#3a2226'})}}
+  m.p1=(m.p1??2.5)-dt;if(m.p1<=0){m.p1=half?1.6:2.3;const a=Math.atan2(near[0]-m.x,near[2]-m.z);bfxAdd({k:'fline',x:m.x,z:m.z,a,len:42,t:2.5,y:BR.fy+1})}
+  m.spT=(m.spT??4)-dt;if(m.spT<=0){m.spT=half?3.6:4.6;if(Math.random()<.5){const cx=Math.floor(near[0])+.5,cz=Math.floor(near[2])+.5;bfxAdd({k:'fsq',x:cx,z:cz,t:2,y:BR.fy+1});if(half){const a=Math.random()*6.283;bfxAdd({k:'fsq',x:clamp(Math.floor(near[0]+Math.cos(a)*4)+.5,BR.x0+2,BR.x1-1),z:clamp(Math.floor(near[2]+Math.sin(a)*4)+.5,BR.z0+2,BR.z1-1),t:2.4,y:BR.fy+1})}}
+   else{const N=half?11:8;bfxAdd({k:'fdot',x:near[0],z:near[2],t:2,y:BR.fy+1});for(let i=1;i<N;i++){const a=i/N*6.283+Math.random()*.4,d=3+Math.random()*4;bfxAdd({k:'fdot',x:clamp(near[0]+Math.cos(a)*d,BR.x0+1,BR.x1),z:clamp(near[2]+Math.sin(a)*d,BR.z0+1,BR.z1),t:2+Math.random()*.4,y:BR.fy+1})}}}}
+ return true}
+// 보스방 공격 터뜨리기 (bfxFire에서 불러요)
+function fireBfx(f){const k=FKING();
+ if(f.k==='fline'){if(!MP.on||MP.host){const sx=k?k.x:f.x,sz=k?k.z:f.z;shootArrow({x:sx+Math.sin(f.a)*1.4,y:BR.fy+2.2,z:sz+Math.cos(f.a)*1.4,vx:Math.sin(f.a)*26,vy:-.2,vz:Math.cos(f.a)*26,own:'m',dmg:[0,5,6][DIFF_I()]||5,kb:1.5,fb:2,fire:1,ng:1,src:'fire_giant'})}snd('bow')}
+ else if(f.k==='fsq'){S.bfxv.push({k:'meteor',x:f.x,y:BR.fy+12,z:f.z,vx:0,vy:-34,vz:0,t:0,life:.32});setTimeout(()=>{if(!S||S.dim!=='b')return;S.shake=.4;snd('boom',null,f.x,BR.fy+1,f.z);
+   for(let i=0;i<28;i++)S.parts.push({x:f.x,y:BR.fy+1.2,z:f.z,vx:(Math.random()-.5)*8,vy:Math.random()*5,vz:(Math.random()-.5)*8,t:0,c:i%3?'#ff8a2a':'#3a2226'});
+   if(!S.dead&&Math.abs(PL.x-f.x)<=1.6&&Math.abs(PL.z-f.z)<=1.6&&onFloor()){S.hurtT=Math.min(S.hurtT,0);hurt([0,8,10][DIFF_I()]||8,'fire_giant',0,0);setBurn(4)}
+   if(!MP.on||MP.host)for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const X=Math.floor(f.x)+a,Z=Math.floor(f.z)+c;if(X<BR.x0||X>BR.x1||Z<BR.z0||Z>BR.z1)continue;if(getB(X,BR.fy,Z)===B.PRIMAL_BASALT){ed(X,BR.fy,Z,B.BURNING_FLOOR);S.slicks.push([X,BR.fy,Z,B.PRIMAL_BASALT,S.t+8])}}},320)}
+ else if(f.k==='fdot'){S.bfxv.push({k:'pillar',x:f.x,y:BR.fy+1,z:f.z,vx:0,vy:0,vz:0,t:0,life:.7});setTimeout(()=>{if(!S||S.dim!=='b'||S.dead)return;for(let i=0;i<8;i++)S.parts.push({x:f.x+(Math.random()-.5),y:BR.fy+1.2,z:f.z+(Math.random()-.5),vx:0,vy:5+Math.random()*4,vz:0,t:0,c:i%2?'#ffb030':'#ff5a1a'});
+   if(Math.hypot(PL.x-f.x,PL.z-f.z)<1.6&&PL.y<BR.fy+4){S.hurtT=Math.min(S.hurtT,0);hurt([0,5,6][DIFF_I()]||5,'fire_giant',0,0);setBurn(3)}},150)}}
+// 타오르는 바닥: 밟으면 데고 불붙어요 · 8초 뒤에 식어요
+function fireRoomTick(dt){if(S.dim!=='b'||S.bossK!=='fire')return;if(!MP.on||MP.host){const keep=[];for(const s of S.slicks||[]){if(s[4]&&S.t>=s[4]){if(getB(s[0],s[1],s[2])===B.BURNING_FLOOR)ed(s[0],s[1],s[2],s[3]);continue}keep.push(s)}S.slicks=keep}
+ const under=getB(Math.floor(PL.x),Math.floor(PL.y-.1),Math.floor(PL.z));if(PL.ground&&under===B.BURNING_FLOOR&&!S.dead){S.fireFl=(S.fireFl||0)+dt;if(S.fireFl>=.6){S.fireFl=0;if(!fxLv('fire_res')){S.hurtT=Math.min(S.hurtT,0);hurt(2,'fire')}setBurn(2)}}else S.fireFl=.4}
+function giantDead(m){S.bossOut=(S.bossOut||0)+1;revertSlick();S.bfx=[];addXp(260);for(const q of S.mobs)if(q.t==='fire_goblin'&&q.boss2)q.gone=true;
+ const n=6+Math.floor(Math.random()*7);spawnDrop('ember',n,m.x,m.y+1,m.z,0,4,0);spawnDrop('giant_horns',1,m.x,m.y+1.2,m.z,1,4,0);spawnDrop('ember_block',1,m.x,m.y+1.2,m.z,-1,4,1);
+ let np=1;if(MP.on)for(const r of MP.peers.values())if(r.x!=null&&(r.dim||'o')==='b')np++;spawnDrop('return_ticket',np,m.x,m.y+1.2,m.z,-1,4,0);
+ const E=S.fgob||(S.fgob={sp:1,left:0,staff:0});if(!E.staff){E.staff=1;spawnDrop('fire_staff',1,m.x,m.y+1.2,m.z,0,4,-1)}
+ banner('화염 거인을 물리쳤어요!',`불씨 조각 ${n}개 · 뿔 투구 · 불씨 블록 · 귀환권${np>1?` ${np}장 (한 사람에 하나씩)`:''}! 귀환권을 쓰면 원블록으로 돌아가요`);S.shake=.7}
+// ---- 그리기: 공격 표시 · 떨어지는 운석 · 불기둥 ----
+const FT_COL='#ff3a0a',FT_FILL='#ff7a2a',FT_HI='#fff0a0';
+const fLineMesh=L=>v=>{const bx=G.Vox.box;bx(v,-.8,0,0,.8,.03,L,FT_FILL);bx(v,-.85,0,0,-.62,.16,L,FT_COL);bx(v,.62,0,0,.85,.16,L,FT_COL);bx(v,-.14,.02,0,.14,.07,L,FT_HI);for(let z=2;z<L;z+=3)bx(v,-.5,.03,z,.5,.08,z+.35,FT_HI)};
+const fSqMesh=v=>{const bx=G.Vox.box;bx(v,-1.55,0,-1.55,1.55,.18,-1.3,FT_COL);bx(v,-1.55,0,1.3,1.55,.18,1.55,FT_COL);bx(v,-1.55,0,-1.55,-1.3,.18,1.55,FT_COL);bx(v,1.3,0,-1.55,1.55,.18,1.55,FT_COL);bx(v,-.12,0,-.12,.12,5,.12,FT_COL);bx(v,-.35,5,-.35,.35,5.7,.35,FT_HI)};
+const fSqFill=v=>{G.Vox.box(v,-1.5,0,-1.5,1.5,.02,1.5,FT_FILL)};
+const fRing=v=>{const bx=G.Vox.box;for(let i=0;i<20;i++){const a=i/20*6.283,x=Math.cos(a)*1.45,z=Math.sin(a)*1.45;bx(v,x-.2,0,z-.2,x+.2,.16,z+.2,FT_COL)}bx(v,-.08,0,-.08,.08,6,.08,FT_HI)};
+const fDot=v=>{G.Vox.box(v,-1.05,0,-1.05,1.05,.02,1.05,FT_FILL)};
+const METEOR_MESH=v=>{const bx=G.Vox.box;bx(v,-.6,-.6,-.6,.6,.6,.6,'#3a2226');bx(v,-.45,-.7,-.45,.45,-.5,.45,'#ff6a1a');bx(v,-.3,.5,-.3,.3,1.4,.3,'#ff9a2a');bx(v,-.15,1.4,-.15,.15,2.2,.15,'#ffd060');bx(v,.2,0,.6,.4,.2,.62,'#ffb030');bx(v,-.62,.1,-.2,-.6,.3,0,'#ffb030')};
+const PILLAR_MESH=v=>{const bx=G.Vox.box;bx(v,-.5,0,-.5,.5,1.6,.5,'#ff5a1a');bx(v,-.35,1.6,-.35,.35,3.2,.35,'#ff9a2a');bx(v,-.2,3.2,-.2,.2,4.4,.2,'#ffd060');bx(v,-.1,4.4,-.1,.1,5,.1,'#fff0a0')};
+function fireMeshes(ml,now){for(const f of S.bfx||[]){if(f.done||f.k[0]!=='f')continue;const p=1-Math.max(0,f.t)/f.t0,blink=f.t<1.2?Math.floor(now*(f.t<.5?16:9))%2:Math.floor(now*3)%2,tint=blink?[1,1,.7,.55]:null;
+  if(f.k==='fline'){const k=FKING(),x=k?k.x:f.x,z=k?k.z:f.z;ml.push({key:'ftl42',make:fLineMesh(42),x,y:f.y+.02,z,yaw:f.a,tint,lit:1,glow:1})}
+  else if(f.k==='fsq'){ml.push({key:'ftsq',make:fSqMesh,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'ftsqf',make:fSqFill,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}
+  else if(f.k==='fdot'){ml.push({key:'ftring',make:fRing,x:f.x,y:f.y+.02,z:f.z,tint,lit:1,glow:1});ml.push({key:'ftdot',make:fDot,x:f.x,y:f.y+.01,z:f.z,s:Math.max(.05,p),tint,lit:1,glow:1})}}
+ for(const v of S.bfxv||[]){if(v.k==='meteor')ml.push({key:'fmeteor',make:METEOR_MESH,x:v.x,y:v.y,z:v.z,yaw:now*4,lit:1,glow:1});else if(v.k==='pillar')ml.push({key:'fpillar',make:PILLAR_MESH,x:v.x,y:v.y,z:v.z,s:Math.min(1,v.t/.15),yaw:now*2,lit:1,glow:1})}}
 
 // ---------------- 그리기 ----------------
 
@@ -9247,7 +9449,7 @@ function mpPeer(p){const s=p.presence||{},o=s.ob;if(!o)return;let r=MP.peers.get
  if(MP.host&&Array.isArray(o.h)){if(ap.h==null)ap.h=0;for(const e of o.h){if(!Array.isArray(e)||e[0]<=ap.h)continue;ap.h=e[0];const m=S.mobs.find(q=>q.id===e[1]);if(!m)continue;if(e[2]<0){if(m.t==='sheep')m.shorn=60}else hitMob(m,clamp(+e[2]||1,0,25),clamp(+e[3]||0,-3,3),clamp(+e[4]||0,-3,3),clean(o.id))}}
  if(!MP.host&&p.peer===MP.hostPeer){mobSync(o);syncInJoin(o);if(Array.isArray(o.fl))for(const F of o.fl){if(!Array.isArray(F)||F[0]<=MP.fseen)continue;MP.fseen=F[0];fillApply(F)}if(typeof o.t==='number'&&Math.abs(o.t-S.t)>3)S.t=o.t;if(Array.isArray(o.e)){const first=o.e.length?o.e[0][0]:0;if(first>MP.seq+1&&!S.reloading){S.reloading=true;reloadFromServer()}
   for(const e of o.e){if(!Array.isArray(e)||e[0]<=MP.seq)continue;MP.seq=e[0];const [,x,y,z,b,di]=e;if(!inW(x,y,z))continue;const dd=DIMS[di|0]||'o';if(dd===S.dim)setB(x,y,z,b);else getWorld(dd)[idx(x,y,z)]=b}}}}
-function mobSync(o){MP.mdim=DIMS[o.md|0]||'o';if(Array.isArray(o.ar)){MP.arSeen=MP.arSeen||new Set();for(const a of o.ar){if(!Array.isArray(a)||MP.arSeen.has(a[0]))continue;MP.arSeen.add(a[0]);S.arrows.push({id:'r'+a[0],own:'m',t:0,stuck:0,x:a[1]/20,y:a[2]/20,z:a[3]/20,vx:a[4]/10,vy:a[5]/10,vz:a[6]/10,dmg:clamp(+a[7]||2,0,8),kb:1,fb:a[8]|0,ice:a[9]&1,ng:a[9]&2?1:0,big:a[9]&4?1:0})}if(MP.arSeen.size>300)MP.arSeen=new Set([...MP.arSeen].slice(-100))}
+function mobSync(o){MP.mdim=DIMS[o.md|0]||'o';if(Array.isArray(o.ar)){MP.arSeen=MP.arSeen||new Set();for(const a of o.ar){if(!Array.isArray(a)||MP.arSeen.has(a[0]))continue;MP.arSeen.add(a[0]);S.arrows.push({id:'r'+a[0],own:'m',t:0,stuck:0,x:a[1]/20,y:a[2]/20,z:a[3]/20,vx:a[4]/10,vy:a[5]/10,vz:a[6]/10,dmg:clamp(+a[7]||2,0,8),kb:1,fb:a[8]|0,ice:a[9]&1,ng:a[9]&2?1:0,big:a[9]&4?1:0,fire:a[9]&8?1:0,src:a[9]&8?'fire_goblin':undefined})}if(MP.arSeen.size>300)MP.arSeen=new Set([...MP.arSeen].slice(-100))}
  if(o.cx&&typeof o.cx==='object'){const ack=(o.ca&&o.ca[MP.me])|0,open=panelKind==='obinv'&&S.ui&&S.ui.kind==='chest'?S.ui.fk:null;
   for(const [k,a] of Object.entries(o.cx)){if(!Array.isArray(a))continue;if(k===open&&(ack<MP.cwseq||MP.cdirty||DR))continue;const nw=[...Array(27).keys()].map(i=>unpackQ(a[i])),old=S.chests[k];const ch=!old||JSON.stringify(old.map(packQ))!==JSON.stringify(nw.map(packQ));S.chests[k]=nw;if(ch&&k===open)renderInv()}}
  if(Array.isArray(o.m)){const seen=new Set();for(const a of o.m){if(!Array.isArray(a)||!MOBT[a[1]])continue;seen.add(a[0]);let q=MP.mobs.get(a[0]);const tx=a[2]/20,ty=a[3]/20,tz=a[4]/20;
@@ -9258,7 +9460,7 @@ function mobSync(o){MP.mdim=DIMS[o.md|0]||'o';if(Array.isArray(o.ar)){MP.arSeen=
 async function reloadFromServer(){try{const r=await loadWorld(MP.code);S.worlds.o=unpackO(r.data);if(r.data.wn)S.worlds.n=unpackWorld(r.data.wn,W64);if(r.data.we)S.worlds.e=unpackWorld(r.data.we,W64);setDimSize(S.dim);world=getWorld(S.dim);for(const c of chunks)c.dirty=true;MP.seq=r.data.seq||0;S.snapSeq=MP.seq}catch(e){}S.reloading=false}
 function mpTick(dt){if(!MP.on)return;if(!MP.host)for(const q of MP.mobs.values()){const k=Math.min(1,dt*10);q.x+=(q.tx-q.x)*k;q.y+=(q.ty-q.y)*k;q.z+=(q.tz-q.z)*k;q.hurt=Math.max(0,q.hurt-dt)}for(const r of MP.peers.values()){if(r.x==null)continue;r.hurtT=Math.max(0,(r.hurtT||0)-dt);const k=Math.min(1,dt*10);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k;r.z+=(r.tz-r.z)*k}
  MP.sendT-=dt;if(MP.sendT>0)return;MP.sendT=.12;const o={p:[Math.round(PL.x*20),Math.round(PL.y*20),Math.round(PL.z*20),Math.round(PL.face*100),DIMS.indexOf(S.dim)],w:PL.walkT?1:0,id:MP.me,dd:S.dead?2:creative()?1:0};if(MP.pv&&MP.pv.length)o.pv=MP.pv;if(MP.host)o.pvp=S.set.pvp===0?0:1;
- if(MP.host){o.e=MP.log;o.t=Math.round(S.t);o.md=DIMS.indexOf(S.dim);o.m=S.mobs.slice(0,16).map(m=>[m.id,MOBT.indexOf(m.t),Math.round(m.x*20),Math.round(m.y*20),Math.round(m.z*20),Math.round(m.yaw*100),(m.hurt>0?1:0)|(m.shorn?4:0)|(m.ground?8:0)|(m.walk?16:0)|(m.owner||m.tame?32:0)|(m.saddle?64:0),Math.round(m.fuse*10)]);if(MP.ev.length>20)MP.ev=MP.ev.slice(-20);o.v=MP.ev;o.ar=S.arrows.filter(a=>a.own==='m'&&!a.stuck).slice(0,12).map(a=>[a.id,Math.round(a.x*20),Math.round(a.y*20),Math.round(a.z*20),Math.round(a.vx*10),Math.round(a.vy*10),Math.round(a.vz*10),a.dmg,a.fb|0,(a.ice?1:0)|(a.ng?2:0)|(a.big?4:0)]);
+ if(MP.host){o.e=MP.log;o.t=Math.round(S.t);o.md=DIMS.indexOf(S.dim);o.m=S.mobs.slice(0,16).map(m=>[m.id,MOBT.indexOf(m.t),Math.round(m.x*20),Math.round(m.y*20),Math.round(m.z*20),Math.round(m.yaw*100),(m.hurt>0?1:0)|(m.shorn?4:0)|(m.ground?8:0)|(m.walk?16:0)|(m.owner||m.tame?32:0)|(m.saddle?64:0),Math.round(m.fuse*10)]);if(MP.ev.length>20)MP.ev=MP.ev.slice(-20);o.v=MP.ev;o.ar=S.arrows.filter(a=>a.own==='m'&&!a.stuck).slice(0,12).map(a=>[a.id,Math.round(a.x*20),Math.round(a.y*20),Math.round(a.z*20),Math.round(a.vx*10),Math.round(a.vy*10),Math.round(a.vz*10),a.dmg,a.fb|0,(a.ice?1:0)|(a.ng?2:0)|(a.big?4:0)|(a.fire?8:0)]);
   const cx={};let nC=0;for(const [k,a] of Object.entries(S.chests)){if(nC>=10)break;if(a.some(Boolean)||Object.values(MP.ap).some(q=>q.co===k)){cx[k]=a.map(packQ);nC++}}o.cx=cx;o.ca={};for(const q of Object.values(MP.ap))if(q.id)o.ca[q.id]=q.cw||0}
  syncOut(o);if(MP.host&&MP.flog.length)o.fl=MP.flog;if(MP.tw.length){const t0=Date.now()-15000;MP.tw=MP.tw.filter(e=>e[e.length-1]>t0);if(MP.tw.length)o.tw=MP.tw.map(e=>e)}if(!MP.host){o.r=MP.rq;o.h=MP.hq;if(MP.fq.length)o.f=MP.fq;if(MP.vr)o.vr=MP.vr;const open=panelKind==='obinv'&&S.ui&&S.ui.kind==='chest'?S.ui.fk:null;o.co=open;if(MP.cdirty&&open){MP.cw=[++MP.cwseq,open,chestOf().map(packQ)];MP.cdirty=false}if(MP.cw)o.cw=MP.cw}MP.room.presence({n:G.settings.nick||'모찌',sk:P.skin||'',ac:P.acc||'',ev:P.ev|0,ob:o}).catch(()=>{})}
 function mpOpen(room,host,hostPeer,code){Object.assign(MP,{on:true,host,room,hostPeer,code,pv:[],pvs:0,pvSeen:{},hpvp:1,log:[],rq:[],rseq:0,peers:new Map(),ap:{},sendT:0,me:Math.random().toString(36).slice(2,10),mobs:new Map(),ev:[],evs:0,evSeen:null,hq:[],hseq:0,cw:null,cwseq:0,cdirty:false,tw:[],tws:0,twSeen:new Set(),twGone:new Set(),fq:[],fseq:0,flog:[],fseen:0,vr:null,vrs:0});
@@ -9320,7 +9522,7 @@ function begin(data,opt){data=migrateOrigin(data);input.sneak=false;S={set:{...D
  if(data.brew)for(const [k,v] of Object.entries(data.brew))S.brew[k]={b:(v.b||[]).map(unpackQ).concat([null,null,null]).slice(0,3),i:unpackQ(v.i),f:unpackQ(v.f),fuel:v.fuel|0,prog:0};
  if(data.frames)for(const [k,v] of Object.entries(data.frames))S.frames[k]=unpackQ(v);if(data.stands)for(const [k,v] of Object.entries(data.stands))S.stands[k]=(v||[]).map(unpackQ);if(data.jukes)for(const [k,v] of Object.entries(data.jukes))if(ITEM[v])S.jukes[k]=v;
  $('obDead').style.display='none';statSig='';S.furn=data.furn&&typeof data.furn==='object'?data.furn:{};S.grid=new Array(9).fill(null);S.ui=null;S.ph=phaseOf(S.mined);
- setDimSize('o');world=data.w?unpackO(data):(()=>{const w=new Uint16Array(WX*WY*WZ);w[idx(CX,CY,CZ)]=B.GRASS;return w})();S.worlds={o:world};if(data.wn)S.worlds.n=unpackWorld(data.wn,W64);if(data.we)S.worlds.e=unpackWorld(data.we,W64);S.dim='o';S.ice=data.ice|0;S.elf=data.elf&&typeof data.elf==='object'?{sp:data.elf.sp|0,left:Math.max(0,Math.min(5,data.elf.left??5)),bow:data.elf.bow|0}:null;S.elfLoaded=0;vilLoad(data.vil);S.oldIceCleared=0;S.oldVilCleared=0;ensureIce();$('ob').classList.remove('boss');S.dragonDead=data.dragonDead|0;S.dimStore={};MP.seq=data.seq|0;
+ setDimSize('o');world=data.w?unpackO(data):(()=>{const w=new Uint16Array(WX*WY*WZ);w[idx(CX,CY,CZ)]=B.GRASS;return w})();S.worlds={o:world};if(data.wn)S.worlds.n=unpackWorld(data.wn,W64);if(data.we)S.worlds.e=unpackWorld(data.we,W64);S.dim='o';S.ice=data.ice|0;S.elf=data.elf&&typeof data.elf==='object'?{sp:data.elf.sp|0,left:Math.max(0,Math.min(5,data.elf.left??5)),bow:data.elf.bow|0}:null;S.elfLoaded=0;vilLoad(data.vil);S.oldIceCleared=0;S.oldVilCleared=0;ensureIce();S.fire=data.fire|0;S.fgob=data.fgob&&typeof data.fgob==='object'?{sp:data.fgob.sp|0,left:Math.max(0,Math.min(6,data.fgob.left??6)),staff:data.fgob.staff|0}:null;S.fgobLoaded=0;S.bossK=null;ensureFire();$('ob').classList.remove('boss');S.dragonDead=data.dragonDead|0;S.dimStore={};MP.seq=data.seq|0;
  if(!getB(CX,CY,CZ))world[idx(CX,CY,CZ)]=nextBlock();for(let i=0;i<world.length;i++){const b=world[i];if(b&&BD[b]&&BD[b].rsc){const x=i%WX,z=Math.floor(i/WX)%WZ,y=Math.floor(i/(WX*WZ));S.rsSet[x+','+y+','+z]=1}}S.rsT=.2;if(data.dim&&data.dim!=='o'&&DIMS.includes(data.dim)&&opt.owner){const p2=data.pos||[CX+.5,CY+1,CZ+.5];setTimeout(()=>{if(S&&S.dim==='o')switchDim(data.dim,p2)},60)}let p=data.dim&&data.dim!=='o'?[CX+.5,CY+1,CZ+.5]:data.pos||[CX+.5,CY+1,CZ+.5];if((S.oldIceCleared&&Math.hypot(p[0]-320,p[2]-320)<76)||(S.oldVilCleared&&Math.hypot(p[0]-382,p[2]-382)<155)||!(p[0]>=0&&p[2]>=0&&p[0]<OWX&&p[2]<OWZ))p=[CX+.5,CY+1,CZ+.5];Object.assign(PL,{x:p[0],y:p[1],z:p[2],vy:0,yaw:data.pos?0:Math.PI/4,pitch:-.2,face:0,kx:0,kz:0,peak:p[1]});if(PL.y<0||boxHit(PL.x,PL.y,PL.z))respawnQuiet();
  ov=$('obOv');o2=ov.getContext('2d');$('app').classList.add('inob');$('ob').style.display='block';try{initGL()}catch(e){toast('이 기기에서는 3D 화면을 열 수 없어요');$('ob').style.display='none';$('app').classList.remove('inob');return}
  for(const c of chunks)c.dirty=true;resize();wire();ebHud();running=true;G.scene='oneblock';gmBtn();$('obSrv').textContent=S.owner?'서버 열기':'서버';last=performance.now();hotSig='';
@@ -9360,7 +9562,7 @@ function wire(){if(wired)return;wired=true;
  addEventListener('keydown',e=>{if(!running||G.paused)return;const k=e.key.toLowerCase();if(k>='1'&&k<='9')S.sel=+k-1;if(k==='v')$('obView').click();if(k==='x')doDash();if(k==='e')openBag();if(k==='b')ebCycle();if(k==='q'&&!S.dead){const q=S.slots[S.sel];if(q){throwOut(q,1);q.n--;if(q.n<=0)S.slots[S.sel]=null;S.invV++}}if(k==='r')S.run=!S.run;if(k==='escape'){e.stopImmediatePropagation();$('obExit').click()}},true);
  addEventListener('resize',()=>{if(running)resize()})}
 G.on('enterGame',id=>{if(id==='oneblock')openLobby()});
-return{vil:{get ltMs(){return LT.ms},ebFinish,get MP(){return MP},VX,VZ,VT,BTN,CHIEF_AT,talkChief,acceptQuest,startWave,vilState,vfxAdd,spawnPlague,get S(){return S},PORTAL_IN,VPLOTS,regrow,get PL(){return PL},packWorld,genVil,OWX,OWZ},ice:{luckyLoot,wearTool,hitMob,snapshot,enterBoss,leaveBoss,doDash,bfxAdd,genIce,ensureIce,iceDebuff,spawnElves,useTicket,KING,BR,ICX,ICZ,ITOP,inIsle,get WX(){return WX},get WZ(){return WZ},camUp,mineTime},get slots(){return S&&S.slots},get grid(){return S&&S.grid},moveTo,openInv,result:()=>S&&result(),fillRecipe:i=>fillRecipe(RCP[i]),RCP,takeResultToBag,moveSlot,cnt,mineTime,heldTier,nearTable,proj:p=>S&&S.mvp?project(S.mvp,p):null,openLobby,stop,enter,joinServer,get state(){return S},PL,input,get MP(){return MP},B,getB,ITEM,save,openServer,get running(){return running},mineDone,renderInv:()=>renderInv(),dbg:{get BD(){return BD},pvpOn,atkCalc,tryAttack,camera,newMob,wxNow,snowy,LT,relight,lightAt,matOf,snd,spawnOrbs,icon,CROSS,wearing,luckyLoot,LUCKY_LOOT,ebCycle,ebStart,ebFinish,ebRegion,ebPoint,hasMagnet,tameUse,openTrade,switchDim,tryLightPortal,useEyeOnFrame,checkWither,glideStep,cmpLevel,beaconLevel,dispFire,invOf,rsCompute,useJukebox,playNote,applyFx,splashAt,B,BD,WOOD,TAG,ITEM,ed,growTreeT,primeTNT,useShape,flowQ,shapeBoxes,unpackWorld,packWorld,cntT,get world(){return world},hurt:(n,w)=>{S.hurtT=0;hurt(n,w)},newMob,hitMob,edit,die,reborn,growTree,xpLevel,armorDef,snapshot,spawnDrop,useBed,trySpawn,get mobs(){return mobList()}}}})();
+return{vil:{get ltMs(){return LT.ms},ebFinish,get MP(){return MP},VX,VZ,VT,BTN,CHIEF_AT,talkChief,acceptQuest,startWave,vilState,vfxAdd,spawnPlague,get S(){return S},PORTAL_IN,VPLOTS,regrow,get PL(){return PL},packWorld,genVil,OWX,OWZ},fire:{useBow,genFire,ensureFire,spawnGoblins,setBurn,FKING,FCX,FCZ,FTOP,VOLH,FIR,inFire,fireChestLoot,bossHome},ice:{luckyLoot,wearTool,hitMob,snapshot,enterBoss,leaveBoss,doDash,bfxAdd,genIce,ensureIce,iceDebuff,spawnElves,useTicket,KING,BR,ICX,ICZ,ITOP,inIsle,get WX(){return WX},get WZ(){return WZ},camUp,mineTime},get slots(){return S&&S.slots},get grid(){return S&&S.grid},moveTo,openInv,result:()=>S&&result(),fillRecipe:i=>fillRecipe(RCP[i]),RCP,takeResultToBag,moveSlot,cnt,mineTime,heldTier,nearTable,proj:p=>S&&S.mvp?project(S.mvp,p):null,openLobby,stop,enter,joinServer,get state(){return S},PL,input,get MP(){return MP},B,getB,ITEM,save,openServer,get running(){return running},mineDone,renderInv:()=>renderInv(),dbg:{get BD(){return BD},pvpOn,atkCalc,tryAttack,camera,newMob,wxNow,snowy,LT,relight,lightAt,matOf,snd,spawnOrbs,icon,CROSS,wearing,luckyLoot,LUCKY_LOOT,ebCycle,ebStart,ebFinish,ebRegion,ebPoint,hasMagnet,tameUse,openTrade,switchDim,tryLightPortal,useEyeOnFrame,checkWither,glideStep,cmpLevel,beaconLevel,dispFire,invOf,rsCompute,useJukebox,playNote,applyFx,splashAt,B,BD,WOOD,TAG,ITEM,ed,growTreeT,primeTNT,useShape,flowQ,shapeBoxes,unpackWorld,packWorld,cntT,get world(){return world},hurt:(n,w)=>{S.hurtT=0;hurt(n,w)},newMob,hitMob,edit,die,reborn,growTree,xpLevel,armorDef,snapshot,spawnDrop,useBed,trySpawn,get mobs(){return mobList()}}}})();
 G.OneBlock=OneBlock;
 
 document.querySelectorAll('#topb svg,#bDash svg,#netBar svg').forEach(e=>{e.outerHTML=pxIcon(e.outerHTML,e.closest('#bDash')?18:16)});

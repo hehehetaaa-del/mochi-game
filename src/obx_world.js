@@ -95,7 +95,7 @@ function rideHorse(dt,mx,mz){const m=S.ride.mob;if(!m||m.gone||m.hp<=0){S.ride=n
  if(Math.hypot(wx,wz)>.5)m.yaw=Math.atan2(wx,wz);moveBody(m,wx*dt,0,wz*dt);if((keys[' ']||input.jumpT>0)&&m.ground){m.vy=9;m.ground=false;input.jumpT=0}m.vy=Math.max(-26,(m.vy||0)-22*dt);moveBody(m,0,m.vy*dt,0);
  m.walk=Math.hypot(wx,wz)>.5?1:0;m.ridden=1;Object.assign(PL,{x:m.x,y:m.y+1,z:m.z,vy:0,ground:true});PL.peak=PL.y;if(m.y<-8){m.gone=true;S.ride=null}}
 // 보스 공격
-function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt,tg,near,nd);if(M.vil)return vilStep(m,dt,tg,near,nd);
+function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt,tg,near,nd);if(M.fi)return fireStep(m,dt,tg,near,nd);if(M.vil)return vilStep(m,dt,tg,near,nd);
  if(m.t==='dragon'){S.dragonSeen=1;m.ang=(m.ang||0)+dt*.35;let crystals=0;for(const E of S.ents)if(E.t==='crystal'){crystals++;if(m.hp<M.hp&&Math.random()<dt*.6)m.hp=Math.min(M.hp,m.hp+1)}
   m.mode=m.mode||'circle';m.mt=(m.mt||8)-dt;if(m.mt<=0){m.mode=m.mode==='circle'&&near?'dive':'circle';m.mt=m.mode==='dive'?5:10+Math.random()*6}
   const T=m.mode==='dive'&&near?[near[0],near[1]+1,near[2]]:[32+Math.cos(m.ang)*18,48,32+Math.sin(m.ang)*18];const dx=T[0]-m.x,dy=T[1]-m.y,dz=T[2]-m.z,l=Math.hypot(dx,dy,dz)||1,sp=m.mode==='dive'?11:8;
@@ -106,7 +106,7 @@ function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt
   m.shoot=(m.shoot??2)-dt;if(near&&m.shoot<=0){m.shoot=1.4;mobFire(m,near);S.arrows[S.arrows.length-1].wsk=1}return true}
  if(m.t==='shulker'&&near&&nd<16){m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);m.shoot=(m.shoot??2)-dt;if(m.shoot<=0){m.shoot=3;mobFire(m,near);const a=S.arrows[S.arrows.length-1];a.lev=1;a.fb=1}return true}
  return false}
-function bossLoot(m){if(m.t==='ice_king')kingDead(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
+function bossLoot(m){if(m.t==='ice_king')kingDead(m);if(m.t==='fire_giant')giantDead(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
  if(m.t==='wither'){spawnDrop('nether_star',1,m.x,m.y+.5,m.z,0,3,0);addXp(50);banner('해골 마왕을 물리쳤어요!','지옥의 별로 신호기를 만들 수 있어요')}}
 // 위더 소환: 영혼 모래 T자 + 검은 해골 3개
 function checkWither(x,y,z){for(const [ax,az] of [[1,0],[0,1]])for(let o=-2;o<=0;o++){const sx=x+(ax?o:0),sz=z+(az?o:0);const sk=[0,1,2].map(i=>[sx+(ax?i:0),y,sz+(az?i:0)]);if(!sk.every(([a,b2,c])=>getB(a,b2,c)===B.WITHER_SKULL))continue;
@@ -158,7 +158,7 @@ function crystalHit(E){if(MP.on&&!MP.host)eqReq('del',E.id);E.gone=true;boomEffe
 const CRYSTAL_MESH=v=>{G.Vox.box(v,-.35,.2,-.35,.35,.9,.35,'#e8c8ff');G.Vox.box(v,-.2,.35,-.2,.2,.75,.2,'#ff5ad8');G.Vox.box(v,-.4,0,-.4,.4,.2,.4,'#3a3a44')};
 // 보스 체력 막대
 function drawBoss(x){let best=null,bd=80;for(const m of mobList()){if(!MOB[m.t]||!MOB[m.t].boss)continue;const d=Math.hypot(m.x-PL.x,m.z-PL.z);if(d<bd){bd=d;best=m}}if(!best)return;const M=MOB[best.t],w=Math.min(320,VW*.6),x0=VW/2-w/2,y0=(window.__sat||0)+46;
- x.fillStyle='rgba(16,14,34,.8)';x.fillRect(x0-2,y0-2,w+4,12);x.fillStyle=best.t==='dragon'?'#c060ff':best.t==='ice_king'?'#6fd0ff':'#8a8a9a';x.fillRect(x0,y0,w*Math.max(0,best.hp)/M.hp,8);x.font='700 12px Galmuri11,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText(M.n,VW/2,y0-5)}
+ x.fillStyle='rgba(16,14,34,.8)';x.fillRect(x0-2,y0-2,w+4,12);x.fillStyle=best.t==='dragon'?'#c060ff':best.t==='ice_king'?'#6fd0ff':best.t==='fire_giant'?'#ff7a2a':'#8a8a9a';x.fillRect(x0,y0,w*Math.max(0,best.hp)/M.hp,8);x.font='700 12px Galmuri11,sans-serif';x.fillStyle='#fff';x.textAlign='center';x.fillText(M.n,VW/2,y0-5)}
 
 function lootBoss(t){const r=n=>Math.floor(Math.random()*(n+1));return{wskel:[['coal',r(1)],['bone',r(2)],...(Math.random()<.2?[['wither_skull',1]]:[])],shulker:Math.random()<.5?[['shulker_shell',1]]:[],horse:[['leather',r(2)]],wolf:[],villager:[],wither:[],dragon:[]}[t]}
 BD[B.SHULKER_BOX].d=null;

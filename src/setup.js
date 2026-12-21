@@ -142,7 +142,10 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-19g',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-21a',title:'새 소식이 있어요!',items:[
+ ['원블록: 파이어 섬 🔥','원블록에서 약 100칸 떨어진 곳에 불타는 파이어 섬이 생겼어요! 섬에 내리면 화산 도깨비 6마리가 불덩이를 던져요. 흑요석 금고 속 보물 상자(다이아몬드 곡괭이나 TNT로 열어요)와 불씨 광석도 찾아보세요.'],
+ ['원블록: 화염 거인 👹','화산 꼭대기 분화구의 불꽃 포탈로 들어가면 보스방! 화염 숨결 · 운석(바닥이 8초 동안 타올라요) · 불기둥을 대시로 피하세요. 체력이 절반이 되면 화를 내며 도깨비를 불러요.'],
+ ['원블록: 불씨 장비 · 화염 지팡이 · 불꽃 고추','불씨 조각으로 불씨 도구와 갑옷을 만들어요 (2개 입으면 불이 금방 꺼지고, 4개면 불에 타지 않아요). 화염 지팡이는 화살 없이 몬스터를 태우는 불덩이를 쏴요. 불꽃 고추를 먹으면 잠깐 화염 저항!'],
  ['✨ 별가루 200개 선물!','12월 26일까지 가입한 모든 모찌에게 별가루 200개를 드려요. 이미 가입한 모찌도 받아요! 알림함을 확인해 보세요.'],
  ['친구 기능을 없앴어요','위쪽 「친구」 버튼과 친구 신청 · 친구 목록을 없앴어요. 같이 하기 · 관전하기 · 선물 보내기 · 친구 고스트는 닉네임으로 그대로 할 수 있어요.'],
  ['설정: 화면 방향 바꾸기','설정의 「지도」 버튼 자리에 「화면 방향」 버튼이 생겼어요. 누를 때마다 자동 → 가로 → 세로로 바뀌어요. 폰을 세워 들고도 가로 화면으로 할 수 있어요.'],
