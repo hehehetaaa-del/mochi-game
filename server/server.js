@@ -191,9 +191,11 @@ const GRANTS = [{ nick: 'ㅁㄱㅈ', flag: 'gr1', lv: 11, coins: 9760, skin: 'sk
   // 아이디 정성윤 · 옛 서버 계정 복구: 패스 끝까지(무료 줄) · 과일 모찌 전부 · 눈꽃 · 불꽃 · 무지개(3단계 진화, 장착) · 마스터 · 원블록 7일차(SEED_RECS)
   { nick: '정성윤석열', id: '정성윤', flag: 'gr4', lv: 13, coins: 9000, tier: 6, p: 0, skin: 'sk_rainbow', skx: { sk_rainbow: 1200 }, passFree: 1,
     own: ['sk_tangerine', 'sk_strawberry', 'sk_peach', 'sk_lemon', 'sk_blueberry', 'sk_grape', 'sk_pineapple', 'sk_watermelon', 'sk_melon', 'sk_snow', 'sk_fire', 'sk_rainbow'],
-    msg: '옛 서버 계정을 복구했어요: 코인 9000 · 레벨 13 · 시즌 패스 끝까지 · 과일 · 눈꽃 · 불꽃 · 무지개 모찌(3단계) · 경쟁전 마스터 · 원블록 7일차' }];
+    msg: '옛 서버 계정을 복구했어요: 코인 9000 · 레벨 13 · 시즌 패스 끝까지 · 과일 · 눈꽃 · 불꽃 · 무지개 모찌(3단계) · 경쟁전 마스터 · 원블록 7일차' },
+  // 레벨을 딱 11로 바꿔요 (더 높았으면 내려요)
+  { nick: 'ㄱㅅㅇ', flag: 'gr5', lv: 11, lvExact: 1, msg: '관리자가 레벨을 11로 바꿨어요' }];
 function grants(u, uid) { for (const g of GRANTS) if (u && u.nick === g.nick && (!g.id || uid === g.id) && !u[g.flag]) {
-  if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
+  if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = g.lvExact ? xp : Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
   if (g.tier != null) { const r = rankOf(u), was = r.t; r.t = g.tier; r.p = g.addP ? Math.min(TIERS[g.tier].need ? TIERS[g.tier].need - 1 : 1e6, (was === g.tier ? r.p | 0 : 0) + g.addP) : g.p | 0; r.best = Math.max(r.best | 0, g.tier); r.gr = 1; // 판수가 0이어도 순위표에 나와요
     u.ach = u.ach || []; for (const a of ACH) if (/^a_(silver|gold|dia|myth|legend|master|pro)$/.test(a.id) && a.f(u) && !u.ach.includes(a.id)) u.ach.push(a.id); }
   if (g.skin) { u.own = u.own || ['basic']; if (!u.own.includes(g.skin)) u.own.push(g.skin); u.eq = Object.assign({ k: 'basic', p: '', s: '' }, u.eq || {}, { s: g.skin }); }
