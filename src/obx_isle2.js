@@ -137,8 +137,8 @@ MESH.storm_lord=v=>{const bx=G.Vox.box,cl='#3a4a7a',cl2='#5a6aa0',wh='#f4f8ff',g
  bx(v,.4,.6,.1,.46,1.5,.16,'#8a5a2b');bx(v,.36,1.5,.06,.5,1.8,.2,'#8fd8ff');bx(v,.4,1.8,.1,.46,2.0,.16,gold);for(const[a,b2]of[[-.45,.2],[.45,.2],[0,.1]])bx(v,a-.1,b2,-.16,a+.1,b2+.16,.16,cl2)};
 // ---------- 맞았을 때 · 부딪혔을 때 ----------
 function i2Fx(k,t,mat){const n=gearSetCount(mat);if(n>=4){floatT(PL.x,PL.y+1.8,PL.z,'장비가 막았어요!','#bff0ff');return}S.fx[k]={t:n>=2?t/2:t,lv:1};floatT(PL.x,PL.y+1.6,PL.z,FX[k][0],FX[k][1])}
-function i2Zap(a){if(a.fx)i2Fx(a.fx,a.fxt||3,a.fm);for(let i=0;i<8;i++)S.parts.push({x:a.x,y:a.y,z:a.z,vx:(Math.random()-.5)*4,vy:Math.random()*3,vz:(Math.random()-.5)*4,t:0,c:a.zap===2?(i%2?'#ffe45a':'#bff0ff'):(i%2?'#e8c070':'#c89a40')})}
-function i2Burst(a){for(let i=0;i<10;i++)S.parts.push({x:a.x,y:a.y,z:a.z,vx:(Math.random()-.5)*5,vy:Math.random()*3,vz:(Math.random()-.5)*5,t:0,c:a.zap===2?(i%2?'#ffe45a':'#bff0ff'):(i%2?'#e8c070':'#c89a40')});if(a.zap===2&&a.big)snd('boom',null,a.x,a.y,a.z)}
+function i2Zap(a){if(a.fx)i2Fx(a.fx,a.fxt||3,a.fm);for(let i=0;i<8;i++)S.parts.push({x:a.x,y:a.y,z:a.z,vx:(Math.random()-.5)*4,vy:Math.random()*3,vz:(Math.random()-.5)*4,t:0,c:ZC(a.zap,i)})}
+function i2Burst(a){for(let i=0;i<10;i++)S.parts.push({x:a.x,y:a.y,z:a.z,vx:(Math.random()-.5)*5,vy:Math.random()*3,vz:(Math.random()-.5)*5,t:0,c:ZC(a.zap,i)});if(a.zap===2&&a.big)snd('boom',null,a.x,a.y,a.z)}
 function i2Shot(m,aa,o){o=o||{};const sp=o.sp||15,org=[m.x+Math.sin(aa)*1.1,m.y+(o.y||1.5),m.z+Math.cos(aa)*1.1],tg=o.tg,dy=tg?(tg[1]+.8-org[1]):0,hz=tg?Math.max(1,Math.hypot(tg[0]-org[0],tg[2]-org[2])):1,vy=tg?dy/hz*sp:0;
  shootArrow({x:org[0],y:org[1],z:org[2],vx:Math.sin(aa)*sp,vy,vz:Math.cos(aa)*sp,own:'m',dmg:o.dmg||[0,4,5][DIFF_I()]||4,kb:1,ng:1,zap:o.zap||1,fx:o.fx,fm:o.fm,fxt:o.fxt||3,src:m.t});snd('bow',null,m.x,m.y,m.z)}
 function i2Walk(m,dt,mx,mz,sp){m.slowT=Math.max(0,(m.slowT||0)-dt);const s=sp*(m.slowT>0?.5:1);if((mx||mz)&&m.ground&&!groundAhead(m.x+mx*.8,m.y+.1,m.z+mz*.8)){mx=mz=0;m.ai.tt=0}
@@ -149,7 +149,7 @@ function isle2Step(m,dt,tg,near,nd){const M=MOB[m.t];
  if(m.t==='mummy'){let mx=0,mz=0;if(near&&nd<20){const dx=near[0]-m.x,dz=near[2]-m.z,l=Math.hypot(dx,dz)||1;m.yaw=Math.atan2(dx,dz);if(nd<1.9){m.hit=(m.hit??.5)-dt;if(m.hit<=0){m.hit=1.2;S.hurtT=Math.min(S.hurtT,0);hurt([0,3,4][DIFF_I()]||3,'mummy',dx/l*.7,dz/l*.7);i2Fx('slow',3,'sd')}}else{mx=dx/l;mz=dz/l}}else[mx,mz]=i2Wander(m,dt);i2Walk(m,dt,mx,mz,M.sp);return true}
  if(m.t==='spark'){let mx=0,mz=0;if(near&&nd<26){[mx,mz]=i2Strafe(m,near,nd,6,13);m.shoot=(m.shoot??1.2)-dt;if(m.shoot<=0&&nd<22){m.shoot=2+Math.random()*1;i2Shot(m,m.yaw,{tg:near,zap:2,fx:'weak',fm:'st',sp:20,y:1.1,dmg:[0,3,4][DIFF_I()]||3})}
    if(nd<1.8){m.hit=(m.hit??.4)-dt;if(m.hit<=0){m.hit=1.1;const dx=near[0]-m.x,dz=near[2]-m.z,l=Math.hypot(dx,dz)||1;S.hurtT=Math.min(S.hurtT,0);hurt([0,3,4][DIFF_I()]||3,'spark',dx/l*.7,dz/l*.7);i2Fx('weak',3,'st')}}}else[mx,mz]=i2Wander(m,dt);i2Walk(m,dt,mx,mz,M.sp);return true}
- if(m.t==='pharaoh')return pharaohAI(m,dt,near,nd);if(m.t==='storm_lord')return lordAI(m,dt,near,nd);return false}
+ if(m.t==='pharaoh')return pharaohAI(m,dt,near,nd);if(m.t==='storm_lord')return lordAI(m,dt,near,nd);return isle3Step(m,dt,tg,near,nd)}
 function i2Home(id){return S.i2&&S.i2[id]}
 function pharaohAI(m,dt,near,nd){const M=MOB[m.t],half=m.hp<M.hp*.5;if(S.dim!=='o'){m.gone=true;return true}
  if(half&&!m.rage){m.rage=1;S.shake=.5;banner('파라오가 화났어요!','미라 모찌들이 더 나타났어요 · 공격이 빨라져요');spawnMinions('sd',3,[m.x,m.y,m.z])}
@@ -185,10 +185,10 @@ function isle2Tick(dt){if(!S||S.dim!=='o')return;if(S.i2fx){for(const f of S.i2f
   const bt=id==='sd'?'pharaoh':'storm_lord',bm=S.mobs.find(q=>q.t===bt&&!q.gone);
   if(!E.boss&&!bm&&!S.dead&&inArena(id,I)){const p=BOSS_AT[id](I),m=newMob(bt,p[0],p[1],p[2]);m.keep=1;m.yaw=id==='sd'?0:-Math.PI/2;m.fan=3;m.bolt=3;m.rain=5;S.mobs.push(m);S.shake=.4;banner(MOB[bt].n,id==='sd'?'파라오가 깨어났어요! 모래 화살을 피하고 미라를 조심해요':'번개 군주가 나타났어요! 땅에 보이는 파란 표시를 피해요');spawnMinions(id,2,[p[0],p[1],p[2]])}
   if(bm&&Math.hypot(bm.x-PL.x,bm.z-PL.z)>85)bm.gone=true}}
-function isle2Loot(t,x,y,z){if(t==='pharaoh'||t==='storm_lord')return;const r=n=>Math.floor(Math.random()*(n+1)),sd=t==='mummy',id=sd?'sd':'st',dr=(k,n)=>{if(n>0&&ITEM[k])spawnDrop(k,n,x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2)};
+function isle2Loot(t,x,y,z){if(MOB[t]&&MOB[t].i3){if(P3[t])isle3Loot(t,x,y,z);return}if(t==='pharaoh'||t==='storm_lord')return;const r=n=>Math.floor(Math.random()*(n+1)),sd=t==='mummy',id=sd?'sd':'st',dr=(k,n)=>{if(n>0&&ITEM[k])spawnDrop(k,n,x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2)};
  if(sd){if(Math.random()<.7)dr('scarab',1+r(1));dr('bone',r(1));if(Math.random()<.25)dr('date_fruit',1)}else{dr('storm_shard',1+r(1));if(Math.random()<.4)dr('redstone',1+r(1));if(Math.random()<.2)dr('storm_candy',1)}
  addXp(14,x,y+1.2,z);if(S.dim!=='o'||!S.i2)return;const E=S.i2[id];if(!E)return;E.left=Math.max(0,(E.left||1)-1);if(E.left===0)banner(ISL[id].n+'의 몬스터를 모두 물리쳤어요!',sd?'피라미드 안으로 들어가면 파라오가 기다려요':'가운데 탑 마당에 서면 번개 군주가 나타나요')}
-function isle2Boss(m){const sd=m.t==='pharaoh',id=sd?'sd':'st',E=S.i2&&S.i2[id];if(E)E.boss=1;addXp(280);for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];
+function isle2Boss(m){if(MOB[m.t].i3){isle3Boss(m);return}const sd=m.t==='pharaoh',id=sd?'sd':'st',E=S.i2&&S.i2[id];if(E)E.boss=1;addXp(280);for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];
  const dr=(k,n,vx,vz)=>{if(ITEM[k])spawnDrop(k,n,m.x,m.y+1.2,m.z,vx||0,4,vz||0)},n=6+Math.floor(Math.random()*7);
  if(sd){dr('scarab',n);dr('pharaoh_mask',1,1,0);dr('gold',8,-1,1);dr('golden_apple',2,0,-1)}else{dr('storm_shard',n);dr('storm_crown',1,1,0);dr('storm_candy',4,-1,1);dr('crystal',3,0,-1)}
  let np=1;if(MP.on)for(const r of MP.peers.values())if(r.x!=null&&(r.dim||'o')==='o')np++;dr('return_ticket',np,-1,0);
