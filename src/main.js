@@ -413,14 +413,22 @@ async function wsSignup(){const {id,pw}=wsFields(),nick=$('tNick').value.replace
 // ---- 게임 기록 (명예의 전당 TOP 10) ----
 const fmtSec=t=>{t=Math.max(0,+t||0);return`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10%10)}`};
 const RANK={jump:['점프 타워',-1,v=>fmtSec(v)],kart1:['카트 · 마을 서킷',-1,v=>fmtSec(v)],kart2:['카트 · 사막 협곡',-1,v=>fmtSec(v)],kart3:['카트 · 얼음 고개',-1,v=>fmtSec(v)],kart4:['카트 · 용암 성',-1,v=>fmtSec(v)],kart5:['카트 · 벚꽃 강변',-1,v=>fmtSec(v)],kart6:['카트 · 사탕 나라',-1,v=>fmtSec(v)],kart7:['카트 · 네온 시티',-1,v=>fmtSec(v)],kart8:['카트 · 해안 도로',-1,v=>fmtSec(v)],kart9:['카트 · 단풍 숲',-1,v=>fmtSec(v)],kart10:['카트 · 우주 정거장',-1,v=>fmtSec(v)],oneblock:['원블록 일수',1,v=>`${v}일`],bg:['서바이벌 · 한 판 최다 킬',1,v=>`${v}킬`],tag:['술래잡기',-1,v=>`술래 ${v}초`],rhythm:['리듬 모찌',1,v=>`${v}점`],balloon:['물풍선 전쟁',1,v=>`우승 ${v}번`],wall:['모찌 벽 통과',1,v=>`${v}점`],tetris:['모찌 테트리스',1,v=>`${v}점`],duel:['모찌 결투',1,v=>`${v}번 쓰러뜨림`]};
+// 마스터리 별: 게임마다 목표 기록 ★1~5 (server/server.js의 MAST 표와 같아야 해요)
+const MAST={jump:[120,80,50,35,25],bg:[1,3,5,8,12],tetris:[500,2000,5000,10000,20000],oneblock:[3,7,15,30,60],balloon:[1,3,7,15,30],duel:[1,5,15,40,100]};
+const starsOf=(g,v)=>{const T=MAST[g];if(!T||v==null)return 0;let n=0;for(const t of T)if(RANK[g][1]>0?v>=t:v<=t)n++;return n};
+const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+const gapTxt=(g,d)=>RANK[g][1]<0?`${(Math.round(d*10)/10)}초`:`${Math.round(d*10)/10}`;
+// 라이벌: 순위표에서 「도전하기」를 누르면 목표로 저장돼요 · 그 게임을 끝낼 때마다 얼마나 남았는지 알려 줘요
+const rvKey=()=>'mochi_rival_'+((G.account&&G.account.id)||'');
+function rivalCheck(g,v){try{const t=JSON.parse(localStorage.getItem(rvKey())||'null');if(!t||t.g!==g||!RANK[g])return;if(recBetter(g,v,t.v)&&v!==t.v){localStorage.removeItem(rvKey());toast(`🔥 라이벌 ${t.nick}님을 넘었어요! (${RANK[g][2](v)})`)}else toast(`라이벌 ${t.nick}님까지 ${gapTxt(g,Math.abs(v-t.v))} 남았어요`)}catch(e){}}
 const recKey=()=>'mochi_rec_'+((G.account&&G.account.id)||'');
 function recLocal(){try{return JSON.parse(localStorage.getItem(recKey())||'{}')||{}}catch(e){return{}}}
 function recPut(o){try{localStorage.setItem(recKey(),JSON.stringify(o))}catch(e){}}
 const recBetter=(g,a,b)=>b==null||(RANK[g][1]>0?a>b:a<b);
 const canRec=()=>NET.mode==='ws'&&G.account&&G.account.key&&!G.guest;G.canRec=canRec;G.netMode=()=>NET.mode;
 function recSend(g,v,x){if(!canRec())return;api('/api/rec',{id:G.account.id,key:G.account.key,g,v,x:x||''}).catch(()=>{})}
-G.rec=(g,v,x)=>{if(!RANK[g]||!isFinite(+v)||!canRec())return;v=Math.round(v*100)/100;const L=recLocal();if(recBetter(g,v,L[g]&&L[g].v)){L[g]={v,x:x||''};recPut(L)}recSend(g,v,x)};
-G.recAdd=(g,x)=>{if(!RANK[g]||!canRec())return;const L=recLocal(),n=((L[g]&&+L[g].v)||0)+1;L[g]={v:n,x:x||''};recPut(L);recSend(g,n,x)};
+G.rec=(g,v,x)=>{if(!RANK[g]||!isFinite(+v)||!canRec())return;v=Math.round(v*100)/100;const L=recLocal();if(recBetter(g,v,L[g]&&L[g].v)){L[g]={v,x:x||''};recPut(L)}recSend(g,v,x);rivalCheck(g,v)};
+G.recAdd=(g,x)=>{if(!RANK[g]||!canRec())return;const L=recLocal(),n=((L[g]&&+L[g].v)||0)+1;L[g]={v:n,x:x||''};recPut(L);recSend(g,n,x);rivalCheck(g,n)};
 async function recSync(){if(!canRec())return;try{const srv=await api('/api/my',{id:G.account.id,key:G.account.key});const L=recLocal();
  if(srv&&srv._del){const D=L._d||(L._d={});for(const [g,t] of Object.entries(srv._del))if(D[g]!==t){D[g]=t;delete L[g]}}
  for(const g in RANK){const a=L[g],b=srv&&srv[g];if(b&&recBetter(g,b.v,a&&a.v))L[g]={v:b.v,x:b.x||''};else if(a&&recBetter(g,a.v,b&&b.v))recSend(g,a.v,a.x)}recPut(L)}catch(e){}}
@@ -468,7 +476,11 @@ function renderRank(){const el=$('rkList'),tb=$('rkTabs');if(!el||!tb)return;
   const adm=!!(G.soc&&G.soc.me&&G.soc.me.admin)&&canRec();
   const me=G.account&&G.account.nick;el.innerHTML=list.map((r,i)=>`<div class="plrow rkrow${r.nick===me?' me':''}"><b class="rkn" style="color:${['#ffd23f','#d8e0f0','#e0a060'][i]||'#a7b0ca'}">${i+1}등</b><span>${esc(r.nick)}${r.x?` <small>· ${esc(r.x)}</small>`:''}</span><small class="rkv">${esc(R[2](r.v))}</small>${adm?`<button class="pb rkdel" data-rd="${i}" title="기록 지우기">지우기</button>`:''}</div>`).join('');
   if(adm)el.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{const r=list[+b.dataset.rd];if(b.dataset.ok!=='1'){b.dataset.ok='1';b.textContent='정말?';b.classList.add('main');setTimeout(()=>{if(b.isConnected){b.dataset.ok='';b.textContent='지우기';b.classList.remove('main')}},3000);return}b.disabled=true;api('/api/admin',{id:G.account.id,key:G.account.key,cmd:'delrec',g,nick:r.nick,v:r.v}).then(x=>{toast(x.msg||'지웠어요');renderRank()}).catch(e=>{toast(e.msg||e.message||'지우지 못했어요');b.disabled=false})});
-  const L=recLocal()[g];if(canRec()&&L)el.insertAdjacentHTML('beforeend',`<div class="info">내 최고 기록: ${esc(R[2](L.v))}</div>`)})
+  const L=recLocal()[g];if(canRec()&&L)el.insertAdjacentHTML('beforeend',`<div class="info">내 최고 기록: ${esc(R[2](L.v))}</div>`);
+  if(canRec()&&MAST[g]){const s=starsOf(g,L&&L.v),T=MAST[g];el.insertAdjacentHTML('beforeend',`<div class="info mast">마스터리 <b style="color:#ffd23f;letter-spacing:2px">${starStr(s)}</b>${s<5?` · 다음 ★은 ${esc(R[2](T[s]))} ${R[1]>0?'이상':'이하'}`:' · 모두 모았어요! 🎉'}</div>`)}
+  if(canRec())api('/api/rival',{id:G.account.id,key:G.account.key,g}).then(rv=>{if(rankTab!==g||!$('rkList')||!rv||!rv.above)return;const a=rv.above,gap=rv.me?gapTxt(g,Math.abs(a.v-rv.me.v)):null;
+   el.insertAdjacentHTML('beforeend',`<div class="info rvbox">🔥 내 라이벌 <b>${esc(a.nick)}</b> · ${esc(R[2](a.v))}${gap?` <small>(내 기록과 ${gap} 차이 · ${rv.rank}등)</small>`:''} <button class="pb main" id="rvGo">도전하기</button></div>`);
+   const bt=$('rvGo');if(bt)bt.onclick=()=>{try{localStorage.setItem(rvKey(),JSON.stringify({g,nick:a.nick,v:a.v}))}catch(e){}closePanel();toast(`🔥 ${a.nick}님(${R[2](a.v)})을 넘어 보세요! 목표를 저장했어요`)}}).catch(()=>{})})
  .catch(()=>{if($('rkList'))el.textContent='순위를 불러오지 못했어요. 잠시 뒤 다시 열어 보세요.'})}
 // ---- 독립 웹사이트 모드 (Firebase) ----
 function fbRoom(rt,uid){const ref=rt.ref('presence'),me=ref.child(uid),peers=new Map();

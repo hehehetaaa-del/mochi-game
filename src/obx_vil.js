@@ -2,7 +2,7 @@
 // =====================================================================
 //  원블록 업데이트: 식량의 마을 · 촌장 · 역병의 모찌 · 역병의 왕 · 멀미 · 물약 제작대 제작
 // =====================================================================
-const VX=CX+141,VZ=CZ+141,VR=150,VT=32,VDEP=26;// 시작 자리에서 섬 끝까지 50칸
+const VX=CX+141,VZ=CZ+141,VR=75,VT=32,VDEP=20;// 시작 자리에서 섬 끝까지 50칸
 const inVil=(x,z)=>Math.hypot(x-VX,z-VZ)<=VR;
 // ---------- 새 블록 ----------
 const tVil={
@@ -37,17 +37,17 @@ const VPLOTS=[[VX+12,VZ+14],[VX+24,VZ+14],[VX+12,VZ+26],[VX+24,VZ+26]];
 const CHIEF_AT=[VX+.5,VT+1,VZ-20.5];
 const PORTAL_IN=[];for(let a=-1;a<=1;a++)for(let y=2;y<=5;y++)PORTAL_IN.push([VX+a,VT+y,VZ]);
 const BTN=[VX,VT,VZ+4];
-function genVil(w,seed){const r=rng(seed^0x51a6),I=(x,y,z)=>(y*OWZ+z)*OWX+x,ok=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<OWX&&y<64&&z<OWZ,put=(x,y,z,b,force)=>{if(!ok(x,y,z)||b==null)return;const i=I(x,y,z);if(force||!w[i])w[i]=b},get=(x,y,z)=>ok(x,y,z)?w[I(x,y,z)]:0;
+function genVil(w,seed){const r=rng(seed^0x51a6),I=(x,y,z)=>(y*OWZ+z)*OWX+x,ok=(x,y,z)=>x>=0&&y>=0&&z>=0&&x<OWX&&y<OWY&&z<OWZ,put=(x,y,z,b,force)=>{if(!ok(x,y,z)||b==null)return;const i=I(x,y,z);if(force||!w[i])w[i]=b},get=(x,y,z)=>ok(x,y,z)?w[I(x,y,z)]:0;
  const T=VT,chests=[];
  // 떠 있는 섬 (아이스 섬처럼 위는 평평하고 아래는 둥글게)
  for(let x=VX-VR;x<=VX+VR;x++)for(let z=VZ-VR;z<=VZ+VR;z++){const d=Math.hypot(x-VX,z-VZ);if(d>VR)continue;const dep=Math.max(1,Math.floor(VDEP*Math.sqrt(Math.max(0,1-(d/VR)**2))*(.85+.3*vhash(x>>2,z>>2,301))));
   for(let y=T-dep;y<=T;y++){const ft=T-y;put(x,y,z,ft===0?B.GRASS:ft<=3?B.DIRT:B.STONE)}}
- for(let k=0;k<60;k++){const a=r()*6.283,dd=r()*120,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd),y=T-5-Math.floor(r()*14),ore=[B.COAL,B.COAL,B.IRON,B.IRON,B.GOLD,B.CRYSTAL,B.LAPIS][Math.floor(r()*7)];
+ for(let k=0;k<30;k++){const a=r()*6.283,dd=r()*60,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd),y=T-5-Math.floor(r()*14),ore=[B.COAL,B.COAL,B.IRON,B.IRON,B.GOLD,B.CRYSTAL,B.LAPIS][Math.floor(r()*7)];
   for(let i=0;i<5;i++){const X=x+Math.floor(r()*2),Y=y+Math.floor(r()*2),Z=z+Math.floor(r()*2);if(get(X,Y,Z)===B.STONE)w[I(X,Y,Z)]=ore}}
  // 나무 · 풀 (마을 가운데는 비워요)
- for(let k=0;k<90;k++){const a=r()*6.283,dd=48+r()*96,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd);if(get(x,T,z)!==B.GRASS||get(x,T+1,z))continue;const h=4+Math.floor(r()*3);
+ for(let k=0;k<26;k++){const a=r()*6.283,dd=44+r()*28,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd);if(get(x,T,z)!==B.GRASS||get(x,T+1,z))continue;const h=4+Math.floor(r()*3);
   for(let y=1;y<=h;y++)put(x,T+y,z,B.LOG,true);for(let y=h-2;y<=h+1;y++){const rad=y>=h?1:2;for(let a2=-rad;a2<=rad;a2++)for(let c=-rad;c<=rad;c++){if(!a2&&!c&&y<=h)continue;if(Math.abs(a2)===rad&&Math.abs(c)===rad&&r()<.6)continue;put(x+a2,T+y,z+c,B.LEAVES)}}}
- for(let k=0;k<500;k++){const a=r()*6.283,dd=20+r()*125,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd);if(get(x,T,z)===B.GRASS&&!get(x,T+1,z))put(x,T+1,z,r()<.15&&B.FERN?B.FERN:B.TALL_GRASS)}
+ for(let k=0;k<150;k++){const a=r()*6.283,dd=20+r()*52,x=Math.round(VX+Math.cos(a)*dd),z=Math.round(VZ+Math.sin(a)*dd);if(get(x,T,z)===B.GRASS&&!get(x,T+1,z))put(x,T+1,z,r()<.15&&B.FERN?B.FERN:B.TALL_GRASS)}
  // 마을 터: 풀·나무를 치우고 평평하게
  for(let x=VX-40;x<=VX+40;x++)for(let z=VZ-40;z<=VZ+40;z++){if(Math.hypot(x-VX,z-VZ)>42)continue;for(let y=T+1;y<T+14;y++)put(x,y,z,0,true);if(!get(x,T,z))put(x,T,z,B.GRASS,true)}
  // 광장 + 길
@@ -90,6 +90,8 @@ function vilChestLoot(kind){const a=new Array(27).fill(null),L={chief:[['bread',
   potion:[['nether_wart',8],['blaze_powder',4],['glass_bottle',6],['sugar',6],['spider_eye',3],['potion_water',3],['redstone',4],['glowstone_dust',4],['gunpowder',3]]}[kind]||[];
  let i=0;for(const [k0,n] of L){const k=k0==='iron_pick'?(ITEM.pick3?'pick3':null):k0;if(!k||!ITEM[k])continue;const it=ITEM[k];const q={k,n:Math.max(1,n)};if(it.dur)q.d=it.dur;if(!stackable(k))q.n=1;a[i]=q;i+=2;if(i>=27)break;
   if(!stackable(k)&&n>1)for(let j=1;j<n&&i<27;j++){a[i]={k,n:1};i+=2}}return a}
+// 예전(반지름 150) 마을 섬을 반으로 줄여요: 바깥쪽의 땅 · 나무 · 풀만 치워요 (한 번만)
+function trimVil(w){const nat=new Set([B.GRASS,B.DIRT,B.STONE,B.COAL,B.IRON,B.GOLD,B.CRYSTAL,B.LAPIS,B.LOG,B.LEAVES,B.TALL_GRASS,B.FERN]);let n=0;for(let x=VX-152;x<=VX+152;x++)for(let z=VZ-152;z<=VZ+152;z++){if(x<0||z<0||x>=OWX||z>=OWZ||Math.hypot(x-VX,z-VZ)<=VR+.5||Math.hypot(x-440,z-230)<=56)continue;for(let y=0;y<80;y++){const i=(y*OWZ+z)*OWX+x;if(w[i]&&nat.has(w[i])){w[i]=0;n++}}}S.vilSm=1;return n}
 // 예전 아이스 섬 자리 (152,152)는 이제 마을이라서 치워요
 function clearOldIce(w){const I=(x,y,z)=>(y*OWZ+z)*OWX+x,R=73,C=320;for(let x=C-R;x<=C+R;x++)for(let z=C-R;z<=C+R;z++){if(x<0||z<0||x>=OWX||z>=OWZ||Math.hypot(x-C,z-C)>R)continue;for(let y=0;y<64;y++)w[I(x,y,z)]=0}
  const inOld=k=>{const [x,,z]=k.split(',').map(Number);return Math.hypot(x-C,z-C)<=R};for(const o of [S.chests,S.furn,S.signs,S.notes,S.jukes,S.frames,S.stands,S.brew])if(o)for(const k of Object.keys(o))if(inOld(k))delete o[k];
@@ -98,7 +100,7 @@ function clearOldIce(w){const I=(x,y,z)=>(y*OWZ+z)*OWX+x,R=73,C=320;for(let x=C-
 function clearOldVil(w){const I=(x,y,z)=>(y*OWZ+z)*OWX+x,C=382,R=152;for(let x=C-R;x<=C+R;x++)for(let z=C-R;z<=C+R;z++){if(x<0||z<0||x>=OWX||z>=OWZ||Math.hypot(x-C,z-C)>R)continue;for(let y=0;y<64;y++)w[I(x,y,z)]=0}
  const inOld=k=>{const [x,,z]=k.split(',').map(Number);return Math.hypot(x-C,z-C)<=R};for(const o of [S.chests,S.furn,S.signs,S.notes,S.jukes,S.frames,S.stands,S.brew])if(o)for(const k of Object.keys(o))if(inOld(k))delete o[k];
  if(S.spawn&&Math.hypot(S.spawn[0]-C,S.spawn[2]-C)<=R)S.spawn=null;S.oldVilCleared=1}
-function regrow(w0,ox,oz,dx=0,dz=0){const w=new Uint16Array(OWX*64*OWZ),sx0=Math.max(0,-dx),sx1=Math.min(ox,OWX-dx);if(sx1<=sx0)return w;for(let y=0;y<64;y++)for(let z=0;z<oz;z++){const nz=z+dz;if(nz<0||nz>=OWZ)continue;const a=(y*oz+z)*ox,b=(y*OWZ+nz)*OWX;w.set(w0.subarray(a+sx0,a+sx1),b+sx0+dx)}return w}
+function regrow(w0,ox,oz,dx=0,dz=0){const w=new Uint16Array(OWX*OWY*OWZ),sx0=Math.max(0,-dx),sx1=Math.min(ox,OWX-dx);if(sx1<=sx0)return w;for(let y=0;y<64;y++)for(let z=0;z<oz;z++){const nz=z+dz;if(nz<0||nz>=OWZ)continue;const a=(y*oz+z)*ox,b=(y*OWZ+nz)*OWX;w.set(w0.subarray(a+sx0,a+sx1),b+sx0+dx)}return w}
 // 예전 월드(원블록이 32,32)를 새 자리(CX,CZ)로 통째로 옮겨요: 블록 · 상자 · 위치 · 침대 모두
 function migrateOrigin(data){if(!data||typeof data!=='object')return data;const org=typeof data.org==='number'?data.org:32,d=CX-org;if(!d)return data;data={...data,org:CX};
  let isOld=()=>false;if(data.w){const sz=Array.isArray(data.sz)&&data.sz[0]>64?data.sz:[64,64,64],old=unpackWorld(data.w,sz[0]*64*sz[2]);isOld=(x,y,z)=>x>=0&&z>=0&&y>=0&&x<sz[0]&&z<sz[2]&&y<64&&!!old[(y*sz[2]+z)*sz[0]+x];data.__w=regrow(old,sz[0],sz[2],d,d)}

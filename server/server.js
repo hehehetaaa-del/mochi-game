@@ -66,14 +66,39 @@ function reward(g, place, n, v) {
 }
 const wallet = u => ({ coins: u.coins || 0, own: u.own || ['basic'], eq: Object.assign({ k: 'basic', p: '', s: '', a: '', kc: '', kw: '', kf: '', t: '' }, u.eq || {}), lucky: u.lucky || 0, ph: u.photo ? u.photo.k : '', sd: u.sd || 0, skx: u.skx || {}, skr: u.skRef ? 1 : 0, cs: (u.cs && u.cs.d === kstDay()) ? u.cs : { sd: 0, evo: 0, pxp: 0 }, ptt: u.ptt || [] });
 const LUCKY_PRICE = 20;
-function setRec(id, g, v, x) {
+function setRec(id, g, v, x, notify) {
   const dir = GAMES[g]; v = Math.round(+v * 100) / 100;
   if (!dir || !isFinite(v) || v < 0 || v > 1e7) return false;
   const R = DB.rec[g] || (DB.rec[g] = {}), old = R[id];
   { const dl = DB.users[id] && DB.users[id].recDel && DB.users[id].recDel[g]; if (dl && Math.abs(dl.v - v) < .005) return false; }
   if (old && (dir > 0 ? v <= old.v : v >= old.v)) return false;
-  R[id] = { v, x: cleanStr(x, 30), t: Date.now() }; markDirty(); return true;
+  mastBase(id); R[id] = { v, x: cleanStr(x, 30), t: Date.now() }; markDirty();
+  if (notify) rivalNotify(g, id, old, v);
+  if (DB.users[id]) mastCheck(DB.users[id], id, g);
+  return true;
 }
+// ---- 마스터리 별 (게임마다 목표 기록 ★1~5) · 라이벌 알림 ----
+// 화면(src/main.js)의 MAST 표와 같아야 해요
+const MAST = { jump: [120, 80, 50, 35, 25], bg: [1, 3, 5, 8, 12], tetris: [500, 2000, 5000, 10000, 20000], oneblock: [3, 7, 15, 30, 60], balloon: [1, 3, 7, 15, 30], duel: [1, 5, 15, 40, 100] };
+const MAST_C = [40, 80, 150, 300, 600];
+const RNAME = { jump: '점프 타워', bg: '모찌 서바이벌', tetris: '모찌 테트리스', oneblock: '원블록 일수', balloon: '물풍선 전쟁', duel: '모찌 결투', tag: '술래잡기', rhythm: '리듬 모찌', wall: '모찌 벽 통과', race: '모찌 레이스', timestop: '타임 스톱', hide: '모찌 숨바꼭질', castle: '성벽 방어', draw: '그림 맞히기' };
+const RUNIT = { bg: '킬', oneblock: '일', balloon: '번', duel: '번', tetris: '점', rhythm: '점', wall: '점' };
+const recName = g => RNAME[g] || (/^kart\d+$/.test(g) ? '모찌 카트 ' + g.slice(4) + '번 맵' : g);
+const recTxt = (g, v) => v + (RUNIT[g] || (GAMES[g] < 0 ? '초' : '점'));
+const starsOf = (g, v) => { const T = MAST[g]; if (!T || v == null) return 0; const up = GAMES[g] > 0; let n = 0; for (const t of T) if (up ? v >= t : v <= t) n++; return n; };
+// 처음 이 기능이 생겼을 때 이미 있던 기록은 별만 보여 주고 코인은 주지 않아요 (새로 넘는 별부터 보상)
+function mastBase(id) { const u = DB.users[id]; if (!u || u.mast) return; u.mast = {}; for (const g in MAST) { const r = (DB.rec[g] || {})[id]; if (r) u.mast[g] = starsOf(g, r.v); } }
+function mastCheck(u, id, g) { const r = (DB.rec[g] || {})[id]; if (!r || !MAST[g]) return; mastBase(id); const s = starsOf(g, r.v), o = u.mast[g] | 0; if (s <= o) return; let c = 0; for (let i = o; i < s; i++) c += MAST_C[i]; u.mast[g] = s; u.coins = Math.min(1e7, (u.coins || 0) + c); inbox(u, { f: '모찌 광장', k: 'coins', v: c, m: `⭐ ${recName(g)} 마스터리 ★${s} 달성!` }); markDirty(); sysAll({ k: 'inbox', to: u.nick }); }
+// 내 기록을 넘어선 사람이 생기면 알려 줘요 (가장 가까운 2명 · 같은 게임은 10분에 한 번)
+function rivalNotify(g, id, old, v) {
+  if (GONE_GAMES.has(g) || !DB.users[id]) return; const up = GAMES[g] > 0, better = (a, b) => up ? a > b : a < b, R = DB.rec[g] || {}, hit = [];
+  for (const [yid, r] of Object.entries(R)) { if (yid === id || !DB.users[yid]) continue; if (better(v, r.v) && (!old || !better(old.v, r.v))) hit.push([yid, r.v]); }
+  hit.sort((a, b) => up ? b[1] - a[1] : a[1] - b[1]);
+  for (const [yid, yv] of hit.slice(0, 2)) { const y = DB.users[yid]; y.rvT = y.rvT || {}; if (Date.now() - (y.rvT[g] || 0) < 600000) continue; y.rvT[g] = Date.now();
+    inbox(y, { f: '모찌 광장', k: 'msg', m: `🔥 ${DB.users[id].nick}님이 ${recName(g)}에서 ${recTxt(g, v)}(으)로 내 기록(${recTxt(g, yv)})을 넘었어요! 순위에서 도전해 보세요` }); sysAll({ k: 'inbox', to: y.nick }); }
+  if (hit.length) markDirty();
+}
+
 function top(g, n) {
   const dir = GAMES[g], R = DB.rec[g] || {};
   return Object.entries(R).filter(([id]) => DB.users[id]).map(([id, r]) => ({ nick: DB.users[id].nick, v: r.v, x: r.x, t: r.t }))
@@ -588,7 +613,13 @@ function api(req, res, p, u) {
       if (nickTaken(nick, id)) { json(res, 409, { error: 'nicktaken' }); return; }
       x.nick = nick; markDirty(); json(res, 200, { nick }); return;
     }
-    if (p === '/api/rec') { const ok = setRec(id, String(d.g), d.v, d.x); x.lastSeen = Date.now(); json(res, 200, { ok, mine: (DB.rec[d.g] || {})[id] || null }); return; }
+    if (p === '/api/rival') {
+      const g = String(d.g); if (!GAMES[g]) { json(res, 404, { error: 'game' }); return; }
+      const up = GAMES[g] > 0, R = DB.rec[g] || {}, arr = Object.entries(R).filter(([i]) => DB.users[i]).map(([i, r]) => ({ i, nick: DB.users[i].nick, v: r.v, t: r.t })).sort((a, b) => up ? b.v - a.v || a.t - b.t : a.v - b.v || a.t - b.t), k = arr.findIndex(e => e.i === id);
+      const pick = e => e ? { nick: e.nick, v: e.v } : null;
+      json(res, 200, { n: arr.length, rank: k < 0 ? 0 : k + 1, me: k < 0 ? null : { v: arr[k].v }, above: k < 0 ? pick(arr[arr.length - 1]) : pick(arr[k - 1]), below: k < 0 ? null : pick(arr[k + 1]), stars: k < 0 ? 0 : starsOf(g, arr[k].v) }); return;
+    }
+    if (p === '/api/rec') { const ok = setRec(id, String(d.g), d.v, d.x, true); x.lastSeen = Date.now(); json(res, 200, { ok, mine: (DB.rec[d.g] || {})[id] || null }); return; }
     if (p === '/api/wallet') { json(res, 200, wallet(x)); return; }
     if (p === '/api/earn') {
       const g = String(d.g); if (!EARN_GAMES.includes(g)) { json(res, 400, { error: 'game' }); return; }

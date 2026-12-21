@@ -93,8 +93,8 @@ function iceChestLoot(r){const P=[['crystal',4],['ice_shard',3],['golden_apple',
   if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(r()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(r()*2)}});continue}if(!ITEM[k])continue;const it=ITEM[k];out.push({k,n:1+Math.floor(r()*m),...(it.dur?{d:it.dur}:{})})}
  const a=new Array(27).fill(null);out.forEach((q,i)=>{if(q.k&&ITEM[q.k]&&ITEM[q.k].dur&&q.n>1)q.n=1;if(q.k&&ITEM[q.k]&&ITEM[q.k].dur&&q.d==null)q.d=ITEM[q.k].dur;a[i*3%27]=q});return a}
 // 섬이 없는 월드(예전 월드 · 새 월드)에 섬을 놓아요
-function ensureIce(){if(S.ice>=IGEN)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*64*OWZ)return;const was=S.ice|0;if(was===1)clearOldIce(ow);if(was===2)clearOldVil(ow);const sd=seedOf((S.code||'w')+'ice');
- if(was<3){for(const [x,y,z,kind] of genVil(ow,sd)){const k=x+','+y+','+z;S.chests[k]=vilChestLoot(kind)}const q0=was===2&&S.vil?S.vil.q|0:0;S.vil={q:q0===4?4:Math.min(q0,1)};S.vilSeen=S.vil.q;if(S.vil.q===4)S.vilRevive=1}
+function ensureIce(){if(S.ice>=IGEN)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;const was=S.ice|0;if(was===1)clearOldIce(ow);if(was===2)clearOldVil(ow);const sd=seedOf((S.code||'w')+'ice');
+ if(was<3){for(const [x,y,z,kind] of genVil(ow,sd)){const k=x+','+y+','+z;S.chests[k]=vilChestLoot(kind)}const q0=was===2&&S.vil?S.vil.q|0:0;S.vilSm=1;S.vil={q:q0===4?4:Math.min(q0,1)};S.vilSeen=S.vil.q;if(S.vil.q===4)S.vilRevive=1}
  const ch=genIce(ow,sd),r=rng(sd^77);for(const [x,y,z] of ch){const k=x+','+y+','+z;if(!S.chests[k])S.chests[k]=iceChestLoot(r)}S.ice=IGEN;S.elf=S.elf||{sp:0,left:5,bow:0};for(const c of chunks)c.dirty=true;LT.dirty=true}
 
 // ================= 아이스 엘프 · 아이스 엘프들의 왕 =================
@@ -140,6 +140,8 @@ function iceLoot(t,x,y,z){const r=n=>Math.floor(Math.random()*(n+1));
 // ================= 보스방 (차원 b) =================
 DIMS.push('b');
 const BR={x0:12,x1:51,z0:12,z1:51,fy:20,cy:36};
+// 보스방은 보스마다 따로 하나씩, 처음 한 번만 만들어서 계속 써요 (들어갈 때마다 다시 만들지 않아요)
+function bossWorld(kind){S.bossWc=S.bossWc||{};if(!S.bossWc[kind]){const keep=S.bossK;S.bossK=kind;S.bossWc[kind]=genBoss();S.bossK=keep}return S.bossWc[kind]}
 function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x,FIRE=S.bossK==='fire',PB=FIRE?B.PRIMAL_BASALT:B.PRIMAL_ICE,PL2=FIRE?B.PRIMAL_BASALT_LIT:B.PRIMAL_ICE_LIT;
  for(let x=BR.x0-1;x<=BR.x1+1;x++)for(let z=BR.z0-1;z<=BR.z1+1;z++)for(let y=BR.fy;y<=BR.cy+1;y++){const wall=x<BR.x0||x>BR.x1||z<BR.z0||z>BR.z1,fl=y===BR.fy,ce=y===BR.cy+1;if(wall||fl||ce){const lit=(ce&&(x%4===2)&&(z%4===2))||(wall&&!fl&&!ce&&(y===BR.fy+4||y===BR.fy+10)&&((x+z)%5===0));w[I(x,y,z)]=lit?PL2:PB}}
  // 숨을 수 있는 기둥 4개
@@ -148,9 +150,9 @@ function genBoss(){const w=new Uint16Array(64*64*64),I=(x,y,z)=>(y*64+z)*64+x,FI
 // 보스방은 하나예요: 같이 하기에서는 방장이 먼저 들어가서 방을 열고, 포탈을 탄 사람은 모두 같은 방에서 같이 싸워요
 const BOSS_N={ice:'아이스 엘프들의 왕',fire:'화염 거인'};
 function enterBoss(kind){kind=kind==='fire'?'fire':'ice';if(MP.on&&!MP.host){if(MP.mdim!=='b'){toast('방장이 먼저 보스방에 들어가야 같이 싸울 수 있어요');return}
-  S.bossK=MP.bk||kind;if(!S.worlds.b||S.bossKW!==S.bossK){S.worlds.b=genBoss();S.bossKW=S.bossK}S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner(BOSS_N[S.bossK],'같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
+  S.bossK=MP.bk||kind;if(!S.worlds.b||S.bossKW!==S.bossK){S.worlds.b=bossWorld(S.bossK);S.bossKW=S.bossK}S.slicks=[];S.bfx=[];S.bfxv=[];switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;$('ob').classList.add('boss');banner(BOSS_N[S.bossK],'같이 싸워요! 대시로 굴러서 피해요 (대시 버튼 · X 키)');return}
  if(S.dim==='b')return;
- S.bossK=kind;S.worlds.b=genBoss();S.bossKW=kind;if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
+ S.bossK=kind;S.worlds.b=bossWorld(kind);S.bossKW=kind;if(S.dimStore)S.dimStore.b={mobs:[],drops:[],ents:[]};S.slicks=[];S.bfx=[];S.bfxv=[];S.bossOut=0;
  switchDim('b',[32.5,BR.fy+1,15.5]);PL.yaw=0;PL.face=0;const k=newMob(kind==='fire'?'fire_giant':'ice_king',32.5,BR.fy+1,46.5);k.keep=1;k.yaw=Math.PI;k.spT=3;k.p1=2;S.mobs=[k];
  S.bossT0=S.t;$('ob').classList.add('boss');banner(BOSS_N[kind],'대시로 굴러서 피해요! (대시 버튼 · X 키)');
  setTimeout(()=>{if(!running||S.dim!=='b')return;if(fp)showDialog('3인칭을 추천해요','보스의 공격 범위가 잘 보이도록 3인칭 시점으로 싸우는 걸 추천해요!',[{label:'3인칭으로 바꾸기',main:true,fn:()=>{if(fp)$('obView').click()}},{label:'이대로 할래요'}]);else toast('보스방에서는 3인칭이 좋아요! 바닥에 나타나는 공격 표시를 피하세요')},700)}

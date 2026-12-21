@@ -99,7 +99,7 @@ function fireChestLoot(r){const P=[['ember',4],['blaze_rod',2],['fire_pepper',3]
   if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(r()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(r()*2)}});continue}if(!ITEM[k])continue;out.push({k,n:1+Math.floor(r()*m)})}
  const a=new Array(27).fill(null);out.forEach((q,i)=>{a[i*3%27]=q});return a}
 // 섬이 없는 월드(예전 월드 · 새 월드)에 파이어 섬을 놓아요
-function ensureFire(){if((S.fire|0)>=FGEN)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*64*OWZ)return;const sd=seedOf((S.code||'w')+'fire');
+function ensureFire(){if((S.fire|0)>=FGEN)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;const sd=seedOf((S.code||'w')+'fire');
  const ch=genFire(ow,sd),r=rng(sd^99);for(const [x,y,z] of ch){const k=x+','+y+','+z;if(!S.chests[k])S.chests[k]=fireChestLoot(r)}S.fire=FGEN;S.fgob=S.fgob||{sp:0,left:6,staff:0};for(const c of chunks)c.dirty=true;LT.dirty=true}
 
 // ================= 화산 도깨비 · 화염 거인 =================
@@ -158,7 +158,7 @@ function giantAI(m,dt,tg,near,nd){const M=MOB[m.t];m.slowT=Math.max(0,(m.slowT||
  if(Math.random()<dt*10)S.parts.push({x:m.x+(Math.random()-.5)*1.2,y:m.y+2.6+Math.random()*.8,z:m.z+(Math.random()-.5)*1.2,vx:0,vy:2,vz:0,t:0,c:Math.random()<.5?'#ffb030':'#ff5a1a'});
  if(near){m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);
   // 너무 가까이 오면 땅을 쾅! (밀쳐내요 · 불붙어요)
-  if(nd<2.9){m.push=(m.push||0)-dt;if(m.push<=0){m.push=1.6;const l=Math.hypot(PL.x-m.x,PL.z-m.z)||1;if(Math.hypot(PL.x-m.x,PL.z-m.z)<3.1){S.hurtT=Math.min(S.hurtT,0);hurt([0,5,7][DIFF_I()]||5,'fire_giant',(PL.x-m.x)/l*2.4,(PL.z-m.z)/l*2.4);setBurn(3)}S.shake=.25;for(let i=0;i<18;i++)S.parts.push({x:m.x,y:m.y+.4,z:m.z,vx:(Math.random()-.5)*9,vy:Math.random()*2,vz:(Math.random()-.5)*9,t:0,c:i%2?'#ff8a2a':'#3a2226'})}}
+  if(nd<2.9){m.push=(m.push||0)-dt;if(m.push<=0){m.push=1.6;const l=Math.hypot(PL.x-m.x,PL.z-m.z)||1;if(Math.hypot(PL.x-m.x,PL.z-m.z)<3.1){S.hurtT=Math.min(S.hurtT,0);hurt([0,5,7][DIFF_I()]||5,'fire_giant',(PL.x-m.x)/l*2.4,(PL.z-m.z)/l*2.4);setBurn(3)}S.shake=.25;for(let i=0;i<9;i++)S.parts.push({x:m.x,y:m.y+.4,z:m.z,vx:(Math.random()-.5)*9,vy:Math.random()*2,vz:(Math.random()-.5)*9,t:0,c:i%2?'#ff8a2a':'#3a2226'})}}
   m.p1=(m.p1??2.5)-dt;if(m.p1<=0){m.p1=half?1.6:2.3;const a=Math.atan2(near[0]-m.x,near[2]-m.z);bfxAdd({k:'fline',x:m.x,z:m.z,a,len:42,t:2.5,y:BR.fy+1})}
   m.spT=(m.spT??4)-dt;if(m.spT<=0){m.spT=half?3.6:4.6;if(Math.random()<.5){const cx=Math.floor(near[0])+.5,cz=Math.floor(near[2])+.5;bfxAdd({k:'fsq',x:cx,z:cz,t:2,y:BR.fy+1});if(half){const a=Math.random()*6.283;bfxAdd({k:'fsq',x:clamp(Math.floor(near[0]+Math.cos(a)*4)+.5,BR.x0+2,BR.x1-1),z:clamp(Math.floor(near[2]+Math.sin(a)*4)+.5,BR.z0+2,BR.z1-1),t:2.4,y:BR.fy+1})}}
    else{const N=half?11:8;bfxAdd({k:'fdot',x:near[0],z:near[2],t:2,y:BR.fy+1});for(let i=1;i<N;i++){const a=i/N*6.283+Math.random()*.4,d=3+Math.random()*4;bfxAdd({k:'fdot',x:clamp(near[0]+Math.cos(a)*d,BR.x0+1,BR.x1),z:clamp(near[2]+Math.sin(a)*d,BR.z0+1,BR.z1),t:2+Math.random()*.4,y:BR.fy+1})}}}}
@@ -167,7 +167,7 @@ function giantAI(m,dt,tg,near,nd){const M=MOB[m.t];m.slowT=Math.max(0,(m.slowT||
 function fireBfx(f){const k=FKING();
  if(f.k==='fline'){if(!MP.on||MP.host){const sx=k?k.x:f.x,sz=k?k.z:f.z;shootArrow({x:sx+Math.sin(f.a)*1.4,y:BR.fy+2.2,z:sz+Math.cos(f.a)*1.4,vx:Math.sin(f.a)*26,vy:-.2,vz:Math.cos(f.a)*26,own:'m',dmg:[0,5,6][DIFF_I()]||5,kb:1.5,fb:2,fire:1,ng:1,src:'fire_giant'})}snd('bow')}
  else if(f.k==='fsq'){S.bfxv.push({k:'meteor',x:f.x,y:BR.fy+12,z:f.z,vx:0,vy:-34,vz:0,t:0,life:.32});setTimeout(()=>{if(!S||S.dim!=='b')return;S.shake=.4;snd('boom',null,f.x,BR.fy+1,f.z);
-   for(let i=0;i<28;i++)S.parts.push({x:f.x,y:BR.fy+1.2,z:f.z,vx:(Math.random()-.5)*8,vy:Math.random()*5,vz:(Math.random()-.5)*8,t:0,c:i%3?'#ff8a2a':'#3a2226'});
+   for(let i=0;i<14;i++)S.parts.push({x:f.x,y:BR.fy+1.2,z:f.z,vx:(Math.random()-.5)*8,vy:Math.random()*5,vz:(Math.random()-.5)*8,t:0,c:i%3?'#ff8a2a':'#3a2226'});
    if(!S.dead&&Math.abs(PL.x-f.x)<=1.6&&Math.abs(PL.z-f.z)<=1.6&&onFloor()){S.hurtT=Math.min(S.hurtT,0);hurt([0,8,10][DIFF_I()]||8,'fire_giant',0,0);setBurn(4)}
    if(!MP.on||MP.host)for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++){const X=Math.floor(f.x)+a,Z=Math.floor(f.z)+c;if(X<BR.x0||X>BR.x1||Z<BR.z0||Z>BR.z1)continue;if(getB(X,BR.fy,Z)===B.PRIMAL_BASALT){ed(X,BR.fy,Z,B.BURNING_FLOOR);S.slicks.push([X,BR.fy,Z,B.PRIMAL_BASALT,S.t+8])}}},320)}
  else if(f.k==='fdot'){S.bfxv.push({k:'pillar',x:f.x,y:BR.fy+1,z:f.z,vx:0,vy:0,vz:0,t:0,life:.7});setTimeout(()=>{if(!S||S.dim!=='b'||S.dead)return;for(let i=0;i<8;i++)S.parts.push({x:f.x+(Math.random()-.5),y:BR.fy+1.2,z:f.z+(Math.random()-.5),vx:0,vy:5+Math.random()*4,vz:0,t:0,c:i%2?'#ffb030':'#ff5a1a'});
