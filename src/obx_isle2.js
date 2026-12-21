@@ -188,7 +188,7 @@ function isle2Tick(dt){if(!S||S.dim!=='o')return;if(S.i2fx){for(const f of S.i2f
 function isle2Loot(t,x,y,z){if(MOB[t]&&MOB[t].i3){if(P3[t])isle3Loot(t,x,y,z);return}if(t==='pharaoh'||t==='storm_lord')return;const r=n=>Math.floor(Math.random()*(n+1)),sd=t==='mummy',id=sd?'sd':'st',dr=(k,n)=>{if(n>0&&ITEM[k])spawnDrop(k,n,x,y+.4,z,(Math.random()-.5)*2,3,(Math.random()-.5)*2)};
  if(sd){if(Math.random()<.7)dr('scarab',1+r(1));dr('bone',r(1));if(Math.random()<.25)dr('date_fruit',1)}else{dr('storm_shard',1+r(1));if(Math.random()<.4)dr('redstone',1+r(1));if(Math.random()<.2)dr('storm_candy',1)}
  addXp(14,x,y+1.2,z);if(S.dim!=='o'||!S.i2)return;const E=S.i2[id];if(!E)return;E.left=Math.max(0,(E.left||1)-1);if(E.left===0)banner(ISL[id].n+'의 몬스터를 모두 물리쳤어요!',sd?'피라미드 안으로 들어가면 파라오가 기다려요':'가운데 탑 마당에 서면 번개 군주가 나타나요')}
-function isle2Boss(m){if(MOB[m.t].i3){isle3Boss(m);return}const sd=m.t==='pharaoh',id=sd?'sd':'st',E=S.i2&&S.i2[id];if(E)E.boss=1;addXp(280);for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];
+function isle2Boss(m){if(!MOB[m.t].i3)giveFrag(m.t==='pharaoh'?'sd':'st',m.x,m.y+1.2,m.z);if(MOB[m.t].i3){isle3Boss(m);return}const sd=m.t==='pharaoh',id=sd?'sd':'st',E=S.i2&&S.i2[id];if(E)E.boss=1;addXp(280);for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];
  const dr=(k,n,vx,vz)=>{if(ITEM[k])spawnDrop(k,n,m.x,m.y+1.2,m.z,vx||0,4,vz||0)},n=6+Math.floor(Math.random()*7);
  if(sd){dr('scarab',n);dr('pharaoh_mask',1,1,0);dr('gold',8,-1,1);dr('golden_apple',2,0,-1)}else{dr('storm_shard',n);dr('storm_crown',1,1,0);dr('storm_candy',4,-1,1);dr('crystal',3,0,-1)}
  let np=1;if(MP.on)for(const r of MP.peers.values())if(r.x!=null&&(r.dim||'o')==='o')np++;dr('return_ticket',np,-1,0);

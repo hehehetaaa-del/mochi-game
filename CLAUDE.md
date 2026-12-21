@@ -20,7 +20,7 @@
 - 비밀번호는 소금+해시로만 저장. 관리자 응답에도 hash/salt/key를 절대 보내지 않아요.
 - **숨겨진 퀘스트(왕좌)** 는 업데이트 알림, 경쟁전 안내, 게임 팁 어디에도 쓰지 않아요.
 - 경쟁전 규칙이 바뀌면 `src/comp.js`의 `CHANGES` 배열을 고쳐요.
-- 사용자가 보이는 변화가 있으면 `src/setup.js`의 `UPD={v:'날짜+글자',...}` 버전을 올리고 항목을 맨 위에 추가해요 (현재 `2026-12-21c`).
+- 사용자가 보이는 변화가 있으면 `src/setup.js`의 `UPD={v:'날짜+글자',...}` 버전을 올리고 항목을 맨 위에 추가해요 (현재 `2026-12-21d`).
 - 새 원블록 아이템은 크리에이티브 「모든 아이템」에 저절로 들어가요 (ITEM에서 만들어요).
 - 비밀값(DATA_KEY, DATABASE_URL, GH_TOKEN)은 채팅·저장소에 절대 쓰지 않아요. Render의 Environment에만 있어요.
 
@@ -31,7 +31,7 @@
 - **배포용 `index.html`은 저장소 맨 위에** 있어야 해요. 빌드한 뒤 `cp src/index.html index.html`. (`src/index.html`은 올리지 않아요.)
 - `server/server.js` — Node 서버(외부 패키지는 `pg` 하나). 계정·기록·순위·멀티플레이.
 - `plaza.webp`, `cave.webp`, `race.webp` — 배경 그림 (맨 위).
-- `tests/` — Playwright 테스트 일부 (t245~t283)와 테스트 서버 스크립트.
+- `tests/` — Playwright 테스트 일부 (t245~t284)와 테스트 서버 스크립트.
 
 ## 배포
 - GitHub Pages: main의 맨 위 `index.html`을 1~2분 뒤 자동 반영.
@@ -49,6 +49,7 @@
 - 테스트 기계가 느려서(fps 7~15) 시간에 민감한 테스트(t245, t257, t264)는 가끔 실패해요.
 
 ## 최근 작업 (2026-12-21 밤)
+- **별조각 · 프리즘 군주** (`src/obx_isle4.js`): 보스 6명(화염 거인·파라오·번개 군주·나무왕·바다 수호자·달빛 여왕)을 잡으면 `giveFrag`로 `frag_*` 별조각이 나와요(`S.frag`, 저장 `frag`). 이미 잡은 월드·바닥에서 사라진 조각은 `fragTick`이 다시 줘요. 6개 → 제작 「별 핵」(`star_core`) → 손에 들고 쓰면(`useCore`, 넓은 땅·방장만) 중간 보스 `prism_lord`(HP 900, 체력 5단계마다 공격 빛깔이 바뀌고 30% 아래에서 폭주). 이기면 `star_crown`·`star_blade`, 핵 1개 소모, `S.fragDone`(저장 `fd`). 테스트 t284.
 - **섬 3개 더** (`src/obx_isle3.js`, `ISL3`): 정글 섬 (240,445) · 산호 섬 (445,50) · 달빛 섬 (52,250). 가운데 하늘 끝(`BEAM_TOP`)까지 빛기둥(에메랄드·다이아·보라 기둥). 몬스터 `vine/jelly/shade`, 보스 `treant/guardian/moon_queen`(섬 위에서 싸워요). 화살 `zap` 3(독)·4(피로)·5(멀미), 갑옷 `*_jg/*_oc/*_dk`(같은 갑옷 4개면 막고 2개면 절반). `isle2Step`/`isle2Loot`/`isle2Boss`가 `MOB.i3`이면 `isle3*`로 넘겨요. 저장 `i3`. 테스트 t283.
 
 ## 최근 작업 (2026-12-21 저녁)

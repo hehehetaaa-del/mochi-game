@@ -142,7 +142,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-21c',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-21d',title:'새 소식이 있어요!',items:[
+ ['원블록: 별조각 · 프리즘 군주','파이어·사막·번개·정글·산호·달빛 섬의 보스를 쓰러트리면 별조각이 나와요! 여섯 개를 모아 제작대에서 「별 핵」을 만들고, 넓은 땅에서 손에 들고 쓰면 중간 보스 프리즘 군주가 나타나요. 체력이 줄면 빛깔(공격)이 바뀌고, 많이 줄면 모든 빛이 한꺼번에 나와요. 이기면 별빛 왕관과 별빛 검을 줘요. 이미 보스를 잡은 월드는 섬 밖에서 별조각을 챙겨 줘요.'],
  ['원블록: 정글 섬 · 산호 섬 · 달빛 섬','아주 멀리 새 섬 3개가 더 생겼어요! 세 섬 모두 가운데에 하늘 끝까지 닿는 빛기둥이 있어요. 정글 섬은 덩굴 모찌와 나무왕, 산호 섬은 해파리 모찌와 바다 수호자, 달빛 섬은 그림자 모찌와 달빛 여왕이 지켜요. 몬스터를 모두 잡고 가운데 신전·마당에 들어가 보스를 물리치면 새 왕관과 귀환권을 줘요. 비취·진주·달 조각으로 새 도구와 갑옷도 만들 수 있고, 같은 갑옷 4개를 입으면 섬의 나쁜 효과를 막아요.'],
  ['🔥 라이벌 알림','누가 내 기록을 넘으면 알림함으로 알려 줘요! 순위표 아래에는 내 바로 위 라이벌이 나와요. 「도전하기」를 누르면 목표로 저장돼서, 게임이 끝날 때마다 얼마나 남았는지 알려 줘요.'],
  ['⭐ 마스터리 별','점프 타워 · 서바이벌 · 테트리스 · 원블록 · 물풍선 전쟁 · 결투에 별 1~5개 목표가 생겼어요. 순위표에서 내 별과 다음 목표를 볼 수 있고, 새 별을 얻을 때마다 코인을 받아요.'],

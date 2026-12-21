@@ -175,7 +175,7 @@ function fireBfx(f){const k=FKING();
 // 타오르는 바닥: 밟으면 데고 불붙어요 · 8초 뒤에 식어요
 function fireRoomTick(dt){if(S.dim!=='b'||S.bossK!=='fire')return;if(!MP.on||MP.host){const keep=[];for(const s of S.slicks||[]){if(s[4]&&S.t>=s[4]){if(getB(s[0],s[1],s[2])===B.BURNING_FLOOR)ed(s[0],s[1],s[2],s[3]);continue}keep.push(s)}S.slicks=keep}
  const under=getB(Math.floor(PL.x),Math.floor(PL.y-.1),Math.floor(PL.z));if(PL.ground&&under===B.BURNING_FLOOR&&!S.dead){S.fireFl=(S.fireFl||0)+dt;if(S.fireFl>=.6){S.fireFl=0;if(!fxLv('fire_res')){S.hurtT=Math.min(S.hurtT,0);hurt(2,'fire')}setBurn(2)}}else S.fireFl=.4}
-function giantDead(m){S.bossOut=(S.bossOut||0)+1;revertSlick();S.bfx=[];addXp(260);for(const q of S.mobs)if(q.t==='fire_goblin'&&q.boss2)q.gone=true;
+function giantDead(m){giveFrag('fire',m.x,m.y+1.2,m.z);S.bossOut=(S.bossOut||0)+1;revertSlick();S.bfx=[];addXp(260);for(const q of S.mobs)if(q.t==='fire_goblin'&&q.boss2)q.gone=true;
  const n=6+Math.floor(Math.random()*7);spawnDrop('ember',n,m.x,m.y+1,m.z,0,4,0);spawnDrop('giant_horns',1,m.x,m.y+1.2,m.z,1,4,0);spawnDrop('ember_block',1,m.x,m.y+1.2,m.z,-1,4,1);
  let np=1;if(MP.on)for(const r of MP.peers.values())if(r.x!=null&&(r.dim||'o')==='b')np++;spawnDrop('return_ticket',np,m.x,m.y+1.2,m.z,-1,4,0);
  const E=S.fgob||(S.fgob={sp:1,left:0,staff:0});if(!E.staff){E.staff=1;spawnDrop('fire_staff',1,m.x,m.y+1.2,m.z,0,4,-1)}
