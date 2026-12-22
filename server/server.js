@@ -218,7 +218,9 @@ const GRANTS = [{ nick: 'ㅁㄱㅈ', flag: 'gr1', lv: 11, coins: 9760, skin: 'sk
     own: ['sk_tangerine', 'sk_strawberry', 'sk_peach', 'sk_lemon', 'sk_blueberry', 'sk_grape', 'sk_pineapple', 'sk_watermelon', 'sk_melon', 'sk_snow', 'sk_fire', 'sk_rainbow'],
     msg: '옛 서버 계정을 복구했어요: 코인 9000 · 레벨 13 · 시즌 패스 끝까지 · 과일 · 눈꽃 · 불꽃 · 무지개 모찌(3단계) · 경쟁전 마스터 · 원블록 7일차' },
   // 레벨을 딱 11로 바꿔요 (더 높았으면 내려요)
-  { nick: 'ㄱㅅㅇ', flag: 'gr5', lv: 11, lvExact: 1, msg: '관리자가 레벨을 11로 바꿨어요' }];
+  { nick: 'ㄱㅅㅇ', flag: 'gr5', lv: 11, lvExact: 1, msg: '관리자가 레벨을 11로 바꿨어요' },
+  // 별가루를 지금 가진 만큼에 더해 줘요 (addSd)
+  { nick: 'ㄱㅅㅇ', flag: 'gr6', addSd: 32, msg: '관리자가 별가루 32개를 줬어요' }];
 function grants(u, uid) { for (const g of GRANTS) if (u && u.nick === g.nick && (!g.id || uid === g.id) && !u[g.flag]) {
   if (g.lv) { let xp = 0; for (let L = 1; L < g.lv; L++) xp += 100 + (L - 1) * 40; u.xp = g.lvExact ? xp : Math.max(u.xp || 0, xp); u.lvR = Math.max(u.lvR | 0, g.lv - (g.lv % 5)); }
   if (g.tier != null) { const r = rankOf(u), was = r.t; r.t = g.tier; r.p = g.addP ? Math.min(TIERS[g.tier].need ? TIERS[g.tier].need - 1 : 1e6, (was === g.tier ? r.p | 0 : 0) + g.addP) : g.p | 0; r.best = Math.max(r.best | 0, g.tier); r.gr = 1; // 판수가 0이어도 순위표에 나와요
@@ -230,6 +232,7 @@ function grants(u, uid) { for (const g of GRANTS) if (u && u.nick === g.nick && 
     for (let lv = 1; lv <= PASS_MAX; lv++) if (!u.ps.f.includes(lv)) { u.ps.f.push(lv); const o = T[lv - 1][0]; for (const key of ['sk', 'tr']) if (o[key] && !u.own.includes(o[key])) u.own.push(o[key]); if (o.tt) { u.ptt = u.ptt || []; if (!u.ptt.includes(o.tt)) u.ptt.push(o.tt); } } }
   if (g.coins != null) { u.coins = g.coins; u.ach = u.ach || []; for (const a of ACH) if (!u.ach.includes(a.id) && a.f(u)) u.ach.push(a.id); chalCheck(u, null); } // 복구: 이미 이룬 업적은 코인 없이 달성으로
   if (g.addCoins) u.coins = Math.min(1e7, (u.coins || 0) + g.addCoins);
+  if (g.addSd) sdAdd(u, g.addSd, false);
   if (g.msg) inbox(u, { f: '관리자', k: 'msg', m: g.msg });
   u[g.flag] = 1; markDirty(); console.log('계정 맞춰 주기', g.nick, g.flag); } }
 // 별가루 200개 이벤트: 2026-12-26(한국)까지 가입한 계정은 모두 한 번 받아요 (이미 있던 계정도)
