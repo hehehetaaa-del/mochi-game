@@ -106,7 +106,7 @@ function bossStep(m,dt,tg,near,nd){const M=MOB[m.t];if(M.ice)return iceStep(m,dt
   m.shoot=(m.shoot??2)-dt;if(near&&m.shoot<=0){m.shoot=1.4;mobFire(m,near);S.arrows[S.arrows.length-1].wsk=1}return true}
  if(m.t==='shulker'&&near&&nd<16){m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);m.shoot=(m.shoot??2)-dt;if(m.shoot<=0){m.shoot=3;mobFire(m,near);const a=S.arrows[S.arrows.length-1];a.lev=1;a.fb=1}return true}
  return false}
-function bossLoot(m){if(m.t==='ice_king')kingDead(m);if(m.t==='fire_giant')giantDead(m);if(MOB[m.t]&&MOB[m.t].i2)isle2Boss(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
+function bossLoot(m){dexBoss(m.t);if(m.t==='ice_king')kingDead(m);if(m.t==='fire_giant')giantDead(m);if(MOB[m.t]&&MOB[m.t].i2)isle2Boss(m);if(m.t==='plague_king')vilBossDead(m);if(m.t==='dragon'){S.dragonDead=1;addXp(500);banner('끝의 용을 물리쳤어요!','가운데에 돌아가는 문과 드래곤 알이 생겼어요');ed(32,31,32,B.DRAGON_EGG);for(let a=-1;a<=1;a++)for(let c=-1;c<=1;c++)if(a||c)ed(32+a,30,32+c,B.END_PORTAL);spawnDrop('elytra',1,32.5,33,32.5,0,4,0)}
  if(m.t==='wither'){spawnDrop('nether_star',1,m.x,m.y+.5,m.z,0,3,0);addXp(50);banner('해골 마왕을 물리쳤어요!','지옥의 별로 신호기를 만들 수 있어요')}}
 // 위더 소환: 영혼 모래 T자 + 검은 해골 3개
 function checkWither(x,y,z){for(const [ax,az] of [[1,0],[0,1]])for(let o=-2;o<=0;o++){const sx=x+(ax?o:0),sz=z+(az?o:0);const sk=[0,1,2].map(i=>[sx+(ax?i:0),y,sz+(az?i:0)]);if(!sk.every(([a,b2,c])=>getB(a,b2,c)===B.WITHER_SKULL))continue;

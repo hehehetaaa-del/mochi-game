@@ -52,7 +52,10 @@ const TRACKS=[
  {id:'kart7',nm:'한밤 네온 시티',lv:'보통',laps:2,W:440,sc:2.2,th:'neon',P:[[300,300],[1300,300],[1350,650],[1850,650],[1850,300],[2450,300],[2450,1350],[1550,1350],[1500,1050],[800,1050],[800,1450],[300,1450]]},
  {id:'kart8',nm:'야자수 해안 도로',lv:'쉬움',laps:3,W:520,th:'beach',P:[[300,900],[500,400],[1000,300],[1500,450],[2000,300],[2500,450],[2600,900],[2300,1300],[1800,1150],[1300,1350],[800,1250]]},
  {id:'kart9',nm:'단풍 숲 S자 고개',lv:'보통',laps:2,W:450,th:'autumn',P:[[300,400],[900,250],[1300,450],[1100,800],[1500,1000],[2000,800],[2300,350],[2700,550],[2600,1100],[2100,1450],[1300,1500],[600,1350],[350,950]]},
- {id:'kart10',nm:'별빛 우주 정거장',lv:'어려움',laps:2,W:400,sc:2.2,th:'space',P:[[300,300],[1000,250],[1150,550],[650,720],[650,1050],[1300,1080],[1500,700],[1800,350],[2400,300],[2650,800],[2250,1150],[2550,1600],[1700,1720],[900,1620],[300,1300]]}];
+ {id:'kart10',nm:'별빛 우주 정거장',lv:'어려움',laps:2,W:400,sc:2.2,th:'space',P:[[300,300],[1000,250],[1150,550],[650,720],[650,1050],[1300,1080],[1500,700],[1800,350],[2400,300],[2650,800],[2250,1150],[2550,1600],[1700,1720],[900,1620],[300,1300]]},
+ {id:'kart11',nm:'정글 유적 순환로',lv:'보통',laps:3,W:460,th:'jungle',P:[[2617,800],[2619,1159],[2043,1327],[1496,1285],[1089,1323],[516,1355],[87,1130],[162,800],[389,552],[571,283],[1006,71],[1560,156],[1868,397],[2176,561]]},
+ {id:'kart12',nm:'산호 바다 순환 도로',lv:'어려움',laps:2,W:420,sc:2.2,th:'reef',P:[[2617,800],[2540,1090],[1990,1190],[1654,1283],[1300,1433],[905,1339],[502,1251],[-40,1114],[-17,800],[296,565],[472,332],[906,262],[1300,323],[1736,205],[2236,271],[2404,542]]},
+ {id:'kart13',nm:'달빛 오로라 고원',lv:'쉬움',laps:3,W:500,th:'aurora',P:[[2611,800],[2410,1162],[1760,1250],[1300,1415],[610,1476],[310,1123],[311,800],[298,473],[679,193],[1300,115],[1829,282],[2181,512]]}];
 const THEME={
  grass:{bg:'#4f9a3a',bg2:'#5cab45',off:'#7cc25a',off2:'#6db34c',wall:'#8a5a2b',road:'#5b5e6e',road2:'#646879',grip:1,offSlow:.55,deco:'tree'},
  sand:{bg:'#d8ae62',bg2:'#e3bd74',off:'#ecd39a',off2:'#e2c588',wall:'#9b6a3a',road:'#6b5f58',road2:'#756961',grip:.92,offSlow:.5,deco:'cactus'},
@@ -63,6 +66,9 @@ const THEME={
  neon:{bg:'#14142a',bg2:'#1c1c3a',off:'#2a2a50',off2:'#ff3ad0',wall:'#3ad8ff',road:'#2a2c3a',road2:'#343748',grip:1,offSlow:.45,deco:'tower'},
  beach:{bg:'#3aa8d8',bg2:'#5ac0ec',off:'#f2dca0',off2:'#e8cc88',wall:'#c9a06a',road:'#7a7268',road2:'#857d72',grip:.95,offSlow:.5,deco:'palm'},
  autumn:{bg:'#a8742a',bg2:'#e8562a',off:'#d89a3a',off2:'#c8862a',wall:'#7a4a22',road:'#5e5a5c',road2:'#686466',grip:.97,offSlow:.55,deco:'maple'},
+ jungle:{bg:'#1f6a3a',bg2:'#2a7a44',off:'#3f8a50',off2:'#357a46',wall:'#6a4a2a',road:'#5a5648',road2:'#66625a',grip:1,offSlow:.5,deco:'tree'},
+ reef:{bg:'#1a7ab8',bg2:'#2a90cc',off:'#f4d6c4',off2:'#ffb0a0',wall:'#e86a8a',road:'#6a7a90',road2:'#76869c',grip:.9,offSlow:.5,deco:'palm'},
+ aurora:{bg:'#1a1a3e',bg2:'#26265a',off:'#3a4a7a',off2:'#5a6aa0',wall:'#b070ff',road:'#34365a',road2:'#40426a',grip:.95,offSlow:.45,deco:'planet'},
  space:{bg:'#0a0a1e',bg2:'#14143a',off:'#3a3a5a',off2:'#5a5a8a',wall:'#8a7aff',road:'#3a3c52',road2:'#46485e',grip:.9,offSlow:.4,deco:'planet'}};
 const STEP=10,OFFW=70;
 function build(tr){if(tr.X)return tr;const P=tr.P.map(([x,y])=>[x*(tr.sc||2),y*(tr.sc||2)]),L=P.length,raw=[];
@@ -94,6 +100,9 @@ function render(tr){if(tr.img)return tr.img;const T=THEME[tr.th],[mx,my,Mx,My]=t
  if(tr.th==='neon'){g.fillStyle='#2a2a5e';for(let x=0;x<W;x+=40)g.fillRect(x,0,1,H);for(let y=0;y<H;y+=40)g.fillRect(0,y,W,1)}
  if(tr.th==='space'){for(let i=0;i<W*H/1400;i++){g.fillStyle=r()<.8?'#ffffff':'#ffe08a';g.fillRect(Math.floor(r()*W),Math.floor(r()*H),r()<.9?1:2,r()<.9?1:2)}}
  if(tr.th==='beach'){g.fillStyle='#8fdcf8';for(let i=0;i<W*H/1600;i++){const x=Math.floor(r()*W),y=Math.floor(r()*H);g.fillRect(x,y,8,1);g.fillRect(x+3,y-1,3,1)}}
+ if(tr.th==='jungle'){for(let i=0;i<W*H/1500;i++){g.fillStyle=i%3?'#17572e':'#4aa05a';g.fillRect(Math.floor(r()*W),Math.floor(r()*H),4,2)}}
+ if(tr.th==='reef'){for(let i=0;i<W*H/2400;i++){const x=Math.floor(r()*W),y=Math.floor(r()*H);g.fillStyle=i%2?'#bfe9ff':'#ff8aa8';g.fillRect(x,y,3,3);g.fillRect(x+1,y-1,1,1)}}
+ if(tr.th==='aurora'){for(let i=0;i<W*H/2200;i++){g.fillStyle=['#5af0b0','#b070ff','#7ad7ff'][i%3];g.fillRect(Math.floor(r()*W),Math.floor(r()*H),10,1)}}
  if(tr.th==='candy'){for(let i=0;i<W*H/1800;i++){g.fillStyle=['#ff7ab8','#7ad7ff','#ffe08a','#9af07a'][i%4];g.fillRect(Math.floor(r()*W),Math.floor(r()*H),3,1)}}
  const path=()=>{g.beginPath();for(let i=0;i<=tr.n;i++){const k=i%tr.n,x=(tr.X[k]-ox)*HS,y=(tr.Y[k]-oy)*HS;i?g.lineTo(x,y):g.moveTo(x,y)}g.closePath()};
  g.lineJoin='round';g.lineCap='round';
@@ -218,7 +227,7 @@ function drawKart(c,q,t){const k=kartCols(q.kart,q.deco),bo=q.boostT>0;c.save();
 let gl=null,glc=null,PR=null,U={},MESH={},glTrack=null,glW=0,glH=0;
 const VS='attribute vec3 p;attribute vec4 c;attribute vec2 t;uniform mat4 m;uniform mat4 w;varying vec4 vc;varying vec2 vt;varying float fz;void main(){vec4 q=m*w*vec4(p,1.);gl_Position=q;vc=c;vt=t;fz=q.w;}';
 const FS='precision mediump float;varying vec4 vc;varying vec2 vt;varying float fz;uniform sampler2D tx;uniform float ut;uniform vec3 fog;uniform float fn;uniform float ff;uniform float ua;void main(){vec4 col=vc;if(ut>.5)col*=texture2D(tx,vt);float f=clamp((fz-fn)/(ff-fn),0.,1.);gl_FragColor=vec4(mix(col.rgb,fog,f),col.a*ua);}';
-const SKY={grass:'#9fd8ff',sand:'#ffd9a0',ice:'#d6ecff',lava:'#3a1622',blossom:'#ffe4f0',candy:'#ffd6f0',neon:'#1a1040',beach:'#a8e4ff',autumn:'#ffd8a8',space:'#06061a'};
+const SKY={grass:'#9fd8ff',sand:'#ffd9a0',ice:'#d6ecff',lava:'#3a1622',blossom:'#ffe4f0',candy:'#ffd6f0',neon:'#1a1040',beach:'#a8e4ff',autumn:'#ffd8a8',space:'#06061a',jungle:'#a8e8c0',reef:'#8fe4ff',aurora:'#1a1a44'};
 function hexRGB(h){const n=parseInt(h.slice(1),16);return[(n>>16)/255,(n>>8&255)/255,(n&255)/255]}
 function glInit(){if(gl)return true;glc=$('ktGl');gl=glc.getContext('webgl',{antialias:false,alpha:false});if(!gl)return false;
  const sh=(src,ty)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o};PR=gl.createProgram();gl.attachShader(PR,sh(VS,gl.VERTEX_SHADER));gl.attachShader(PR,sh(FS,gl.FRAGMENT_SHADER));gl.linkProgram(PR);gl.useProgram(PR);

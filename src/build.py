@@ -331,7 +331,7 @@ body:not(.x) .land-only{}
 #tgDash{right:0;bottom:0;width:88px;height:88px;--fill:linear-gradient(#ffb02e 0 50%,#d9811a 50%)}
 #tgDash span,#tgTrap span{font-size:13px!important}#tgDash.cool,#tgTrap.cool{opacity:.55}
 #tgDash.club{--fill:linear-gradient(#ff5a6a 0 50%,#c9303f 50%)}
-#tgTrap{display:none;right:96px;bottom:6px;width:66px;height:66px;--fill:linear-gradient(#8a929e 0 50%,#5d6470 50%)}
+#tgTrap{display:none;right:96px;bottom:6px;width:66px;height:66px;--fill:linear-gradient(#8a929e 0 50%,#5d6470 50%)}#tgTrap.sh{--fill:linear-gradient(#5ab8ff 0 50%,#2a7ad8 50%)}
 /* 모찌 레이스 */
 #race{position:absolute;inset:0;z-index:15;display:none;background:#5a9a2c;touch-action:none}
 #rcCv{position:absolute;left:0;top:0;image-rendering:pixelated;touch-action:none}
@@ -504,7 +504,7 @@ HTML=r'''<div id="app" class="intitle">
 <div id="bgz"><canvas id="bgGl"></canvas><canvas id="bgOv"></canvas><div class="bgtr"><button class="nb glass" id="bgExit">나가기</button><button class="nb glass" id="bgMapB">지도</button></div><div id="bgSlots"></div><div id="bgPr"></div><div id="bgPick"></div><div id="bgHealC"></div><div id="bgBtns"><button id="bgFire">발사</button><button id="bgAds">조준</button><button id="bgRel">장전</button><button id="bgJump">점프</button><button id="bgCrouch">앉기</button><button id="bgHeal">회복</button><button id="bgNade">수류탄</button></div><button id="bgDrop">뛰어내리기</button></div>
 <div id="ob"><canvas id="obGl"></canvas><canvas id="obOv"></canvas>
   <div id="obCard" class="glass"><b id="obDay">1일째</b><span id="obPh"></span><small id="obWho"></small></div>
-  <div class="c3tr obtr"><button class="nb glass" id="obView">1인칭</button><button class="nb glass" id="obGm" style="display:none">크리에이티브</button><button class="nb glass" id="obBag">가방</button><button class="nb glass" id="obSrv">서버 열기</button><button class="nb glass" id="obExit">나가기</button></div>
+  <div class="c3tr obtr"><button class="nb glass" id="obView">1인칭</button><button class="nb glass" id="obGm" style="display:none">크리에이티브</button><button class="nb glass" id="obBag">가방</button><button class="nb glass" id="obDex">도감</button><button class="nb glass" id="obSrv">서버 열기</button><button class="nb glass" id="obExit">나가기</button></div>
   <div id="obInv"></div>
   <div id="obStat"></div>
   <div class="c3btns obbtns"><button class="cb" id="obJump"><span>점프</span></button><button class="cb" id="obRun"><span>달리기</span></button><button class="cb" id="obSneak"><span>웅크리기</span></button><button class="cb" id="obEB"><span>건축</span><b id="obEBm">끔</b></button><button class="cb" id="obDash"><span>대시</span></button></div>
@@ -573,7 +573,7 @@ HTML=r'''<div id="app" class="intitle">
   </div>
 </div>
 </div>'''
-head=open('head.js').read();lib=open('lib.js').read();main=open('main.js').read()+open('vox.js').read()+open('music.js').read()+open('kart.js').read()+open('tag.js').read()+open('jump.js').read()+open('rhythm.js').read()+open('balloon.js').read()+open('lobby.js').read()+open('duel.js').read()+open('wall.js').read()+open('comp.js').read()+open('vs.js').read()+open('pass.js').read()+open('tetris.js').read()+open('hide.js').read()+open('word.js').read()+open('bg1.js').read()+open('bg2.js').read()+open('bg3.js').read()+open('bg4.js').read()+open('bgai.js').read()+open('bgpr.js').read()+open('bg5.js').read()+open('bg7.js').read()+open('bg6.js').read()+open('social.js').read()+open('setup.js').read()+open('oneblock.js').read().replace('/*@OBX_DATA@*/',open('obx_data.js').read()).replace('/*@OBX_LOGIC@*/',open('obx_logic.js').read()+open('obx_more.js').read()+open('obx_red.js').read()+open('obx_world.js').read()+open('obx_ice.js').read()+open('obx_vil.js').read()+open('obx_fire.js').read()+open('obx_isle2.js').read()+open('obx_isle3.js').read()+open('obx_isle4.js').read())
+head=open('head.js').read();lib=open('lib.js').read();main=open('main.js').read()+open('vox.js').read()+open('music.js').read()+open('kart.js').read()+open('tag.js').read()+open('jump.js').read()+open('rhythm.js').read()+open('balloon.js').read()+open('lobby.js').read()+open('duel.js').read()+open('wall.js').read()+open('comp.js').read()+open('vs.js').read()+open('pass.js').read()+open('tetris.js').read()+open('hide.js').read()+open('word.js').read()+open('bg1.js').read()+open('bg2.js').read()+open('bg3.js').read()+open('bg4.js').read()+open('bgai.js').read()+open('bgpr.js').read()+open('bg5.js').read()+open('bg7.js').read()+open('bg6.js').read()+open('social.js').read()+open('setup.js').read()+open('oneblock.js').read().replace('/*@OBX_DATA@*/',open('obx_data.js').read()).replace('/*@OBX_LOGIC@*/',open('obx_logic.js').read()+open('obx_more.js').read()+open('obx_red.js').read()+open('obx_world.js').read()+open('obx_ice.js').read()+open('obx_vil.js').read()+open('obx_fire.js').read()+open('obx_isle2.js').read()+open('obx_isle3.js').read()+open('obx_isle4.js').read()+open('obx_isle5.js').read())
 # convert static svg icons to pixel at start
 main+="\ndocument.querySelectorAll('#topb svg,#bDash svg,#netBar svg').forEach(e=>{e.outerHTML=pxIcon(e.outerHTML,e.closest('#bDash')?18:16)});\n"
 import hashlib as _h

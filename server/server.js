@@ -35,7 +35,7 @@ const eqHex = (a, b) => typeof a === 'string' && typeof b === 'string' && a.leng
 const nickTaken = (nick, id) => Object.entries(DB.users).some(([k, u]) => k !== id && u.nick === nick);
 const pub = (id, u) => ({ id, nick: u.nick, created: u.created, salt: u.salt, hash: u.hash });
 // 게임별 기록: 1 = 높을수록 좋음, -1 = 낮을수록 좋음
-const GAMES = { bg: 1, castle: 1, tag: -1, jump: -1, rhythm: 1, race: -1, curl: 1, balloon: 1, push: 1, mugung: 1, wall: 1, draw: 1, tetris: 1, kart1: -1, kart2: -1, kart3: -1, kart4: -1, kart5: -1, kart6: -1, kart7: -1, kart8: -1, kart9: -1, kart10: -1, oneblock: 1, timestop: -1, duel: 1, hide: 1 };
+const GAMES = { bg: 1, castle: 1, tag: -1, jump: -1, rhythm: 1, race: -1, curl: 1, balloon: 1, push: 1, mugung: 1, wall: 1, draw: 1, tetris: 1, kart1: -1, kart2: -1, kart3: -1, kart4: -1, kart5: -1, kart6: -1, kart7: -1, kart8: -1, kart9: -1, kart10: -1, kart11: -1, kart12: -1, kart13: -1, oneblock: 1, timestop: -1, duel: 1, hide: 1 };
 // 상점 물건 값 (화면의 값과 같아야 해요)
 const ITEMS = { basic: 0, tteok: 300, cotton: 500, thunder: 800, crystal: 1200, gold: 2000, chick: 200, cat: 400, penguin: 600, dragon: 1000, fairy: 1500,
   sk_strawberry: 300, sk_pineapple: 400, sk_tangerine: 250, sk_grape: 350, sk_watermelon: 450, sk_peach: 300, sk_blueberry: 350, sk_melon: 500, sk_choco: 600, sk_sakura: 800, sk_king: 1e12, sk_lemon: 300, sk_mint: 550, sk_cloud: 450, sk_panda: 700, sk_galaxy: 900, sk_fire: 1000, sk_rainbow: 1200, sk_photo: 1e12, sk_snow: 1e12, sk_aurora: 1e12, tr_snow: 1e12, tr_heart: 1e12, tr_star: 1e12, tr_rainbow: 1e12,

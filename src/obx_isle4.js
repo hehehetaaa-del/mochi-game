@@ -34,12 +34,12 @@ MESH.prism_lord=v=>{const bx=G.Vox.box,w='#f4f0ff',d='#3a3060';
  for(let i=0;i<5;i++)bx(v,-.2+i*.1-.03,1.62,-.03,-.2+i*.1+.03,1.82-(i%2)*.1,.03,cs[i])};
 function useCore(){if(S.dead||S.dim!=='o')return;if(MP.on&&!MP.host){toast('같이 하기에서는 방장이 써야 해요');return}if(S.mobs.some(q=>q.t==='prism_lord'&&!q.gone)){toast('이미 프리즘 군주가 있어요');return}if(!PL.ground){toast('땅 위에서 써 주세요');return}
  for(let tr=0;tr<30;tr++){const a=Math.random()*6.283,x=Math.floor(PL.x+Math.cos(a)*8),z=Math.floor(PL.z+Math.sin(a)*8);let y=Math.floor(PL.y)+4;while(y>PL.y-6&&!solidB(getB(x,y,z)))y--;if(!solidB(getB(x,y,z))||getB(x,y+1,z)||getB(x,y+2,z)||getB(x,y+3,z))continue;
-  const m=newMob('prism_lord',x+.5,y+1,z+.5);m.keep=1;m.yaw=a+3.14;m.t0=0;S.mobs.push(m);S.shake=.6;snd('boom',null,m.x,m.y,m.z);for(let i=0;i<30;i++)S.parts.push({x:m.x,y:m.y+1,z:m.z,vx:(Math.random()-.5)*6,vy:Math.random()*5,vz:(Math.random()-.5)*6,t:0,c:['#ff7a2a','#f0c040','#8fd8ff','#3fc060','#3fd8d0','#c898ff'][i%6]});
-  banner('프리즘 군주','여섯 섬의 힘을 모두 써요! 빛깔마다 공격이 달라요 · 체력이 줄면 더 빨라져요');return}
+  const m=newMob('prism_lord',x+.5,y+1,z+.5);m.keep=1;m.yaw=a+3.14;m.t0=0;const L=Math.min(5,S.chal|0);m.lv=L;S.prismL=L;m.hp=m.mhp=Math.round(900*(1+.4*L));S.mobs.push(m);S.shake=.6;snd('boom',null,m.x,m.y,m.z);for(let i=0;i<30;i++)S.parts.push({x:m.x,y:m.y+1,z:m.z,vx:(Math.random()-.5)*6,vy:Math.random()*5,vz:(Math.random()-.5)*6,t:0,c:['#ff7a2a','#f0c040','#8fd8ff','#3fc060','#3fd8d0','#c898ff'][i%6]});
+  banner(L?'프리즘 군주 · 도전 '+(L+1)+'단계':'프리즘 군주',L?'더 단단하고 더 아파요! 이기면 프리즘 파편을 얻어요':'여섯 섬의 힘을 모두 써요! 빛깔마다 공격이 달라요 · 체력이 줄면 더 빨라져요');return}
  toast('주변이 너무 좁아요 · 넓은 땅에서 써 주세요')}
 const EL={sd:[1,'slow','태양','#f0c040'],jg:[3,'poison','숲','#3fc060'],oc:[4,'fatigue','바다','#3fd8d0'],st:[2,'weak','번개','#8fd8ff'],dk:[5,'nausea','달빛','#c898ff']},EL_IDS=['sd','jg','oc','st','dk'];
-function prismShot(m,id,aa,o){const e=EL[id];i2Shot(m,aa,Object.assign({zap:e[0],fx:e[1],fm:id,sp:18,y:1.7},o||{}))}
-function prismAI(m,dt,near,nd){const M=MOB[m.t],p=m.hp/M.hp,rage=p<.3,ph=Math.min(4,Math.floor((1-p)*5)),id=EL_IDS[ph];if(S.dim!=='o'){m.gone=true;return true}
+function prismShot(m,id,aa,o){const e=EL[id],a=Object.assign({zap:e[0],fx:e[1],fm:id,sp:18,y:1.7},o||{});if(a.dmg)a.dmg+=(m.lv|0);i2Shot(m,aa,a)}
+function prismAI(m,dt,near,nd){const M=MOB[m.t],p=m.hp/(m.mhp||M.hp),rage=p<.3,ph=Math.min(4,Math.floor((1-p)*5)),id=EL_IDS[ph];if(S.dim!=='o'){m.gone=true;return true}
  if(m.ph!==ph){m.ph=ph;S.shake=.4;const e=EL[id];banner('프리즘 군주 · '+e[2]+'의 빛',ph?'공격 빛깔이 바뀌었어요!':'')}
  if(rage&&!m.rage){m.rage=1;S.shake=.6;banner('프리즘 군주가 폭주해요!','모든 빛이 한꺼번에 나와요')}
  let mx=0,mz=0;if(near){[mx,mz]=i2Strafe(m,near,nd,5,10);m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);const k=rage?.65:1;
@@ -49,6 +49,6 @@ function prismAI(m,dt,near,nd){const M=MOB[m.t],p=m.hp/M.hp,rage=p<.3,ph=Math.mi
   m.ring=(m.ring??7)-dt;if(m.ring<=0){m.ring=8.5*k;const n=rage?14:10,o=Math.random()*6.283;for(let i=0;i<n;i++)prismShot(m,rage?EL_IDS[i%5]:id,o+i/n*6.283,{sp:11,y:1.3,dmg:[0,3,4][DIFF_I()]||3})}
   m.sm=(m.sm??10)-dt;if(m.sm<=0){m.sm=12*k;if(S.mobs.filter(q=>q.boss2&&!q.gone).length<6){const at=[m.x,m.y,m.z];if(id==='sd')spawnMinions('sd',2,at);else if(id==='st')spawnMinions('st',2,at);else spawn3(id,2,at);banner('프리즘 군주가 '+EL[id][2]+' 몬스터를 불렀어요','')}}}
  i2Walk(m,dt,mx,mz,M.sp*(rage?1.25:1));if(Math.random()<dt*14)S.parts.push({x:m.x+(Math.random()-.5)*1.6,y:m.y+2.6+Math.random()*1,z:m.z+(Math.random()-.5)*1.6,vx:0,vy:1.5,vz:0,t:0,c:EL[EL_IDS[Math.floor(Math.random()*5)]][3]});return true}
-function prismBoss(m){S.fragDone=1;addXp(600);for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];if(!creative())takeInv('star_core',1,S.sel);
- const dr=(k,n,vx,vz)=>{if(ITEM[k])spawnDrop(k,n,m.x,m.y+1.2,m.z,vx||0,4,vz||0)};dr('star_crown',1,1,0);dr('star_blade',1,-1,0);dr('emerald',10,0,1);dr('golden_apple',3,0,-1);dr('crystal',8,1,1);dr('xp_bottle',6,-1,-1);
- banner('프리즘 군주를 물리쳤어요!','별빛 왕관 · 별빛 검 · 보석 보상!');S.shake=.8}
+function prismBoss(m){const first=!S.fragDone;S.fragDone=1;S.chal=(S.chal|0)+1;const CL=S.chal;addXp(600+150*Math.min(5,CL-1));for(const q of S.mobs)if(q.boss2)q.gone=true;S.i2fx=[];if(!creative())takeInv('star_core',1,S.sel);
+ const dr=(k,n,vx,vz)=>{if(ITEM[k])spawnDrop(k,n,m.x,m.y+1.2,m.z,vx||0,4,vz||0)};if(first){dr('star_crown',1,1,0);dr('star_blade',1,-1,0)}dr('prism_shard',3,.5,.5);dr('emerald',10+3*Math.min(5,CL-1),0,1);dr('golden_apple',3,0,-1);dr('crystal',8,1,1);dr('xp_bottle',6+2*Math.min(5,CL-1),-1,-1);
+ banner('프리즘 군주를 물리쳤어요!'+(first?'':' (도전 '+CL+'번째)'),first?'별빛 왕관 · 별빛 검 · 보석 · 프리즘 파편 3개!':'프리즘 파편 3개 + 에메랄드 1개로 별 핵을 또 만들 수 있어요');S.shake=.8}
