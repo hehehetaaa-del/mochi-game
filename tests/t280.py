@@ -10,19 +10,19 @@ with sync_playwright() as p:
     a.evaluate(OB+".openLobby()");a.wait_for_timeout(600);a.click('#obNew');a.wait_for_timeout(300)
     a.click('button[data-k="mode"][data-v="creative"]');a.wait_for_timeout(200);a.click('#obsGo');a.wait_for_timeout(3500);a.evaluate("closePanel()")
     # ---- 높이 ----
-    h=a.evaluate(f"(()=>{{const w={D}.world;return [w.length,496*496*128]}})()")
+    h=a.evaluate(f"(()=>{{const w={D}.world;return [w.length,704*704*128]}})()")
     chk('월드 높이 128칸',h[0]==h[1],h)
     r=a.evaluate(f"(()=>{{const O={OB},B=O.B;{D}.edit(200,120,200,B.STONE);const a=O.getB(200,120,200);{D}.edit(200,127,200,B.STONE);const c=O.getB(200,127,200);{D}.edit(200,120,200,0);{D}.edit(200,127,200,0);return [a===B.STONE,c===B.STONE]}})()")
     chk('높이 120·127칸에도 블록을 놓을 수 있어요',r==[True,True],r)
     # 예전 저장(높이 64)이 그대로 열려요
-    r=a.evaluate(f"(()=>{{const O={OB},B=O.B;const old=new Uint16Array(496*64*496);const I=(x,y,z)=>(y*496+z)*496+x;old[I(200,32,200)]=B.GRASS;old[I(300,10,300)]=B.STONE;old[I(5,63,5)]=B.GOLD;const d={{w:{D}.packWorld(old),sz:[496,64,496]}};const w={D}.unpackO(d);return [w.length===496*128*496,w[I(200,32,200)]===B.GRASS,w[I(300,10,300)]===B.STONE,w[I(5,63,5)]===B.GOLD,w[I(5,64,5)]]}})()")
+    r=a.evaluate(f"(()=>{{const O={OB},B=O.B;const old=new Uint16Array(496*64*496);const I=(x,y,z)=>(y*496+z)*496+x;const J=(x,y,z)=>(y*704+z)*704+x;old[I(200,32,200)]=B.GRASS;old[I(300,10,300)]=B.STONE;old[I(5,63,5)]=B.GOLD;const d={{w:{D}.packWorld(old),sz:[496,64,496]}};const w={D}.unpackO(d);return [w.length===704*128*704,w[J(200,32,200)]===B.GRASS,w[J(300,10,300)]===B.STONE,w[J(5,63,5)]===B.GOLD,w[J(5,64,5)]]}})()")
     chk('예전 높이 64 월드가 그대로 열려요',r==[True,True,True,True,0],r)
     # ---- 곡식 마을 ----
     r=a.evaluate(f"(()=>{{const O={OB},V=O.vil,B=O.B,VX=V.VX,VZ=V.VZ;const g=(x,z)=>{{for(let y=60;y>0;y--)if(O.getB(x,y,z))return y;return -1}};return [g(VX+60,VZ)>0,g(VX+100,VZ),g(VX,VZ+100),g(VX+140,VZ),O.getB(VX,34,VZ)!==0,{S}.vilSm]}})()")
     chk('마을 섬 반지름 75: 60칸은 땅, 100칸 밖은 비어 있어요',r[0] and r[1]==-1 and r[2]==-1 and r[3]==-1,r)
     chk('마을 포탈은 그대로 있어요',r[4],r)
     # 예전 큰 마을(반지름 150) 정리: 바깥쪽 땅·나무만 치우고, 사람이 지은 건 그대로
-    r=a.evaluate(f"(()=>{{const O={OB},V=O.vil,B=O.B,VX=V.VX,VZ=V.VZ,w={D}.world,I=(x,y,z)=>(y*496+z)*496+x;w[I(VX+120,32,VZ)]=B.GRASS;w[I(VX+120,33,VZ)]=B.LOG;w[I(VX+120,20,VZ)]=B.STONE;w[I(VX+50,32,VZ)]=B.GRASS;w[I(VX+110,40,VZ)]=B.PLANK;const n=V.trimVil(w);const L=O.isle2.ISL.st;let tp=-1;for(let y=60;y>0;y--)if(w[I(L.cx-30,y,L.cz+10)]){{tp=y;break}}return [n>=3,tp>=34,w[I(VX+120,32,VZ)],w[I(VX+120,33,VZ)],w[I(VX+120,20,VZ)],w[I(VX+50,32,VZ)]===B.GRASS,w[I(VX+110,40,VZ)]===B.PLANK]}})()")
+    r=a.evaluate(f"(()=>{{const O={OB},V=O.vil,B=O.B,VX=V.VX,VZ=V.VZ,w={D}.world,I=(x,y,z)=>(y*704+z)*704+x;w[I(VX+120,32,VZ)]=B.GRASS;w[I(VX+120,33,VZ)]=B.LOG;w[I(VX+120,20,VZ)]=B.STONE;w[I(VX+50,32,VZ)]=B.GRASS;w[I(VX+110,40,VZ)]=B.PLANK;const n=V.trimVil(w);const L=O.isle2.ISL.st;let tp=-1;for(let y=60;y>0;y--)if(w[I(L.cx-30,y,L.cz+10)]){{tp=y;break}}return [n>=3,tp>=34,w[I(VX+120,32,VZ)],w[I(VX+120,33,VZ)],w[I(VX+120,20,VZ)],w[I(VX+50,32,VZ)]===B.GRASS,w[I(VX+110,40,VZ)]===B.PLANK]}})()")
     chk('예전 큰 마을: 바깥쪽 땅 · 나무는 치우고 안쪽 · 지은 건 · 번개 섬은 그대로',r==[True,True,0,0,0,True,True],r)
     r=a.evaluate(f"(()=>{{const O={OB},B=O.B,L=O.isle2.ISL,T=O.isle2.i2,Y=128-12;const top=(x,z)=>{{for(let y=127;y>0;y--)if(O.getB(x,y,z))return y;return -1}};return [T.g,top(L.sd.cx,L.sd.cz)>=Y,top(L.st.cx,L.st.cz)>=Y,O.getB(L.sd.cx,Y-3,L.sd.cz)===B.GOLDB,O.getB(L.st.cx,Y+1,L.st.cz)===B.SEA_LANTERN,top(L.sd.cx+30,L.sd.cz+20)>0,top(L.st.cx+30,L.st.cz+20)>0]}})()")
     chk('두 섬이 만들어져요 (사막 · 번개)',r[0]==1 and r[5] and r[6],r)

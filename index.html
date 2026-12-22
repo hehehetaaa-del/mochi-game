@@ -947,7 +947,7 @@ body:not(.x) .land-only{}
   </div>
 </div>
 </div>
-<script>window.__build="5b085a412e6e";</script>
+<script>window.__build="4316b9ba7e65";</script>
 <script>
 {
 'use strict';
@@ -6583,8 +6583,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-23a',title:'새 소식이 있어요!',items:[
- ['원블록: 작은 섬 20개 · 중간 보스 2명','하늘 곳곳에 작은 섬 20개가 생겼어요! 섬마다 가운데 상자가 있어요. 1~10번 섬 상자의 「구름 조각」 10개를 손에 들고 쓰면 하늘 거인, 11~20번 섬 상자의 「공허 조각」 10개를 쓰면 공허 군주가 나타나요. 이기면 거인의 검 · 공허의 검을 받아요'],
+const UPD={v:'2026-12-23b',title:'새 소식이 있어요!',items:[
+ ['원블록: 큰 섬 20개 · 중간 보스 2명','새로 만든 월드에는 아이스 섬 못지않게 큰 섬 20개가 생겨요 (월드도 훨씬 넓어졌어요)! 섬마다 가운데 유적 상자에 조각이 있고 곳곳에 보물 상자도 있어요. 1~10번 섬의 「구름 조각」 10개를 손에 들고 쓰면 하늘 거인, 11~20번 섬의 「공허 조각」 10개를 쓰면 공허 군주가 나타나요. 이기면 거인의 검 · 공허의 검!'],
  ['원블록: 덜 느리게','멀리 있는 땅은 조금 덜 그리고, 뒤쪽 땅은 안 그려서 훨씬 가벼워졌어요'],
  ['원블록: 섬 탐험 도감 · 섬 이동 포탈','화면 위 「도감」 버튼에서 섬마다 가 보기 · 보스 · 상자 3개 도장을 모아요! 섬을 다 채우면 에메랄드와 경험치 병, 여덟 섬을 모두 채우면 탐험가 훈장을 받아요. 가 본 섬에는 돌벽돌 포탈이 생겨요 — 가운데 다이아 블록을 밟으면 가 본 섬으로 바로 가요 (같이 하기는 방장만)'],
  ['원블록: 프리즘 군주 도전 모드','프리즘 군주를 이긴 뒤에도 또 싸울 수 있어요! 이기면 프리즘 파편 3개를 주고, 파편 3개 + 에메랄드 1개로 별 핵을 다시 만들어요. 도전할수록(최대 6단계) 체력과 공격이 세지고 보상도 늘어요'],
@@ -6701,7 +6701,7 @@ try{G._t.openPlayers=()=>openPlayers()}catch(e){}
 // =====================================================================
 const OneBlock=(()=>{
 // 원래 세상(o)은 아이스 섬까지 넓어요 · 지옥 · 끝 · 보스방은 64칸
-const OWX=496,OWZ=496,CS=16,CX=200,CY=32,CZ=200,OWY=128;/* 원블록을 월드 가운데쪽으로: 한쪽엔 마을, 반대쪽엔 아이스 섬 */let WX=OWX,WY=OWY,WZ=OWZ;const DSZ=d=>d==='o'?[OWX,OWY,OWZ]:[64,64,64];function setDimSize(d){const z=DSZ(d);WX=z[0];WY=z[1];WZ=z[2]}
+const OWX=704,OWZ=704,CS=16,CX=200,CY=32,CZ=200,OWY=128;/* 원블록을 월드 가운데쪽으로: 한쪽엔 마을, 반대쪽엔 아이스 섬 */let WX=OWX,WY=OWY,WZ=OWZ;const DSZ=d=>d==='o'?[OWX,OWY,OWZ]:[64,64,64];function setDimSize(d){const z=DSZ(d);WX=z[0];WY=z[1];WZ=z[2]}
 // ---------------- 블록 ----------------
 // t/s/b: 위/옆/아래 그림 번호, h: 맨손으로 캐는 시간(초), d: 나오는 물건
 const B={AIR:0,GRASS:1,DIRT:2,STONE:3,LOG:4,LEAVES:5,PLANK:6,SAND:7,COAL:8,IRON:9,GOLD:10,CRYSTAL:11,OBSIDIAN:12,ICE:13,BRICK:14,GLASS:15,LAMP:16,LUCKY:17,RAINBOW:18,CHEST:19,MELON:20,SNOW:21,TABLE:22,FURNACE:23,SAPLING:24,FARM:25,WHEAT0:26,WHEAT1:27,WHEAT2:28,WHEAT3:29,STORE:30,BED:31,WOOL:32,ENCHANT:33,TORCH:34,CANE:35,GRAVEL:36,PUMPKIN:37,JACKO:38,HAY:39,SHELF:40,SANDSTONE:41,IRONB:42,GOLDB:43,DIAB:44,COALB:45,ANVIL:46,LAPIS:47};
@@ -7207,7 +7207,7 @@ function packWorld(W){W=W||(S&&S.worlds?S.worlds.o:world);const out=[];let i=0;c
 function unpackWorld(b64,len){const w=new Uint16Array(len||WX*WY*WZ);if(b64.startsWith('W3:')){const s=atob(b64.slice(3));let p=0;for(let j=0;j+3<s.length&&p<w.length;j+=4){const v=s.charCodeAt(j)|(s.charCodeAt(j+1)<<8),k=s.charCodeAt(j+2)|(s.charCodeAt(j+3)<<8);w.fill(BD[v]||!v?v:0,p,Math.min(w.length,p+k));p+=k}return w}
  const s=atob(b64);let p=0;for(let j=0;j+2<s.length&&p<w.length;j+=3){const v=s.charCodeAt(j),k=s.charCodeAt(j+1)|(s.charCodeAt(j+2)<<8);w.fill(v,p,Math.min(w.length,p+k));p+=k}return w}
 function growOld(w64){const w=new Uint16Array(OWX*OWY*OWZ);for(let y=0;y<64;y++)for(let z=0;z<64;z++){const a=(y*64+z)*64,b=(y*OWZ+z)*OWX;w.set(w64.subarray(a,a+64),b)}return w}
-function unpackO(d){if(d.__w)return d.__w;if(!d.w)return null;if(d.sz&&d.sz[0]===OWX&&d.sz[2]===OWZ){const h=Math.min(OWY,d.sz[1]|0||64),w=unpackWorld(d.w,OWX*h*OWZ);if(h===OWY)return w;const g=new Uint16Array(OWX*OWY*OWZ);g.set(w);return g}if(d.sz&&d.sz[0]>64)return regrow(unpackWorld(d.w,d.sz[0]*64*d.sz[2]),d.sz[0],d.sz[2]);return growOld(unpackWorld(d.w,64*64*64))}
+function unpackO(d){if(d.__w)return d.__w;if(!d.w)return null;if(d.sz&&d.sz[0]===496&&d.sz[2]===496&&(OWX!==496||OWZ!==496)){const h=Math.min(OWY,d.sz[1]|0||64),o=unpackWorld(d.w,496*h*496),g=new Uint16Array(OWX*OWY*OWZ);for(let y=0;y<h;y++)for(let z=0;z<496;z++){const a=(y*496+z)*496;g.set(o.subarray(a,a+496),(y*OWZ+z)*OWX)}return g}if(d.sz&&d.sz[0]===OWX&&d.sz[2]===OWZ){const h=Math.min(OWY,d.sz[1]|0||64),w=unpackWorld(d.w,OWX*h*OWZ);if(h===OWY)return w;const g=new Uint16Array(OWX*OWY*OWZ);g.set(w);return g}if(d.sz&&d.sz[0]>64)return regrow(unpackWorld(d.w,d.sz[0]*64*d.sz[2]),d.sz[0],d.sz[2]);return growOld(unpackWorld(d.w,64*64*64))}
 const W64=64*64*64;
 function snapshot(){return{v:4,org:CX,sz:[OWX,OWY,OWZ],ice:S.ice|0,elf:S.elf||null,fire:S.fire|0,fgob:S.fgob||null,i2:S.i2||null,i6:S.i6||null,i3:S.i3||null,frag:S.frag||{},fd:S.fragDone|0,ptl:S.ptl||null,dex:S.dex||null,ch:S.chal|0,vsm:S.vilSm|0,vil:vilSnap(),w:packWorld(),...(S.worlds&&S.worlds.n?{wn:packWorld(S.worlds.n)}:{}),...(S.worlds&&S.worlds.e?{we:packWorld(S.worlds.e)}:{}),dim:S.dim==='b'?'o':(S.dim||'o'),dragonDead:S.dragonDead|0,set:S.set,slots:packSlots(),furn:S.furn||{},mined:S.mined,t:Math.round(S.t),pos:S.dim==='b'?bossHome():[+PL.x.toFixed(2),+PL.y.toFixed(2),+PL.z.toFixed(2)],seq:MP.seq,boots:S.boots|0,wings:S.wings|0,...lifeSnap(),chests:Object.fromEntries(Object.entries(S.chests||{}).map(([k,a])=>[k,a.map(packQ)])),grow:Object.keys(S.grow||{}),ents:(S.ents||[]).map(e=>({t:e.t,x:+e.x.toFixed(2),y:+e.y.toFixed(2),z:+e.z.toFixed(2),ax:e.ax,dir:e.dir,v:0,vx:0,vz:0,yaw:e.yaw||0})),fx:S.fx||{},notes:S.notes||{},signs:S.signs||{},jukes:S.jukes||{},frames:Object.fromEntries(Object.entries(S.frames||{}).filter(([,v])=>v).map(([k,v])=>[k,packQ(v)])),stands:Object.fromEntries(Object.entries(S.stands||{}).map(([k,v])=>[k,v.map(packQ)])),brew:Object.fromEntries(Object.entries(S.brew||{}).map(([k,v])=>[k,{b:v.b.map(packQ),i:packQ(v.i),f:packQ(v.f),fuel:v.fuel}])),mobs:(S.mobs||[]).filter(m=>MOB[m.t].pass).slice(0,12).map(m=>[m.t,+m.x.toFixed(1),+m.y.toFixed(1),+m.z.toFixed(1)])}}
 const packQ=q=>q?[q.k,q.n,...(q.d!=null||q.e||q.c?[q.d??0]:[]),...(q.e||q.c?[q.e||0]:[]),...(q.c?[q.c]:[])]:0,unpackQ=v=>{if(!Array.isArray(v)||!ITEM[v[0]])return null;const q={k:v[0],n:Math.max(1,v[1]|0)};if(ITEM[v[0]].dur)q.d=v[2]||ITEM[v[0]].dur;const e=v[3]&&typeof v[3]==='object'?cleanE(v[3]):null;if(e)q.e=e;if(Array.isArray(v[4]))q.c=v[4].slice(0,27);return q};
@@ -9534,7 +9534,7 @@ function isle5Tick(dt){if(!S||S.dim!=='o'||S.dead)return;S.ptlCd=Math.max(0,(S.p
   dexSync();dexCheck()}
  if(S.ptl&&!S.ui&&S.ptlCd<=0&&PL.ground){for(const id in S.ptl){const p=S.ptl[id];if(Math.abs(PL.x-p[0]-.5)<.6&&Math.abs(PL.z-p[2]-.5)<.6&&Math.abs(PL.y-p[1]-1)<.6){if(!host){S.ptlCd=3;toast('같이 하기에서는 방장만 쓸 수 있어요');return}S.ptlCd=2;openTravel(id);return}}}}
 // =====================================================================
-//  원블록 업데이트: 작은 섬 20개 + 10개 섬마다 중간 보스 (하늘 거인 · 공허 군주)
+//  원블록 업데이트: 큰 섬 20개 + 10개 섬마다 중간 보스 (하늘 거인 · 공허 군주)
 //  작은 섬 1~10: 상자에서 「구름 조각」 → 10개 모아 손에 들고 쓰면 하늘 거인
 //  작은 섬 11~20: 상자에서 「공허 조각」 → 10개 모아 쓰면 공허 군주
 // =====================================================================
@@ -9547,26 +9547,32 @@ ITEM.void_blade={n:'공허의 검',c:'#b070ff',kind:'sword',tier:4,dur:5000,dmg:
  for(const k of ['titan_blade','void_blade'])ITEM[k].spr=(x,it)=>{spr(x,SP.sword,Object.assign({},RAMP(it.c),{S:'#8a5a2b',T:'#5e3a1a',U:'#b07a45',G:shade(it.c,.55)}));return true}}
 const I6N=20,I6THEMES=['grass','sand','snow','stone','hay','ruin','crystal','melon','obs','rainbow'];
 const i6Load=d=>{const o=d&&typeof d==='object'?d:{};return{g:o.g|0,l:Array.isArray(o.l)?o.l.filter(q=>Array.isArray(q)&&q.length>=4).slice(0,I6N):[],got:Array.from({length:I6N},(_,i)=>(o.got&&o.got[i])|0),dn:[(o.dn&&o.dn[0])|0,(o.dn&&o.dn[1])|0]}};
-function i6Place(sd){const rr=rng(sd^0x16c3),busy=[[CX,CZ,28],[ICX,ICZ,IR+10],[FCX,FCZ,FIR+10],[VX,VZ,VR+10],[ISL.sd.cx,ISL.sd.cz,ISL.sd.R+10],[ISL.st.cx,ISL.st.cz,ISL.st.R+10],[ISL3.jg.cx,ISL3.jg.cz,ISL3.jg.R+10],[ISL3.oc.cx,ISL3.oc.cz,ISL3.oc.R+10],[ISL3.dk.cx,ISL3.dk.cz,ISL3.dk.R+10]],L=[];
- for(let tr=0;tr<6000&&L.length<I6N;tr++){const r=15+Math.floor(rr()*8),x=Math.floor(r+8+rr()*(OWX-2*r-16)),z=Math.floor(r+8+rr()*(OWZ-2*r-16));if(busy.some(q=>Math.hypot(x-q[0],z-q[1])<q[2]+r))continue;if(L.some(q=>Math.hypot(x-q[0],z-q[1])<q[2]+r+9))continue;L.push([x,z,r,26+Math.floor(rr()*20)])}
- return L}
-function genMini(w,i,q,sd){const{put}=mkPut(w),[cx,cz,R,T]=q,r=rng(sd^(i*7919+11)),th=I6THEMES[i%10],tb=i>=10;const ph=r()*6.28;
+// 큰 섬 20개: 반지름 44~54, 겹치지 않게 월드 시드로 뽑아요
+function i6Place(sd){const base=[[CX,CZ,28],[ICX,ICZ,IR+8],[FCX,FCZ,FIR+8],[VX,VZ,VR+8],[ISL.sd.cx,ISL.sd.cz,ISL.sd.R+8],[ISL.st.cx,ISL.st.cz,ISL.st.R+8],[ISL3.jg.cx,ISL3.jg.cz,ISL3.jg.R+8],[ISL3.oc.cx,ISL3.oc.cz,ISL3.oc.R+8],[ISL3.dk.cx,ISL3.dk.cz,ISL3.dk.R+8]];
+ for(let shrink=0;shrink<=16;shrink+=4){const rr=rng(sd^0x16c3),busy=base.slice(),L=[];
+  for(let tr=0;tr<30000&&L.length<I6N;tr++){const r=Math.max(30,44+Math.floor(rr()*11)-shrink),x=Math.floor(r+6+rr()*(OWX-2*r-12)),z=Math.floor(r+6+rr()*(OWZ-2*r-12));if(busy.some(q=>Math.hypot(x-q[0],z-q[1])<q[2]+r+(q.length>3?0:0)))continue;busy.push([x,z,r+5,1]);L.push([x,z,r,26+Math.floor(rr()*20)])}
+  if(L.length>=I6N)return L;if(shrink>=16)return L}return[]}
+function genBig(w,i,q,sd){const{put}=mkPut(w),[cx,cz,R,T]=q,r=rng(sd^(i*7919+11)),th=I6THEMES[i%10],tb=i>=10,chs=[];const ph=r()*6.28;
  const TOP={grass:B.GRASS,sand:B.SAND,snow:B.SNOW,stone:B.GRAVEL,hay:B.HAY,ruin:B.GRASS,crystal:B.GRASS,melon:B.GRASS,obs:B.OBSIDIAN,rainbow:B.GRASS}[th],UND=th==='sand'?B.SANDSTONE:tb?B.OBSIDIAN:B.DIRT;
- for(let dx=-R-2;dx<=R+2;dx++)for(let dz=-R-2;dz<=R+2;dz++){const d=Math.hypot(dx,dz),a=Math.atan2(dz,dx),lim=R*(1+.14*Math.sin(a*3+ph)+.08*Math.sin(a*5+ph*2));if(d>lim)continue;const dep=Math.floor((lim-d)*.55)+2;for(let k=0;k<dep;k++){const y=T-k;put(cx+dx,y,cz+dz,k===0?TOP:k<3?UND:B.STONE,true)}}
- const top=(x,z)=>T;const spots=[];for(let n=0;n<14;n++){const a=r()*6.28,d=4+r()*(R-7);spots.push([Math.floor(cx+Math.cos(a)*d),Math.floor(cz+Math.sin(a)*d)])}
- spots.forEach(([x,z],n)=>{const y=T+1;if(th==='grass'||th==='snow'||th==='ruin'||th==='melon'){if(n<5){const h=3+Math.floor(r()*2);for(let k=0;k<h;k++)put(x,y+k,z,B.LOG,true);for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=0;dy<2;dy++)if(Math.abs(dx)+Math.abs(dz)+dy<4)put(x+dx,y+h-1+dy,z+dz,B.LEAVES)}else if(th==='melon'&&n<10)put(x,y,z,n%2?B.MELON:B.PUMPKIN,true);else put(x,y,z,B.STONE,true)}
-  else if(th==='crystal'){if(n<7){const h=2+Math.floor(r()*3);for(let k=0;k<h;k++)put(x,y+k,z,B.CRYSTAL,true)}}
-  else if(th==='rainbow'){for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)put(x+dx,T,z+dz,B.RAINBOW,true)}
+ const hAt=(dx,dz)=>Math.hypot(dx,dz)<10?0:Math.round(1.7*Math.sin(dx*.11+ph)+1.7*Math.cos(dz*.13+ph*1.7));
+ for(let dx=-R-3;dx<=R+3;dx++)for(let dz=-R-3;dz<=R+3;dz++){const d=Math.hypot(dx,dz),a=Math.atan2(dz,dx),lim=R*(1+.12*Math.sin(a*3+ph)+.07*Math.sin(a*5+ph*2));if(d>lim)continue;const top=T+hAt(dx,dz),dep=Math.floor((lim-d)*.6)+3;for(let k=0;k<dep;k++){const y=top-k;put(cx+dx,y,cz+dz,k===0?TOP:k<3?UND:B.STONE,true)}}
+ const gy=(x,z)=>T+hAt(x-cx,z-cz)+1,spots=[];for(let n=0;n<60;n++){const a=r()*6.28,d=12+r()*(R-16);spots.push([Math.floor(cx+Math.cos(a)*d),Math.floor(cz+Math.sin(a)*d)])}
+ spots.forEach(([x,z],n)=>{const y=gy(x,z);if(th==='grass'||th==='snow'||th==='ruin'||th==='melon'){if(n<26){const h=3+Math.floor(r()*3);for(let k=0;k<h;k++)put(x,y+k,z,B.LOG,true);for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++)for(let dy=0;dy<2;dy++)if(Math.abs(dx)+Math.abs(dz)+dy<4)put(x+dx,y+h-1+dy,z+dz,B.LEAVES)}else if(th==='melon'&&n<46)put(x,y,z,n%2?B.MELON:B.PUMPKIN,true);else put(x,y,z,B.STONE,true)}
+  else if(th==='crystal'){if(n<30){const h=2+Math.floor(r()*4);for(let k=0;k<h;k++)put(x,y+k,z,B.CRYSTAL,true)}}
+  else if(th==='rainbow'){for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)put(x+dx,y-1,z+dz,B.RAINBOW,true)}
   else if(th==='obs'){for(let k=0;k<3;k++)put(x,y+k,z,B.OBSIDIAN,true);put(x,y+3,z,B.LAMP,true)}
-  else if(th==='sand'||th==='stone'||th==='hay'){const h=1+Math.floor(r()*2);for(let k=0;k<h;k++)put(x,y+k,z,th==='sand'?B.SANDSTONE:B.STONE,true)}});
- if(th==='ruin')for(let k=0;k<4;k++){const a=k*1.57+.78;put(cx+Math.round(Math.cos(a)*5),T+1,cz+Math.round(Math.sin(a)*5),B.BRICK,true);put(cx+Math.round(Math.cos(a)*5),T+2,cz+Math.round(Math.sin(a)*5),B.BRICK,true)}
- if(tb)for(let k=1;k<=4;k++){put(cx-3,T+k,cz+3,B.STONE_BRICKS,true);put(cx+3,T+k,cz+3,B.STONE_BRICKS,true)}
- for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)put(cx+dx,T,cz+dz,B.STONE_BRICKS,true);
- put(cx,T+1,cz,B.STORE,true);put(cx+2,T+1,cz,B.GLOWSTONE,true);put(cx-2,T+1,cz,B.GLOWSTONE,true);return[cx,T+1,cz]}
-function i6Loot(i,rr){const out=[{k:i<10?'isl_a':'isl_b',n:1}],P=[['gold',5],['emerald',4],['golden_apple',2],['xp_bottle',5],['crystal',3],['return_ticket',1],['ebook',1]],n=2+Math.floor(rr()*3);
+  else{const h=1+Math.floor(r()*3);for(let k=0;k<h;k++)put(x,y+k,z,th==='sand'?B.SANDSTONE:B.STONE,true)}});
+ // 가운데 유적: 돌벽돌 바닥 9×9 · 기둥 4개 · 가운데 상자(조각)
+ for(let dx=-4;dx<=4;dx++)for(let dz=-4;dz<=4;dz++){put(cx+dx,T,cz+dz,B.STONE_BRICKS,true);for(let h=1;h<=5;h++)put(cx+dx,T+h,cz+dz,0,true)}
+ for(const[dx,dz]of[[-4,-4],[4,-4],[-4,4],[4,4]]){for(let h=1;h<=4;h++)put(cx+dx,T+h,cz+dz,tb?B.OBSIDIAN:B.STONE_BRICKS,true);put(cx+dx,T+5,cz+dz,B.GLOWSTONE,true)}
+ put(cx,T+1,cz,B.STORE,true);put(cx+2,T+1,cz,B.GLOWSTONE,true);put(cx-2,T+1,cz,B.GLOWSTONE,true);
+ // 흩어진 보물 상자 4개
+ for(let n=0;n<4;n++){const a=n*1.57+r()*.8,d=R*(.45+r()*.35),x=Math.floor(cx+Math.cos(a)*d),z=Math.floor(cz+Math.sin(a)*d),y=gy(x,z);put(x,y,z,B.STORE,true);put(x+1,y,z,B.GLOWSTONE,true);chs.push([x,y,z])}
+ return{c:[cx,T+1,cz],ex:chs}}
+function i6Loot(i,rr,ex){const out=ex?[]:[{k:i<10?'isl_a':'isl_b',n:1}],P=[['gold',5],['emerald',4],['golden_apple',2],['xp_bottle',5],['crystal',3],['return_ticket',1],['ebook',1]],n=2+Math.floor(rr()*3);
  for(let t=0;t<n;t++){const[k,m]=P[Math.floor(rr()*P.length)];if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(rr()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(rr()*2)}});continue}if(ITEM[k])out.push({k,n:1+Math.floor(rr()*m)})}return out}
 function ensureIsle6(){if(S.i6&&S.i6.g)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;S.i6=S.i6||i6Load(null);const sd=seedOf((S.code||'w')+'isl6');
- if(!S.i6.l.length)S.i6.l=i6Place(sd);const rr=rng(sd^5);S.i6.l.forEach((q,i)=>{const c=genMini(ow,i,q,sd),k=c.join(',');if(!S.chests[k])S.chests[k]=i6Loot(i,rr)});
+ if(!S.i6.l.length)S.i6.l=i6Place(sd);const rr=rng(sd^5);S.i6.l.forEach((q,i)=>{const g=genBig(ow,i,q,sd),k=g.c.join(',');if(!S.chests[k])S.chests[k]=i6Loot(i,rr);for(const e of g.ex){const ek=e.join(',');if(!S.chests[ek])S.chests[ek]=i6Loot(i,rr,1)}});
  S.i6.g=1;for(const c of chunks)c.dirty=true;LT.dirty=true}
 function i6Chest(fk){if(!S||!S.i6||typeof fk!=='string')return;const i=S.i6.l.findIndex(q=>fk===q[0]+','+(q[3]+1)+','+q[1]);if(i>=0&&!S.i6.got[i]){S.i6.got[i]=1;const t=i<10?0:1,n=S.i6.got.slice(t*10,t*10+10).reduce((a,b)=>a+b,0);toast('☁ 작은 섬 '+(i+1)+' 상자! '+(t?'공허':'구름')+' 조각 '+n+'/10')}}
 // ---------- 중간 보스 ----------

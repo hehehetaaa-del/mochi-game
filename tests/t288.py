@@ -10,8 +10,8 @@ with sync_playwright() as p:
     a.evaluate(OB+".openLobby()");a.wait_for_timeout(600);a.click('#obNew');a.wait_for_timeout(300)
     a.click('button[data-k="mode"][data-v="creative"]');a.wait_for_timeout(200);a.click('#obsGo');a.wait_for_timeout(3500);a.evaluate("closePanel()")
     a.wait_for_function(f"{OB}.PL.ground",timeout=20000);a.wait_for_timeout(1500)
-    r=a.evaluate(f"(()=>{{const s={S},O={OB},l=s.i6.l;let ok=0,sh=0,bad=[];l.forEach((q,i)=>{{const k=q[0]+','+(q[3]+1)+','+q[1],c=s.chests[k];if(O.getB(q[0],q[3]+1,q[1])&&c)ok++;if(c&&c.some(x=>x.k===(i<10?'isl_a':'isl_b')))sh++;if(q[0]-q[2]<0||q[1]-q[2]<0||q[0]+q[2]>=496||q[1]+q[2]>=496)bad.push(i)}});let ov=0;for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(Math.hypot(l[i][0]-l[j][0],l[i][1]-l[j][1])<l[i][2]+l[j][2])ov++;return [l.length,ok,sh,bad.length,ov]}})()")
-    chk('작은 섬 20개 · 상자 · 조각 · 겹침 없음',r==[20,20,20,0,0],r)
+    r=a.evaluate(f"(()=>{{const s={S},O={OB},l=s.i6.l;let ok=0,sh=0,bad=[];l.forEach((q,i)=>{{const k=q[0]+','+(q[3]+1)+','+q[1],c=s.chests[k];if(O.getB(q[0],q[3]+1,q[1])&&c)ok++;if(c&&c.some(x=>x.k===(i<10?'isl_a':'isl_b')))sh++;if(q[0]-q[2]<0||q[1]-q[2]<0||q[0]+q[2]>=704||q[1]+q[2]>=704)bad.push(i)}});let ov=0;for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(Math.hypot(l[i][0]-l[j][0],l[i][1]-l[j][1])<l[i][2]+l[j][2])ov++;return [l.length,ok,sh,bad.length,ov]}})()")
+    chk('큰 섬 20개 · 상자 · 조각 · 겹침 없음',r==[20,20,20,0,0],r)
     r=a.evaluate(f"(()=>{{const O={OB},l={S}.i6.l;const far=[ [O.ice?0:0] ];let hit=0;for(const q of l){{for(const c of [[80,80,73],[315,85,60],[341,341,75],[60,435,52],[440,230,50],[240,445,48],[445,50,44],[52,250,46]])if(Math.hypot(q[0]-c[0],q[1]-c[1])<q[2]+c[2])hit++}}return hit}})()")
     chk('기존 섬과 안 겹쳐요',r==0,r)
     # 상자 열면 조각 세기
@@ -54,7 +54,7 @@ with sync_playwright() as p:
     chk('잃어버린 조각을 돌려줘요(4개)',r==4,r)
     # 저장/불러오기
     r=a.evaluate(f"(()=>{{const sn={OB}.ice.snapshot();return [sn.i6&&sn.i6.l.length,sn.i6&&sn.i6.dn]}})()")
-    chk('저장에 작은 섬 정보',r[0]==20,r)
+    chk('저장에 큰 섬 정보',r[0]==20,r)
     # 렌더 (화면 확인)
     tp(4);a.wait_for_timeout(1500);a.evaluate(f"(()=>{{const s={S};s.gm='c'}})()")
     a.screenshot(path='/tmp/i6.png')
