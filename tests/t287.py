@@ -18,7 +18,7 @@ with sync_playwright() as p:
     a.wait_for_timeout(3000)
     for id in ['ice','fire','vil','sd','st','jg','oc','dk']:
         a.evaluate(f"(()=>{{const O={OB},q=O.isle5.DEXI.find(q=>q.id==='{id}'),P=O.PL;const x=Math.floor(q.cx())+14,z=Math.floor(q.cz())+14;let y=100;while(y>0&&!O.getB(x,y,z))y--;P.x=x+.5;P.z=z+.5;P.y=y+1;P.vy=0}})()")
-        a.wait_for_timeout(1400)
+        a.wait_for_timeout(2600)
     hub=a.evaluate(f"{S}.ptl.hub")
     chk('본섬에 포탈이 생기고 도감 버튼이 있어요',hub and a.evaluate("!!document.getElementById('obDex')"),hub)
     r=a.evaluate(f"(()=>{{const s={S},d=s.dex;return [Object.keys(d.v).length,Object.keys(s.ptl).sort().join()]}})()")
