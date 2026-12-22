@@ -40,8 +40,8 @@ function useCore(){if(S.dead||S.dim!=='o')return;if(MP.on&&!MP.host){toast('같�
 const EL={sd:[1,'slow','태양','#f0c040'],jg:[3,'poison','숲','#3fc060'],oc:[4,'fatigue','바다','#3fd8d0'],st:[2,'weak','번개','#8fd8ff'],dk:[5,'nausea','달빛','#c898ff']},EL_IDS=['sd','jg','oc','st','dk'];
 function prismShot(m,id,aa,o){const e=EL[id],a=Object.assign({zap:e[0],fx:e[1],fm:id,sp:18,y:1.7},o||{});if(a.dmg)a.dmg+=(m.lv|0);i2Shot(m,aa,a)}
 function prismAI(m,dt,near,nd){const M=MOB[m.t],p=m.hp/(m.mhp||M.hp),rage=p<.3,ph=Math.min(4,Math.floor((1-p)*5)),id=EL_IDS[ph];if(S.dim!=='o'){m.gone=true;return true}
- if(m.ph!==ph){m.ph=ph;S.shake=.4;const e=EL[id];banner('프리즘 군주 · '+e[2]+'의 빛',ph?'공격 빛깔이 바뀌었어요!':'')}
- if(rage&&!m.rage){m.rage=1;S.shake=.6;banner('프리즘 군주가 폭주해요!','모든 빛이 한꺼번에 나와요')}
+ if(m.ph!==ph){m.ph=ph;S.shake=.4;const e=EL[id];banner(M.n+' · '+e[2]+'의 빛',ph?'공격 빛깔이 바뀌었어요!':'')}
+ if(rage&&!m.rage){m.rage=1;S.shake=.6;banner(M.n+'이(가) 폭주해요!','모든 빛이 한꺼번에 나와요')}
  let mx=0,mz=0;if(near){[mx,mz]=i2Strafe(m,near,nd,5,10);m.yaw=Math.atan2(near[0]-m.x,near[2]-m.z);const k=rage?.65:1;
   if(nd<3.4){m.push=(m.push||0)-dt;if(m.push<=0){m.push=1.6;const l=Math.hypot(PL.x-m.x,PL.z-m.z)||1;if(l<3.6){S.hurtT=Math.min(S.hurtT,0);hurt([0,6,8][DIFF_I()]||6,'prism_lord',(PL.x-m.x)/l*2.6,(PL.z-m.z)/l*2.6);i2Fx(EL[id][1],3,id)}S.shake=.25}}
   m.fan=(m.fan??2)-dt;if(m.fan<=0){m.fan=2.2*k;const n=rage?5:3,ids=rage?EL_IDS:[id];for(let i=0;i<n;i++){const e=rage?EL_IDS[i%5]:id;prismShot(m,e,m.yaw+(i-(n-1)/2)*.2,{tg:near,dmg:[0,5,6][DIFF_I()]||5})}}
