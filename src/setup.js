@@ -142,7 +142,9 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-23c',title:'새 소식이 있어요!',items:[
+const UPD={v:'2026-12-24a',title:'새 소식이 있어요!',items:[
+ ['원블록: 모찌 팁 책','원블록을 시작하면 「모찌 팁 책」을 한 권 줘요! 손에 들고 누르면 열려요. 어떤 칼이 좋은지, 방어구 재료, 철·다이아몬드 얻는 법, 마법과 모루 쓰는 법이 들어 있어요. 잃어버리면 책 한 권으로 다시 만들 수 있어요'],
+ ['원블록: 모루가 마인크래프트처럼','마법이 걸린 책을 왼쪽에 놓아도 장비와 합쳐져요. 책끼리 합치면 마법이 모이고, 같은 마법은 한 단계 올라가요. 합칠 수 없을 땐 이유도 알려 줘요'],
  ['원블록: 새로 만든 섬 20개를 없앴어요','하늘의 섬 20개와 거기서 나오던 구름 조각 · 공허 조각을 없앴어요. 이미 만든 월드에서는 접속하면 그 섬들이 사라져요 (원래 있던 섬들은 그대로예요)'],
  ['원블록: 덜 느리게','멀리 있는 땅은 조금 덜 그리고, 뒤쪽 땅은 안 그려서 훨씬 가벼워졌어요'],
  ['원블록: 섬 탐험 도감 · 섬 이동 포탈','화면 위 「도감」 버튼에서 섬마다 가 보기 · 보스 · 상자 3개 도장을 모아요! 섬을 다 채우면 에메랄드와 경험치 병, 여덟 섬을 모두 채우면 탐험가 훈장을 받아요. 가 본 섬에는 돌벽돌 포탈이 생겨요 — 가운데 다이아 블록을 밟으면 가 본 섬으로 바로 가요 (같이 하기는 방장만)'],
