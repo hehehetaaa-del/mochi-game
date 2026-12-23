@@ -18,7 +18,7 @@ with sync_playwright() as p:
     r=a.evaluate(f"(()=>{{const s={S};return [s.drops.map(d=>d.k),s.frag]}})()")
     chk('나무왕을 잡으면 숲의 별조각',r[0].count('frag_jg')==1 and r[1].get('jg')==1,r)
     # 이미 보스를 잡은 예전 월드: 별조각을 챙겨 줘요
-    r=a.evaluate(f"(()=>{{const s={S};s.drops=[];s.frag={{}};s.i2.sd.boss=1;s.i3.dk.boss=1;s.i3.jg.boss=0;s.fragT=0;return 1}})()")
+    r=a.evaluate(f"(()=>{{const s={S};s.slots=s.slots.map(()=>({{k:'dirt',n:64}}));s.drops=[];s.frag={{}};s.i2.sd.boss=1;s.i3.dk.boss=1;s.i3.jg.boss=0;s.fragT=0;return 1}})()")
     a.wait_for_timeout(4500)
     r=a.evaluate(f"(()=>{{const s={S};return [s.drops.map(d=>d.k).sort(),s.frag]}})()")
     chk('이미 잡은 보스의 별조각을 한 번씩 챙겨 줘요',r[0]==['frag_dk','frag_sd'],r)

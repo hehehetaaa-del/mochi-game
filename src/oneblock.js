@@ -242,7 +242,7 @@ function moveBody(e,dx,dy,dz){let hit=false;for(const [ax,dd] of [['x',dx],['z',
 
 // ---------------- 월드 만들기 · 저장 ----------------
 function freshWorld(set){setDimSize('o');world=new Uint16Array(WX*WY*WZ);world[idx(CX,CY,CZ)]=B.GRASS;
- const slots=[];if(set.mode==='creative'){slots.push(['pick4',1],['axe4',1],['shovel4',1],['sword4',1],['hoe4',1],['shears',1]);for(const k in ITEM)if(ITEM[k].b&&k!=='lucky')slots.push([k,64])}else if(set.gift)slots.push(['pick1',1,60],['table',1],['dirt',10],['sapling',1],['seeds',3],['bread',3]);
+ const slots=[];if(set.mode==='creative'){/* 크리에이티브는 빈 가방으로 시작 — 「모든 아이템」에서 꺼내요 */}else if(set.gift)slots.push(['pick1',1,60],['table',1],['dirt',10],['sapling',1],['seeds',3],['bread',3]);
  return{set:{...DEF_SET,...set},slots:slotsFrom({slots}),mined:0,t:set.day*.05,pos:[CX+.5,CY+1,CZ+.5]}}
 function packWorld(W){W=W||(S&&S.worlds?S.worlds.o:world);const out=[];let i=0;const n=W.length;while(i<n){const v=W[i];let k=1;while(i+k<n&&W[i+k]===v&&k<65535)k++;out.push(v&255,v>>8,k&255,k>>8);i+=k}
  let s='';for(let j=0;j<out.length;j+=8192)s+=String.fromCharCode.apply(null,out.slice(j,j+8192));return'W3:'+btoa(s)}

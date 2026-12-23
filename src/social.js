@@ -62,7 +62,7 @@ async function gameStats(days){try{const r=await api('/api/admin',{...sAcc(),cmd
   const lines=r.list.map((x,i)=>`${i+1}. ${x.name} — ${days}일: ${x.u}명 · ${x.n}번 입장 | 전체: 끝까지 한 판 ${x.fin}번 · ${x.ppl}명`);
   showDialog(`게임 통계 (최근 ${days}일 · 적은 순)`,`${r.since?`${r.since}부터 모은 기록이에요.`:'입장 기록은 이번 업데이트부터 모여요. 지금은 「전체」 숫자를 보세요.'}\n가입한 사람 ${r.users}명\n\n`+lines.join('\n'),[{label:'확인',main:true}]);addChat('','[관리자] 게임 통계를 열었어요','sys')}catch(e){toast('통계를 불러오지 못했어요')}}
 // 관리자: 가입한 사람들 정보 (비밀번호는 안 보여요)
-const GNM={tag:'술래잡기',jump:'점프 타워',kart:'카트',race:'레이스',balloon:'물풍선',push:'밀어내기',mugung:'무궁화',wall:'벽 통과',duel:'결투',rhythm:'리듬',bg:'서바이벌',oneblock:'원블록',tetris:'테트리스',word:'단어 릴레이',hide:'숨바꼭질',comp:'경쟁전'};
+const GNM={tag:'술래잡기',jump:'점프 타워',kart:'카트',race:'레이스',balloon:'물풍선',push:'밀어내기',mugung:'무궁화',wall:'벽 통과',duel:'결투',rhythm:'리듬',bg:'서바이벌',oneblock:'원블록',run:'모찌 런',word:'단어 릴레이',hide:'숨바꼭질',comp:'경쟁전'};
 function playerInfo(q,edit){if(!(G.soc&&G.soc.me&&G.soc.me.admin)){toast('관리자만 쓸 수 있어요');return}const fd=t=>{if(!t)return'-';const d=new Date(t),p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`};
  const ago=t=>{if(!t)return'-';const s=(Date.now()-t)/1000;return s<60?'방금':s<3600?Math.floor(s/60)+'분 전':s<86400?Math.floor(s/3600)+'시간 전':Math.floor(s/86400)+'일 전'};
  const load=qq=>api('/api/admin',{id:G.account.id,key:G.account.key,cmd:'players',q:qq},15000);

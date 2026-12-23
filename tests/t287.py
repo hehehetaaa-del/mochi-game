@@ -47,7 +47,7 @@ with sync_playwright() as p:
     r=a.evaluate(f"{S}.drops.map(d=>d.k).sort().join()")
     chk('완성 보상(에메랄드 · 경험치 병)',('emerald' in r) and ('xp_bottle' in r),r)
     # 모든 섬 완성 → 훈장
-    a.evaluate(f"(()=>{{const s={S},d={OB}.isle5.dexS();s.drops=[];for(const q of {OB}.isle5.DEXI){{d.v[q.id]=1;d.b[q.id]=1;d.c[q.id]=['1,1,1','2,2,2','3,3,3']}}}})()");a.wait_for_timeout(1200)
+    a.evaluate(f"(()=>{{const s={S},d={OB}.isle5.dexS();s.slots=s.slots.map(()=>({{k:'dirt',n:64}}));s.drops=[];for(const q of {OB}.isle5.DEXI){{d.v[q.id]=1;d.b[q.id]=1;d.c[q.id]=['1,1,1','2,2,2','3,3,3']}}}})()");a.wait_for_timeout(1200)
     r=a.evaluate(f"{S}.drops.map(d=>d.k)")
     chk('여덟 섬을 모두 채우면 탐험가 훈장',('dex_medal' in r),r)
     r=a.evaluate(f"(()=>{{const sn={OB}.ice.snapshot();return [!!sn.ptl,!!sn.dex,sn.ch]}})()")

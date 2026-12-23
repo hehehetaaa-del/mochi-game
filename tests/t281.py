@@ -33,8 +33,8 @@ chk('같은 게임 알림은 10분에 한 번만',inbox(A)==[],'')
 rec(A,'bg',4);inbox(A);rec(Bq,'bg',6)
 chk('다른 게임은 따로 알려 줘요',any('서바이벌' in m.get('m','') for m in inbox(A)),'')
 # 더 나빠진 기록은 알림 없음
-rec(A,'tetris',3000);rec(Bq,'tetris',100);inbox(A)
-rec(Bq,'tetris',200)
+rec(A,'run',3000);rec(Bq,'run',100);inbox(A)
+rec(Bq,'run',200)
 chk('못 넘으면 알림 없음',inbox(A)==[],'')
 # 라이벌 API
 rv=api('/api/rival',{**A,'g':'jump'})
