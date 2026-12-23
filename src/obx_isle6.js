@@ -11,7 +11,7 @@ ITEM.void_blade={n:'공허의 검',c:'#b070ff',kind:'sword',tier:4,dur:5000,dmg:
  ITEM.isl_a.spr=(x,it)=>shard(x,it,'#3a5a88');ITEM.isl_b.spr=(x,it)=>shard(x,it,'#3a1a60');
  for(const k of ['titan_blade','void_blade'])ITEM[k].spr=(x,it)=>{spr(x,SP.sword,Object.assign({},RAMP(it.c),{S:'#8a5a2b',T:'#5e3a1a',U:'#b07a45',G:shade(it.c,.55)}));return true}}
 const I6N=20,I6THEMES=['grass','sand','snow','stone','hay','ruin','crystal','melon','obs','rainbow'];
-const i6Load=d=>{const o=d&&typeof d==='object'?d:{};return{g:o.g|0,l:Array.isArray(o.l)?o.l.filter(q=>Array.isArray(q)&&q.length>=4).slice(0,I6N):[],got:Array.from({length:I6N},(_,i)=>(o.got&&o.got[i])|0),dn:[(o.dn&&o.dn[0])|0,(o.dn&&o.dn[1])|0]}};
+const i6Load=d=>{const o=d&&typeof d==='object'?d:{};return{g:o.g|0,l:Array.isArray(o.l)?o.l.filter(q=>Array.isArray(q)&&q.length>=4).slice(0,I6N):[],got:Array.from({length:I6N},(_,i)=>(o.got&&o.got[i])|0),dn:[(o.dn&&o.dn[0])|0,(o.dn&&o.dn[1])|0],rm:o.rm|0}};
 // 큰 섬 20개: 반지름 44~54, 겹치지 않게 월드 시드로 뽑아요
 function i6Place(sd){const base=[[CX,CZ,28],[ICX,ICZ,IR+8],[FCX,FCZ,FIR+8],[VX,VZ,VR+8],[ISL.sd.cx,ISL.sd.cz,ISL.sd.R+8],[ISL.st.cx,ISL.st.cz,ISL.st.R+8],[ISL3.jg.cx,ISL3.jg.cz,ISL3.jg.R+8],[ISL3.oc.cx,ISL3.oc.cz,ISL3.oc.R+8],[ISL3.dk.cx,ISL3.dk.cz,ISL3.dk.R+8]];
  for(let shrink=0;shrink<=16;shrink+=4){const rr=rng(sd^0x16c3),busy=base.slice(),L=[];
@@ -36,9 +36,12 @@ function genBig(w,i,q,sd){const{put}=mkPut(w),[cx,cz,R,T]=q,r=rng(sd^(i*7919+11)
  return{c:[cx,T+1,cz],ex:chs}}
 function i6Loot(i,rr,ex){const out=ex?[]:[{k:i<10?'isl_a':'isl_b',n:1}],P=[['gold',5],['emerald',4],['golden_apple',2],['xp_bottle',5],['crystal',3],['return_ticket',1],['ebook',1]],n=2+Math.floor(rr()*3);
  for(let t=0;t<n;t++){const[k,m]=P[Math.floor(rr()*P.length)];if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(rr()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(rr()*2)}});continue}if(ITEM[k])out.push({k,n:1+Math.floor(rr()*m)})}return out}
-function ensureIsle6(){if(S.i6&&S.i6.g)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;S.i6=S.i6||i6Load(null);const sd=seedOf((S.code||'w')+'isl6');
- if(!S.i6.l.length)S.i6.l=i6Place(sd);const rr=rng(sd^5);S.i6.l.forEach((q,i)=>{const g=genBig(ow,i,q,sd),k=g.c.join(',');if(!S.chests[k])S.chests[k]=i6Loot(i,rr);for(const e of g.ex){const ek=e.join(',');if(!S.chests[ek])S.chests[ek]=i6Loot(i,rr,1)}});
- S.i6.g=1;for(const c of chunks)c.dirty=true;LT.dirty=true}
+// 섬 20개는 없앴어요: 예전에 만든 월드에 있던 섬은 한 번 치우고, 새 월드엔 안 만들어요
+function i6Clear(ow,i,q,sd){const[cx,cz,R,T]=q,ph=rng(sd^(i*7919+11))()*6.28,mini=R<30,a1=mini?.14:.12,a2=mini?.08:.07,y0=Math.max(0,T-(mini?24:48)),y1=Math.min(OWY-1,T+16);
+ for(let dx=-R-4;dx<=R+4;dx++)for(let dz=-R-4;dz<=R+4;dz++){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=OWX||z>=OWZ)continue;const d=Math.hypot(dx,dz),a=Math.atan2(dz,dx),lim=R*(1+a1*Math.sin(a*3+ph)+a2*Math.sin(a*5+ph*2))+2;if(d>lim)continue;for(let y=y0;y<=y1;y++)ow[(y*OWZ+z)*OWX+x]=0}}
+function ensureIsle6(){if(!S.i6)S.i6=i6Load(null);if(S.i6.rm)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;const sd=seedOf((S.code||'w')+'isl6');
+ if(S.i6.l.length){S.i6.l.forEach((q,i)=>i6Clear(ow,i,q,sd));const ks=new Set();for(const q of S.i6.l){for(const k of Object.keys(S.chests||{})){const[x,y,z]=k.split(',').map(Number);if(Math.hypot(x-q[0],z-q[1])<=q[2]*1.25+4&&y>=q[3]-30&&y<=q[3]+16)ks.add(k)}}for(const k of ks)delete S.chests[k];for(const c of chunks)c.dirty=true;LT.dirty=true}
+ S.i6.l=[];S.i6.got.fill(0);S.i6.g=1;S.i6.rm=1}
 function i6Chest(fk){if(!S||!S.i6||typeof fk!=='string')return;const i=S.i6.l.findIndex(q=>fk===q[0]+','+(q[3]+1)+','+q[1]);if(i>=0&&!S.i6.got[i]){S.i6.got[i]=1;const t=i<10?0:1,n=S.i6.got.slice(t*10,t*10+10).reduce((a,b)=>a+b,0);toast('☁ 작은 섬 '+(i+1)+' 상자! '+(t?'공허':'구름')+' 조각 '+n+'/10')}}
 // ---------- 중간 보스 ----------
 MOBT.push('sky_titan','void_lord');

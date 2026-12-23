@@ -947,7 +947,7 @@ body:not(.x) .land-only{}
   </div>
 </div>
 </div>
-<script>window.__build="4316b9ba7e65";</script>
+<script>window.__build="03d54fa3727c";</script>
 <script>
 {
 'use strict';
@@ -6583,8 +6583,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-23b',title:'새 소식이 있어요!',items:[
- ['원블록: 큰 섬 20개 · 중간 보스 2명','새로 만든 월드에는 아이스 섬 못지않게 큰 섬 20개가 생겨요 (월드도 훨씬 넓어졌어요)! 섬마다 가운데 유적 상자에 조각이 있고 곳곳에 보물 상자도 있어요. 1~10번 섬의 「구름 조각」 10개를 손에 들고 쓰면 하늘 거인, 11~20번 섬의 「공허 조각」 10개를 쓰면 공허 군주가 나타나요. 이기면 거인의 검 · 공허의 검!'],
+const UPD={v:'2026-12-23c',title:'새 소식이 있어요!',items:[
+ ['원블록: 새로 만든 섬 20개를 없앴어요','하늘의 섬 20개와 거기서 나오던 구름 조각 · 공허 조각을 없앴어요. 이미 만든 월드에서는 접속하면 그 섬들이 사라져요 (원래 있던 섬들은 그대로예요)'],
  ['원블록: 덜 느리게','멀리 있는 땅은 조금 덜 그리고, 뒤쪽 땅은 안 그려서 훨씬 가벼워졌어요'],
  ['원블록: 섬 탐험 도감 · 섬 이동 포탈','화면 위 「도감」 버튼에서 섬마다 가 보기 · 보스 · 상자 3개 도장을 모아요! 섬을 다 채우면 에메랄드와 경험치 병, 여덟 섬을 모두 채우면 탐험가 훈장을 받아요. 가 본 섬에는 돌벽돌 포탈이 생겨요 — 가운데 다이아 블록을 밟으면 가 본 섬으로 바로 가요 (같이 하기는 방장만)'],
  ['원블록: 프리즘 군주 도전 모드','프리즘 군주를 이긴 뒤에도 또 싸울 수 있어요! 이기면 프리즘 파편 3개를 주고, 파편 3개 + 에메랄드 1개로 별 핵을 다시 만들어요. 도전할수록(최대 6단계) 체력과 공격이 세지고 보상도 늘어요'],
@@ -9546,7 +9546,7 @@ ITEM.void_blade={n:'공허의 검',c:'#b070ff',kind:'sword',tier:4,dur:5000,dmg:
  ITEM.isl_a.spr=(x,it)=>shard(x,it,'#3a5a88');ITEM.isl_b.spr=(x,it)=>shard(x,it,'#3a1a60');
  for(const k of ['titan_blade','void_blade'])ITEM[k].spr=(x,it)=>{spr(x,SP.sword,Object.assign({},RAMP(it.c),{S:'#8a5a2b',T:'#5e3a1a',U:'#b07a45',G:shade(it.c,.55)}));return true}}
 const I6N=20,I6THEMES=['grass','sand','snow','stone','hay','ruin','crystal','melon','obs','rainbow'];
-const i6Load=d=>{const o=d&&typeof d==='object'?d:{};return{g:o.g|0,l:Array.isArray(o.l)?o.l.filter(q=>Array.isArray(q)&&q.length>=4).slice(0,I6N):[],got:Array.from({length:I6N},(_,i)=>(o.got&&o.got[i])|0),dn:[(o.dn&&o.dn[0])|0,(o.dn&&o.dn[1])|0]}};
+const i6Load=d=>{const o=d&&typeof d==='object'?d:{};return{g:o.g|0,l:Array.isArray(o.l)?o.l.filter(q=>Array.isArray(q)&&q.length>=4).slice(0,I6N):[],got:Array.from({length:I6N},(_,i)=>(o.got&&o.got[i])|0),dn:[(o.dn&&o.dn[0])|0,(o.dn&&o.dn[1])|0],rm:o.rm|0}};
 // 큰 섬 20개: 반지름 44~54, 겹치지 않게 월드 시드로 뽑아요
 function i6Place(sd){const base=[[CX,CZ,28],[ICX,ICZ,IR+8],[FCX,FCZ,FIR+8],[VX,VZ,VR+8],[ISL.sd.cx,ISL.sd.cz,ISL.sd.R+8],[ISL.st.cx,ISL.st.cz,ISL.st.R+8],[ISL3.jg.cx,ISL3.jg.cz,ISL3.jg.R+8],[ISL3.oc.cx,ISL3.oc.cz,ISL3.oc.R+8],[ISL3.dk.cx,ISL3.dk.cz,ISL3.dk.R+8]];
  for(let shrink=0;shrink<=16;shrink+=4){const rr=rng(sd^0x16c3),busy=base.slice(),L=[];
@@ -9571,9 +9571,12 @@ function genBig(w,i,q,sd){const{put}=mkPut(w),[cx,cz,R,T]=q,r=rng(sd^(i*7919+11)
  return{c:[cx,T+1,cz],ex:chs}}
 function i6Loot(i,rr,ex){const out=ex?[]:[{k:i<10?'isl_a':'isl_b',n:1}],P=[['gold',5],['emerald',4],['golden_apple',2],['xp_bottle',5],['crystal',3],['return_ticket',1],['ebook',1]],n=2+Math.floor(rr()*3);
  for(let t=0;t<n;t++){const[k,m]=P[Math.floor(rr()*P.length)];if(k==='ebook'){const E=['prot','sharp','eff','unb','fort','power'][Math.floor(rr()*6)];out.push({k:'ebook',n:1,e:{[E]:2+Math.floor(rr()*2)}});continue}if(ITEM[k])out.push({k,n:1+Math.floor(rr()*m)})}return out}
-function ensureIsle6(){if(S.i6&&S.i6.g)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;S.i6=S.i6||i6Load(null);const sd=seedOf((S.code||'w')+'isl6');
- if(!S.i6.l.length)S.i6.l=i6Place(sd);const rr=rng(sd^5);S.i6.l.forEach((q,i)=>{const g=genBig(ow,i,q,sd),k=g.c.join(',');if(!S.chests[k])S.chests[k]=i6Loot(i,rr);for(const e of g.ex){const ek=e.join(',');if(!S.chests[ek])S.chests[ek]=i6Loot(i,rr,1)}});
- S.i6.g=1;for(const c of chunks)c.dirty=true;LT.dirty=true}
+// 섬 20개는 없앴어요: 예전에 만든 월드에 있던 섬은 한 번 치우고, 새 월드엔 안 만들어요
+function i6Clear(ow,i,q,sd){const[cx,cz,R,T]=q,ph=rng(sd^(i*7919+11))()*6.28,mini=R<30,a1=mini?.14:.12,a2=mini?.08:.07,y0=Math.max(0,T-(mini?24:48)),y1=Math.min(OWY-1,T+16);
+ for(let dx=-R-4;dx<=R+4;dx++)for(let dz=-R-4;dz<=R+4;dz++){const x=cx+dx,z=cz+dz;if(x<0||z<0||x>=OWX||z>=OWZ)continue;const d=Math.hypot(dx,dz),a=Math.atan2(dz,dx),lim=R*(1+a1*Math.sin(a*3+ph)+a2*Math.sin(a*5+ph*2))+2;if(d>lim)continue;for(let y=y0;y<=y1;y++)ow[(y*OWZ+z)*OWX+x]=0}}
+function ensureIsle6(){if(!S.i6)S.i6=i6Load(null);if(S.i6.rm)return;const ow=S.worlds.o;if(!ow||ow.length!==OWX*OWY*OWZ)return;const sd=seedOf((S.code||'w')+'isl6');
+ if(S.i6.l.length){S.i6.l.forEach((q,i)=>i6Clear(ow,i,q,sd));const ks=new Set();for(const q of S.i6.l){for(const k of Object.keys(S.chests||{})){const[x,y,z]=k.split(',').map(Number);if(Math.hypot(x-q[0],z-q[1])<=q[2]*1.25+4&&y>=q[3]-30&&y<=q[3]+16)ks.add(k)}}for(const k of ks)delete S.chests[k];for(const c of chunks)c.dirty=true;LT.dirty=true}
+ S.i6.l=[];S.i6.got.fill(0);S.i6.g=1;S.i6.rm=1}
 function i6Chest(fk){if(!S||!S.i6||typeof fk!=='string')return;const i=S.i6.l.findIndex(q=>fk===q[0]+','+(q[3]+1)+','+q[1]);if(i>=0&&!S.i6.got[i]){S.i6.got[i]=1;const t=i<10?0:1,n=S.i6.got.slice(t*10,t*10+10).reduce((a,b)=>a+b,0);toast('☁ 작은 섬 '+(i+1)+' 상자! '+(t?'공허':'구름')+' 조각 '+n+'/10')}}
 // ---------- 중간 보스 ----------
 MOBT.push('sky_titan','void_lord');
@@ -10199,7 +10202,7 @@ function wire(){if(wired)return;wired=true;
  addEventListener('keydown',e=>{if(!running||G.paused)return;const k=e.key.toLowerCase();if(k>='1'&&k<='9')S.sel=+k-1;if(k==='v')$('obView').click();if(k==='x')doDash();if(k==='e')openBag();if(k==='b')ebCycle();if(k==='q'&&!S.dead){const q=S.slots[S.sel];if(q){throwOut(q,1);q.n--;if(q.n<=0)S.slots[S.sel]=null;S.invV++}}if(k==='r')S.run=!S.run;if(k==='escape'){e.stopImmediatePropagation();$('obExit').click()}},true);
  addEventListener('resize',()=>{if(running)resize()})}
 G.on('enterGame',id=>{if(id==='oneblock')openLobby()});
-return{vil:{trimVil,get ltMs(){return LT.ms},ebFinish,get MP(){return MP},VX,VZ,VT,BTN,CHIEF_AT,talkChief,acceptQuest,startWave,vilState,vfxAdd,spawnPlague,get S(){return S},PORTAL_IN,VPLOTS,regrow,get PL(){return PL},packWorld,genVil,OWX,OWZ},isle6:{useShard,ensureIsle6,i6Place,MID,get i6(){return S.i6},i6Chest},isle5:{openDex,openTravel,ptlGo,ptlList,dexS,dexBoss,dexChest,DEXI,isle5Tick,ensurePortal,get ptl(){return S.ptl}},isle3:{useCore,giveFrag,fragTick,ISL3,genJungle,genReef,genMoon,ensureIsle3,isle3Tick,spawn3,inArena3,get i3(){return S&&S.i3}},isle2:{ISL,genSand,genStorm,ensureIsle2,spawnMinions,isle2Tick,inIsl,inArena,get i2(){return S&&S.i2}},fire:{useBow,genFire,ensureFire,spawnGoblins,setBurn,FKING,FCX,FCZ,FTOP,VOLH,FIR,inFire,fireChestLoot,bossHome},ice:{luckyLoot,wearTool,hitMob,snapshot,enterBoss,leaveBoss,doDash,bfxAdd,genIce,ensureIce,iceDebuff,spawnElves,useTicket,KING,BR,ICX,ICZ,ITOP,inIsle,get WX(){return WX},get WZ(){return WZ},camUp,mineTime},get slots(){return S&&S.slots},get grid(){return S&&S.grid},moveTo,openInv,result:()=>S&&result(),fillRecipe:i=>fillRecipe(RCP[i]),RCP,takeResultToBag,moveSlot,cnt,mineTime,heldTier,nearTable,proj:p=>S&&S.mvp?project(S.mvp,p):null,openLobby,stop,enter,joinServer,get state(){return S},PL,input,get MP(){return MP},B,getB,ITEM,save,openServer,get running(){return running},mineDone,renderInv:()=>renderInv(),dbg:{unpackO,get BD(){return BD},pvpOn,atkCalc,tryAttack,camera,newMob,wxNow,snowy,LT,relight,lightAt,matOf,snd,spawnOrbs,icon,CROSS,wearing,luckyLoot,LUCKY_LOOT,ebCycle,ebStart,ebFinish,ebRegion,ebPoint,hasMagnet,tameUse,openTrade,switchDim,tryLightPortal,useEyeOnFrame,checkWither,glideStep,cmpLevel,beaconLevel,dispFire,invOf,rsCompute,useJukebox,playNote,applyFx,splashAt,B,BD,WOOD,TAG,ITEM,ed,growTreeT,primeTNT,useShape,flowQ,shapeBoxes,unpackWorld,packWorld,cntT,get world(){return world},hurt:(n,w)=>{S.hurtT=0;hurt(n,w)},newMob,hitMob,edit,die,reborn,growTree,xpLevel,armorDef,snapshot,spawnDrop,useBed,trySpawn,get mobs(){return mobList()}}}})();
+return{vil:{trimVil,get ltMs(){return LT.ms},ebFinish,get MP(){return MP},VX,VZ,VT,BTN,CHIEF_AT,talkChief,acceptQuest,startWave,vilState,vfxAdd,spawnPlague,get S(){return S},PORTAL_IN,VPLOTS,regrow,get PL(){return PL},packWorld,genVil,OWX,OWZ},isle6:{useShard,ensureIsle6,i6Place,genBig,i6Clear,i6Loot,MID,get i6(){return S.i6},i6Chest},isle5:{openDex,openTravel,ptlGo,ptlList,dexS,dexBoss,dexChest,DEXI,isle5Tick,ensurePortal,get ptl(){return S.ptl}},isle3:{useCore,giveFrag,fragTick,ISL3,genJungle,genReef,genMoon,ensureIsle3,isle3Tick,spawn3,inArena3,get i3(){return S&&S.i3}},isle2:{ISL,genSand,genStorm,ensureIsle2,spawnMinions,isle2Tick,inIsl,inArena,get i2(){return S&&S.i2}},fire:{useBow,genFire,ensureFire,spawnGoblins,setBurn,FKING,FCX,FCZ,FTOP,VOLH,FIR,inFire,fireChestLoot,bossHome},ice:{luckyLoot,wearTool,hitMob,snapshot,enterBoss,leaveBoss,doDash,bfxAdd,genIce,ensureIce,iceDebuff,spawnElves,useTicket,KING,BR,ICX,ICZ,ITOP,inIsle,get WX(){return WX},get WZ(){return WZ},camUp,mineTime},get slots(){return S&&S.slots},get grid(){return S&&S.grid},moveTo,openInv,result:()=>S&&result(),fillRecipe:i=>fillRecipe(RCP[i]),RCP,takeResultToBag,moveSlot,cnt,mineTime,heldTier,nearTable,proj:p=>S&&S.mvp?project(S.mvp,p):null,openLobby,stop,enter,joinServer,get state(){return S},PL,input,get MP(){return MP},B,getB,ITEM,save,openServer,get running(){return running},mineDone,renderInv:()=>renderInv(),dbg:{unpackO,get BD(){return BD},pvpOn,atkCalc,tryAttack,camera,newMob,wxNow,snowy,LT,relight,lightAt,matOf,snd,spawnOrbs,icon,CROSS,wearing,luckyLoot,LUCKY_LOOT,ebCycle,ebStart,ebFinish,ebRegion,ebPoint,hasMagnet,tameUse,openTrade,switchDim,tryLightPortal,useEyeOnFrame,checkWither,glideStep,cmpLevel,beaconLevel,dispFire,invOf,rsCompute,useJukebox,playNote,applyFx,splashAt,B,BD,WOOD,TAG,ITEM,ed,growTreeT,primeTNT,useShape,flowQ,shapeBoxes,unpackWorld,packWorld,cntT,get world(){return world},hurt:(n,w)=>{S.hurtT=0;hurt(n,w)},newMob,hitMob,edit,die,reborn,growTree,xpLevel,armorDef,snapshot,spawnDrop,useBed,trySpawn,get mobs(){return mobList()}}}})();
 G.OneBlock=OneBlock;
 
 document.querySelectorAll('#topb svg,#bDash svg,#netBar svg').forEach(e=>{e.outerHTML=pxIcon(e.outerHTML,e.closest('#bDash')?18:16)});

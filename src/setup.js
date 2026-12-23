@@ -142,8 +142,8 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2026-12-23b',title:'새 소식이 있어요!',items:[
- ['원블록: 큰 섬 20개 · 중간 보스 2명','새로 만든 월드에는 아이스 섬 못지않게 큰 섬 20개가 생겨요 (월드도 훨씬 넓어졌어요)! 섬마다 가운데 유적 상자에 조각이 있고 곳곳에 보물 상자도 있어요. 1~10번 섬의 「구름 조각」 10개를 손에 들고 쓰면 하늘 거인, 11~20번 섬의 「공허 조각」 10개를 쓰면 공허 군주가 나타나요. 이기면 거인의 검 · 공허의 검!'],
+const UPD={v:'2026-12-23c',title:'새 소식이 있어요!',items:[
+ ['원블록: 새로 만든 섬 20개를 없앴어요','하늘의 섬 20개와 거기서 나오던 구름 조각 · 공허 조각을 없앴어요. 이미 만든 월드에서는 접속하면 그 섬들이 사라져요 (원래 있던 섬들은 그대로예요)'],
  ['원블록: 덜 느리게','멀리 있는 땅은 조금 덜 그리고, 뒤쪽 땅은 안 그려서 훨씬 가벼워졌어요'],
  ['원블록: 섬 탐험 도감 · 섬 이동 포탈','화면 위 「도감」 버튼에서 섬마다 가 보기 · 보스 · 상자 3개 도장을 모아요! 섬을 다 채우면 에메랄드와 경험치 병, 여덟 섬을 모두 채우면 탐험가 훈장을 받아요. 가 본 섬에는 돌벽돌 포탈이 생겨요 — 가운데 다이아 블록을 밟으면 가 본 섬으로 바로 가요 (같이 하기는 방장만)'],
  ['원블록: 프리즘 군주 도전 모드','프리즘 군주를 이긴 뒤에도 또 싸울 수 있어요! 이기면 프리즘 파편 3개를 주고, 파편 3개 + 에메랄드 1개로 별 핵을 다시 만들어요. 도전할수록(최대 6단계) 체력과 공격이 세지고 보상도 늘어요'],
