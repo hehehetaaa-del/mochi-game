@@ -159,6 +159,6 @@ const endJoy=e=>{if(joy&&e.pointerId===joy.id)joy=null};cvEl.addEventListener('p
 $('duAtk').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(!running)return;S.atkHeld=true;attack(S.me,aimOf(S.me))});
 for(const ev of ['pointerup','pointercancel','pointerleave'])$('duAtk').addEventListener(ev,()=>{if(S)S.atkHeld=false});
 $('duPar').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();if(running)doParry(S.me)});
-$('duExit').onclick=()=>showDialog('모찌 결투 나가기','동굴로 돌아갈까요?',[{label:'계속 하기'},{label:'나가기',main:true,fn:()=>stop()}]);
+$('duExit').onclick=()=>showDialog('모찌 결투 나가기','광장으로 돌아갈까요?',[{label:'계속 하기'},{label:'나가기',main:true,fn:()=>stop()}]);
 return{start,stop,open:LB.open,get state(){return S},get running(){return running},WP}})();
 G.Duel=Duel;

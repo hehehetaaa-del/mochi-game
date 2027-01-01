@@ -33,7 +33,7 @@ function makeLobby(o){
     LB.mode='going';NET.room.join(String(c.go)).then(room=>{stop();closePanel();o.start({host:false,room,hostPeer:hp,me,mem:[hp,...c.m],sd:c.sd|0,name:String(c.go)})}).catch(()=>{toast('방에 들어가지 못했어요');stop();closePanel()})}},400)}
  return{open,stop}}
 // 동굴 게임에서 나가면 동굴 포탈 옆으로
-function backToCave(i){G.scene='plaza';const p=CAVE.portals[i];if(G.mapId!=='cave')goMap('cave');G.placeAt(p);P.dir={x:0,y:1};G.fade=1;toast('수정 동굴로 돌아왔어요')}
+function backToCave(i){G.scene='plaza';if(G.mapId!=='plaza')goMap('plaza');const p=PLAZA.portals.find(q=>q.game==='duel')||PLAZA.spawn;G.placeAt(p);P.dir={x:0,y:1};G.fade=1;toast('광장으로 돌아왔어요')}
 // 온라인 게임 공용: 방 참가자 목록/나간 사람 · 상태 보내기
 function mpRoom(mp,onPeer,onLeft){const R={on:!!mp,host:!!(mp&&mp.host),room:mp&&mp.room,me:mp?mp.me:'me',hostPeer:mp?mp.hostPeer:'',mem:mp?mp.mem:['me'],unsub:null};
  if(mp)R.unsub=mp.room.onPeers(ch=>{G.peerLooks(ch);for(const p of ch.left)onLeft&&onLeft(p.peer);for(const p of [...ch.joined,...ch.updated]){if(p.isMe&&p.sameTab||p.kind!=='viewer')continue;onPeer(p)}},()=>{});
@@ -55,4 +55,4 @@ function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,
 const BOTNAMES=['말랑이','쫀득이','몽글이','찹쌀이','콩떡이'];
 function resultsPanel(kind,title,rows,meIdx,onAgain,onBack,earnId){const n=rows.length;if(meIdx>=0&&G.earn&&earnId)G.earn(earnId,meIdx+1,n);
  openPanel(kind,title,`<p class="txt" style="font-size:24px;text-align:center;color:#ffe08a;margin:4px 0">${meIdx<0?'관전 결과':meIdx===0?'우승!':`${meIdx+1}등`}</p><div class="rcres">${rows.map((r,i)=>`<div class="q"><b>${i+1}등</b> ${esc(r.name)}${r.me?' (나)':''}<span style="float:right">${esc(r.v)}</span></div>`).join('')}</div>
- <div class="btns">${onAgain?'<button class="pb main" id="rsAgain">다시 하기</button>':''}<button class="pb${onAgain?'':' main'}" id="rsBack">동굴로</button></div>`,p=>{const a=p.querySelector('#rsAgain');if(a)a.onclick=()=>{closePanel();onAgain()};p.querySelector('#rsBack').onclick=()=>{closePanel();onBack()}})}
+ <div class="btns">${onAgain?'<button class="pb main" id="rsAgain">다시 하기</button>':''}<button class="pb${onAgain?'':' main'}" id="rsBack">광장으로</button></div>`,p=>{const a=p.querySelector('#rsAgain');if(a)a.onclick=()=>{closePanel();onAgain()};p.querySelector('#rsBack').onclick=()=>{closePanel();onBack()}})}
