@@ -8,7 +8,7 @@ const start=async p=>{await p.tap('[data-a=new]');await p.tap('[data-a=go]');awa
 const r=await fetch(U+'/rpg',{redirect:'manual'});T('/rpg → /rpg/',r.status===301);
 const main=await(await fetch(U+'/')).text();T('기존 게임 첫 화면 그대로',main.includes('MochiParty'));
 const a=await mk();await start(a);await a.evaluate(()=>{__m.P.gold=777;});await snap(a);await a.evaluate(()=>__m.ACT.quit());
-await a.tap('[data-a=login]');await a.tap('[data-a=signup]');await a.fill('#li','rpgtest1');await a.fill('#ln','떡용사');await a.fill('#lp','abcd1234');await a.screenshot({path:'/tmp/rt6/b1.png'});await a.tap('#lf .main');await a.waitForSelector('[data-a=logout]');await a.screenshot({path:'/tmp/rt6/b2.png'});
+await a.tap('[data-a=login]');await a.tap('[data-a=signup]');await a.fill('#li','rpgtest1');await a.fill('#ln','떡용사');await a.fill('#lp','abcd1234');await a.screenshot({path:'/tmp/rt6/b1.png'});await a.tap('#lf .main');await a.waitForSelector('[data-a=cont]');await a.screenshot({path:'/tmp/rt6/b2.png'});
 await a.tap('[data-a=cont]');await a.waitForTimeout(300);T('로그인 전 캐릭터 이어받기',await a.evaluate(()=>__m.P.gold)===777);
 await a.evaluate(()=>{__m.gain(500);__m.P.gold=888;});await a.evaluate(()=>__m.ACT.quit());await a.waitForTimeout(600);
 const c=await mk();await c.tap('[data-a=login]');await c.fill('#li','rpgtest1');await c.fill('#lp','wrong');await c.tap('#lf .main');await c.waitForTimeout(500);T('틀린 비밀번호 거절',(await c.textContent('#le')).includes('달라요'));
@@ -18,6 +18,9 @@ await a.tap('[data-a=cont]');await a.evaluate(()=>{__m.P.gold=5;});await a.evalu
 await c.reload();await c.waitForTimeout(700);await c.tap('[data-a=cont]');await c.waitForTimeout(200);T('새로고침 뒤 자동 로그인·유지',await c.evaluate(()=>__m.P.gold)===999);
 await c.evaluate(()=>{__m.P.gold=1111;});await c.goto(U+'/health');await c.waitForTimeout(500);const key=JSON.parse(fs.readFileSync('/tmp/rt6/server/data.json').toString()||'{}');
 await c.goto(U+'/rpg/');await c.waitForTimeout(700);await c.tap('[data-a=cont]');await c.evaluate(()=>{__m.P.gold=1222;});await c.evaluate(()=>__m.ACT.quit());await c.waitForTimeout(600);T('창을 닫았다 와도 저장',await c.evaluate(()=>__m.P.gold)===1222);
+await c.tap('[data-a=cont]');await c.evaluate(()=>{__m.P.gold=1333;});await c.tap('#mb');await c.tap('[data-v=set]');await c.screenshot({path:'/tmp/rt6/b3.png'});await c.tap('[data-a=logout]');await c.tap('[data-a=logout2]');await c.waitForTimeout(700);T('설정에서 로그아웃',await c.evaluate(()=>!localStorage.getItem('mochi_acc2'))&&await c.isVisible('[data-a=login]'));
+await c.tap('[data-a=login]');await c.fill('#li','rpgtest1');await c.fill('#lp','abcd1234');await c.tap('#lf .main');await c.waitForSelector('[data-a=cont]');await c.tap('[data-a=cont]');T('로그아웃 직전까지 저장됨',await c.evaluate(()=>__m.P.gold)===1333);
+const old=await mk();await old.evaluate(()=>localStorage.setItem('mochi_rpg_v1',JSON.stringify({v:1,name:'옛모찌',fl:'sesame',cls:'bean',job:-1,lv:9,exp:5,gold:50,hp:50,mp:20,ap:0,sp:0,pt:{a:0,h:0,m:0},sk:{bean0:2},slot:['bean0',null,null],bag:[],eq:{w:{t:1,p:0},a:null,r:null},pot:{hp:1,mp:1},mat:{},q:{i:2,s:0,c:0},map:'village',kill:3,best:{}})));await old.reload();await old.waitForTimeout(400);await old.tap('[data-a=cont]');await old.waitForTimeout(500);T('맛이 있던 예전 캐릭터도 열림',await old.evaluate(()=>__m.P.lv===9&&__m.S.hp>0));
 const rk=await(await fetch(U+'/api/rpg/rank')).json();T('순위에 나오고 비밀값은 없음',rk[0].nick==='떡용사'&&Object.keys(rk[0]).join()==='nick,lv,c');
 const x=await fetch(U+'/api/rpg/save',{method:'POST',body:JSON.stringify({id:'rpgtest1',key:'0'.repeat(64),save:{v:1,lv:40},t:1})});T('남의 계정 저장 거절',x.status===401);
 await b.close();console.log(bad?'실패 '+bad:'모두 통과');process.exit(bad?1:0);})().catch(e=>{console.log(e);process.exit(1);});
