@@ -812,7 +812,7 @@ const server = http.createServer((req, res) => {
   if (p.startsWith('/api/')) { api(req, res, p, u); return; }
   if (p === '/rpg') { res.writeHead(301, { Location: '/rpg/' }); res.end(); return; }
   if (p === '/rpg/' || p === '/rpg/index.html') { sendFile(req, res, 'rpg/index.html'); return; }
-  if (p === '/rpg/village.webp' || p === '/rpg/art.webp' || p === '/rpg/ground.webp' || p === '/rpg/three.min.js') { sendFile(req, res, p.slice(1)); return; }
+  if (p === '/rpg/village.webp' || p === '/rpg/art.webp' || p === '/rpg/ground.webp' || p === '/rpg/land.webp' || p === '/rpg/spirit.webp' || p === '/rpg/three.min.js') { sendFile(req, res, p.slice(1)); return; }
   // 게임 파일
   let f = p === '/' ? 'index.html' : p.slice(1);
   if (!f.includes('.') && /^[\w/-]{1,40}$/.test(f)) f = 'index.html'; // /1 같은 주소도 게임으로 열기
