@@ -48,6 +48,10 @@ def dark(b): # 가로등: 돌바닥 위라서 어두운 색·불빛만 남긴다
     x0, y0, x1, y1 = b; c = A[y0:y1, x0:x1]; m = (c.sum(2) < 430) | ((c[..., 0] - c[..., 2]) > 110); m = nd.binary_fill_holes(nd.binary_closing(m, iterations=1)); return Image.fromarray(np.dstack([c.astype('uint8'), (m * 255).astype('uint8')]), 'RGBA')
 for i, b in enumerate(LP): SPR['l%d' % i] = small(dark(b)); OB.append(['l%d' % i, (b[0] + b[2]) // 4, b[3] // 2 - 3, ''])
 fb = (698, 444, 840, 556); f = im.crop(fb).convert('RGBA'); yy, xx = np.mgrid[0:112, 0:142]; m = (((xx - 71) / 70) ** 2 + ((yy - 62) / 49) ** 2 < 1) | ((abs(xx - 71) < 24) & (yy < 60) & (np.array(f)[..., 2] > 200) & (np.array(f)[..., 0] < 190)); fa = np.array(f); fa[..., 3] = m * 255; SPR['fount'] = small(Image.fromarray(fa, 'RGBA')); OB.append(['fount', 384, 268, ''])
+# 분수 둘레 나무 화단 4개 지우기 (사용자 요청): 광장 돌바닥으로 메운다
+for i, (x0, y0) in enumerate([(646, 410), (830, 410), (646, 526), (830, 526)]):
+    for y in range(0, 64, 16):
+        for x in range(0, 64, 16): bg.paste(ST[i].crop((x % 32, y % 32, x % 32 + 16, y % 32 + 16)), (x0 + x, y0 + y))
 bg.resize((768, 512), Image.BOX).save('../village.webp', lossless=True, method=6)
 # ---- 다른 맵: 같은 그림을 색만 바꿔 네 벌 (들판·폐허·설산·동굴) ----
 def mixc(s, lo, hi, g=1.0): # 밝기에 따라 lo→hi 색으로
@@ -85,7 +89,6 @@ for k, b in HS.items():
 for b in TR[:11]: cx = (b[0] + b[2]) // 2; d.ellipse([cx - 22, b[3] - 32, cx + 22, b[3] - 4], fill=1)
 for b in LP: cx = (b[0] + b[2]) // 2; d.rectangle([cx - 10, b[3] - 18, cx + 10, b[3] - 2], fill=1)
 d.ellipse([702, 458, 836, 550], fill=1)
-for x, y in [(650, 430), (834, 430), (650, 545), (834, 545)]: d.rectangle([x, y, x + 54, y + 34], fill=1)
 bits = (np.array(M.resize((96, 64), Image.BOX, None), dtype=float) if False else np.array(M)[:1024, :1536].reshape(64, 16, 96, 16).mean((1, 3)) > .45)
 json.dump({'s': pos, 'ob': OB, 'mk': [''.join('1' if v else '0' for v in r) for r in bits]}, open('../art.json', 'w'), separators=(',', ':'))
 print(at.size, len(pos))
