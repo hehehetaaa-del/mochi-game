@@ -180,27 +180,34 @@ const MAPS={
  snow:{n:'우유빛 설산',w:92,h:60,th:'snow',start:[3,47],tree:.02,path:[[0,46,54,48],[52,13,54,48],[52,13,74,15]],pond:[[14,12,12,8]],
   port:[[0.5,47,'ruin',81,8.4,'그을린 폐허']],spawn:[['snow',6,22,49,55,7],['bat',57,28,87,55,6]],boss:['yeti',80,11]}};
 // ======================= 정령의 숲 (그림: 사용자) =======================
-// 지도 그림(spirit.webp)에서 지역을 누르면 그곳으로 간다. at: 그림에서의 가운데 자리(%). lm: 특별한 구조물 [종류,x,y]
-// trail: 구불구불한 길, plaza: 둥근 광장 [x,y,반지름], hill: 언덕 [x,y,가로,세로], pr: 작은 장식 [종류,x,y]
+// 지도 그림(spirit.webp)에서 지역을 누르면 그곳으로 간다. at: 그림에서의 가운데 자리(%). seed: 길 모양
+// wet: 벽 대신 물(용암·얼음)로 막힌 곳의 수, deco: 막다른 길과 빈터에 놓는 장식, road: 눈에 보이는 길의 비율, tree: 빈터의 나무
 const RGN={
- frost:{n:'서리 설원',at:[24,18],th:'frost',tree:.05,lm:['frost',30,13],trail:[[30,46,31,38,25,31,26,24,30,16],[26,26,18,24,12,27]],pond:[[35,24,15,10]],hill:[[10,13,7,5],[51,14,6,6],[11,38,6,4],[50,41,6,3]],
-  pr:[['cry',23,18],['cry',37,17],['cry',12,24.5],['cry',33,36],['cry',51,31],['pil',27,40],['pil',34,40],['cry',20,9],['cry',41,10],['cry',46,22]]},
- sakura:{n:'벚꽃 언덕',at:[51,15],th:'sakura',tree:.07,lm:['sakura',30,14],trail:[[30,46,28,40,32,33,28,26,30,18,30,9],[31,33,42,31,48,26],[28,27,18,24,13,28]],plaza:[[30,9,4]],pond:[[10,29,11,7],[43,18,10,7]],hill:[[10,11,7,5],[51,11,6,4],[50,41,7,4]],
-  pr:[['lan',26,19],['lan',34,19],['lan',26,24],['lan',34,23.5],['lan',26,39],['lan',33,39],['pil',26,8],['pil',34,8],['lan',48,29],['fen',20,37],['fen',22,37],['fen',40,38],['fen',42,38]]},
- storm:{n:'번개 봉우리',at:[78,15],th:'storm',tree:.035,lm:['storm',30,15],trail:[[30,46,34,40,27,33,33,26,30,17],[33,27,44,29,49,24],[28,33,17,33,12,26]],plaza:[[30,20,5],[49,23,3],[12,25,3]],pond:[],hill:[[11,13,7,6],[50,13,6,5],[21,24,4,3],[41,36,5,3],[11,41,6,3]],
-  pr:[['cry',24,19],['cry',36,19],['cry',49,21],['cry',12,23],['cry',9,26],['cry',52,25],['cry',38,30],['cry',24,37],['pil',27,23.5],['pil',33,23.5]]},
- desert:{n:'모래 협곡',at:[18,41],th:'desert',tree:.03,lm:['desert',30,13],trail:[[30,46,26,39,33,31,27,24,30,15],[32,31,42,34,46,30]],plaza:[[30,17,4]],pond:[[42,20,13,8],[9,30,9,6]],hill:[[11,12,8,6],[51,11,6,4],[12,42,7,3],[50,41,5,3],[20,26,4,3]],
-  pr:[['pil',25,17],['pil',35,17],['pil',25,21],['pil',35,21],['hay',44,31],['arch',19,37],['pil',47,18],['cry',53,28]]},
- crys:{n:'수정 광장',at:[50.5,44],th:'crys',tree:.045,lm:['crys',30,22],trail:[[30,46,30,22],[6,24,30,21],[54,24,30,21],[30,6,30,20]],plaza:[[30,21,10]],pond:[[9,34,9,6],[43,8,9,6]],hill:[[11,11,7,5],[49,40,7,4],[11,44,5,2]],
-  pr:[['pil',22,16],['pil',38,16],['pil',22,27],['pil',38,27],['pil',26,31],['pil',34,31],['pil',26,12],['pil',34,12],['cry',17,20],['cry',43,20],['cry',17,28],['cry',43,28],['arch',10,26.5],['arch',50,26.5]]},
- elder:{n:'세계수 숲',at:[83.5,43],th:'elder',tree:.085,lm:['elder',30,18],trail:[[30,46,25,40,34,33,30,21],[32,34,43,34,49,29],[27,38,15,37,11,30]],plaza:[[30,20,6],[49,28,3],[11,29,3]],pond:[[38,22,9,6],[13,18,8,6]],hill:[[10,11,6,5],[51,13,6,6],[50,42,7,3]],
-  pr:[['mush',24,23],['mush',36,24],['mush',28,28],['mush',33,37],['mush',22,40],['mush',49,26],['mush',11,27],['mush',46,31],['pil',23,18],['pil',37,18],['arch',49,31.5],['arch',11,33]]},
- lava:{n:'용암 골짜기',at:[20,70],th:'lava',tree:.045,lm:['lava',30,14],trail:[[30,46,35,39,26,32,33,25,30,16],[27,32,16,33,11,28]],plaza:[[30,18,4]],pond:[[36,22,13,8],[10,18,11,7],[14,37,10,6],[44,35,9,6]],hill:[[11,11,7,4],[51,12,6,5]],
-  pr:[['cry',24,17],['cry',36,16],['cry',11,26.5],['cry',22,28],['cry',40,32],['cry',28,37],['pil',26,21],['pil',33.5,21]]},
- moon:{n:'달빛 호수',at:[50.5,69],th:'moon',tree:.07,lm:['moon',30,12],trail:[[30,46,20,41,15,32,18,22,30,14],[30,46,41,41,46,32,43,22,30,14]],plaza:[[30,14,4]],pond:[[21,19,19,15]],hill:[[9,12,6,5],[52,12,6,5],[6,42,5,4],[54,42,5,4]],
-  pr:[['cry',19,18],['cry',41,18],['cry',16,27],['cry',44,27],['cry',24,37],['cry',36,37],['mush',13,34],['mush',47,34],['lan',26,15],['lan',34,15],['mush',26,42],['mush',35,42]]},
- mill:{n:'바람 언덕',at:[76.5,70],th:'mill',tree:.03,lm:['mill',30,18],trail:[[30,46,36,39,25,31,30,20],[28,33,15,34,11,27,17,18,30,20],[30,20,43,18,49,26,44,34,34,38]],plaza:[[30,20,4]],pond:[[36,24,9,6]],hill:[[9,11,6,4],[52,11,6,4],[9,43,6,3]],
-  pr:[['fen',20,28],['fen',22,28],['fen',24,27],['fen',38,15],['fen',40,15],['fen',42,15],['hay',23,22],['hay',21,24],['hay',47,30],['fen',17,38],['fen',19,38],['hay',18,30],['fen',48,38],['fen',50,38]]}};
+ frost:{n:'서리 설원',at:[24,18],seed:11,wet:7,road:.5,tree:.05,deco:['cry','cry','pil']},
+ sakura:{n:'벚꽃 언덕',at:[51,15],seed:22,wet:4,road:.75,tree:.06,deco:['lan','lan','fen','pil']},
+ storm:{n:'번개 봉우리',at:[78,15],seed:33,wet:2,road:.5,tree:.04,deco:['cry','pil','cry']},
+ desert:{n:'모래 협곡',at:[18,41],seed:44,wet:4,road:.35,tree:.035,deco:['pil','arch','hay','cry']},
+ crys:{n:'수정 광장',at:[50.5,44],seed:55,wet:4,road:.8,tree:.05,deco:['cry','pil','arch']},
+ elder:{n:'세계수 숲',at:[83.5,43],seed:66,wet:4,road:.55,tree:.085,deco:['mush','mush','pil','arch']},
+ lava:{n:'용암 골짜기',at:[20,70],seed:77,wet:10,road:.5,tree:.045,deco:['cry','pil']},
+ moon:{n:'달빛 호수',at:[50.5,69],seed:88,wet:12,road:.65,tree:.06,deco:['cry','mush','lan']},
+ mill:{n:'바람 언덕',at:[76.5,70],seed:99,wet:4,road:.75,tree:.04,deco:['fen','hay','fen','hay']}};
+// 숲길 만들기: 빈터 7×6개를 미로처럼 잇는다. 구조물은 입구에서 길로 가장 먼 빈터에 둔다. nook: 막다른 빈터(나중에 정령이 숨을 자리)
+const MZ={w:104,h:88,nx:7,ny:6};
+function maze(k,D){let s=D.seed*7919+5;const r=()=>(s=(s*16807+11)%2147483647)/2147483647;for(let i=0;i<9;i++)r();const{nx,ny,w,h}=MZ,C=[],E=[],id=(i,j)=>j*nx+i,S0=id(3,ny-1);
+ for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const a=id(i,j)===S0;C.push({i,j,x:a?52:8.5+i*14.5+(r()-.5)*4,y:a?76:13.5+j*12.5+(r()-.5)*(j?4:1),e:[],q:3.4+r()*2});}
+ const nb=c=>[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>[c.i+a,c.j+b]).filter(([a,b])=>a>=0&&b>=0&&a<nx&&b<ny).map(([a,b])=>id(a,b)),link=(a,b)=>{C[a].e.push(b);C[b].e.push(a);E.push([a,b]);};
+ const seen=new Set([S0]),st=[S0];while(st.length){const a=st[st.length-1],n=nb(C[a]).filter(x=>!seen.has(x));if(!n.length){st.pop();continue;}const b=n[r()*n.length|0];seen.add(b);link(a,b);st.push(b);}
+ const far=()=>{const d=C.map(()=>-1),Q=[S0];d[S0]=0;while(Q.length){const a=Q.shift();for(const b of C[a].e)if(d[b]<0){d[b]=d[a]+1;Q.push(b);}}return d;};
+ let t=0;const d0=far();C.forEach((c,i)=>{if(c.i>0&&c.i<nx-1&&c.j<4&&d0[i]>t&&d0[i]<20){t=d0[i];D.g=i;}});const G0=C[D.g];
+ // 빙글빙글 도는 길 몇 개 (지름길이 되지 않는 곳만)
+ for(let n=0,q=0;n<5&&q<200;q++){const a=r()*C.length|0,l=nb(C[a]),b=l[r()*l.length|0];if(a===D.g||b===D.g||C[a].e.includes(b)||Math.abs(d0[a]-d0[b])>6)continue;link(a,b);n++;}
+ G0.q=8;G0.y=Math.max(G0.y,14);C[S0].q=5;D.lm=[k,G0.x,G0.y-1];D.far=far()[D.g];
+ // 길: 가운데가 휘어진 선
+ D.way=E.map(([a,b])=>{const A=C[a],B=C[b],hz=A.j===B.j,m=(r()-.5)*7;return{p:[A.x,A.y,(A.x+B.x)/2+(hz?0:m),(A.y+B.y)/2+(hz?m:0),B.x,B.y],q:2.3+r()*.9,road:r()<D.road};}).concat({p:[52,76,52,80,52,84],q:3.2,road:true});
+ D.room2=C;D.nook=C.filter((c,i)=>c.e.length===1&&i!==D.g&&i!==S0).map(c=>[c.x,c.y]);
+ D.pr=[];C.forEach((c,i)=>{const n=i===S0?0:i===D.g?4:c.e.length===1?3:r()<.55?1:0,t=D.deco[r()*D.deco.length|0],o=r()*6.28;for(let a=0;a<n;a++){const q=i===D.g?6.6:c.q-.9,f=i===D.g?[.35,2.79,1.1,2.04][a]:o+a*2.1;D.pr.push([i===D.g?D.deco[0]:t,c.x+Math.cos(f)*q,c.y+Math.sin(f)*q]);}});
+ D.wat=[];for(let n=0;n<D.wet;n++)D.wat.push([8.5+(1+(r()*(nx-1)|0))*14.5-7.2,13.5+(1+(r()*(ny-1)|0))*12.5-6.2,5+r()*4,4+r()*3]);}
 // 구조물: hw 반너비·d 깊이(막힌 칸), sc 2D 크기, h 이름표 높이, t 살펴보기 글
 const LMK={
  frost:{n:'얼음 수정굴',hw:4.4,d:5,sc:.9,h:112,t:'얼음이 몇 겹이나 쌓여 만들어진 굴이에요.\n안쪽에서 작은 방울 소리가 들려요…'},
@@ -212,7 +219,7 @@ const LMK={
  lava:{n:'불꽃의 문',hw:4,d:3.4,sc:1,h:96,t:'꺼지지 않는 불이 타오르는 문이에요.\n가까이 가면 볼이 노릇노릇해져요.'},
  moon:{n:'달의 제단',hw:4.4,d:4,sc:1,h:112,t:'낮에도 달이 떠 있는 제단이에요.\n호수에 비친 달이 살짝 윙크했어요.'},
  mill:{n:'바람 풍차',hw:1.7,d:2.6,sc:.95,h:132,t:'바람이 없어도 도는 풍차예요.\n누가 날개를 밀어 주고 있는 걸까요?'}};
-for(const k in RGN){const D=RGN[k];MAPS['sp_'+k]=Object.assign({w:60,h:50,safe:1,sp:k,start:[30,36.5],path:[],spawn:[],port:[[30,45,'@',0,0,'정령의 숲 지도']]},D);}
+for(const k in RGN){const D=RGN[k];maze(k,D);MAPS['sp_'+k]=Object.assign({w:MZ.w,h:MZ.h,th:k,mz:1,safe:1,sp:k,start:[52,75],path:[],spawn:[],port:[[52,83.4,'@',0,0,'정령의 숲 지도']]},D);}
 const TIPS=['적이 공격하기 직전에 대쉬하면 안 맞아요!','바닥의 빨간 원은 보스 공격이에요. 바로 벗어나세요!','안 쓰는 재료는 상점에 팔거나 대장간에서 장비로 만들어요.','마법 도서관의 스킬북은 Lv12부터 배울 수 있어요.','보스는 쓰러뜨린 뒤 1분이 지나면 다시 나타나요.'];
 // ======================= 기본 도구 =======================
 const $=i=>document.getElementById(i),T=16,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=(v,a,b)=>v<a?a:v>b?b:v,hy=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=n=>Math.floor(n).toLocaleString('ko-KR');
@@ -290,21 +297,22 @@ function big(k){return spr('B'+k,64,64,g=>{if(k==='king'){E(g,32,42,26,20,'#1c0a
 const TH={grass:['#a8d184','#9bc678','#bfe09a','#edcf9a','#dcb97d'],cave:['#6b3f4f','#623848','#774a5a','#6b3f4f','#5a3040'],ash:['#a89a8e','#9c8d82','#b6a99c','#8a7a72','#7b6b64'],snow:['#eef6fb','#e2eef6','#ffffff','#cfdfec','#bfd2e2']};
 // ======================= 맵 =======================
 const MC={};
-function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:new Uint8Array(D.w*D.h),ob:[],bossAt:-99},D),{w,h}=D,G=new Uint8Array(w*h);let s=k.length*977+w;const r=()=>(s=(s*16807+11)%2147483647)/2147483647,at=(x,y)=>x<0||y<0||x>=w||y>=h?3:G[y*w+x];
+function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:new Uint8Array(D.w*D.h),ob:[],bossAt:-99},D),{w,h}=D,G=new Uint8Array(w*h),spine=new Uint8Array(w*h);let s=k.length*977+w+(D.seed||0)*131;const r=()=>(s=(s*16807+11)%2147483647)/2147483647,at=(x,y)=>x<0||y<0||x>=w||y>=h?3:G[y*w+x];
  if(D.img){m.mk=ART.mk;m.bg=IV;for(let y=0;y<h;y++)for(let x=0;x<w;x++)m.so[y*w+x]=+m.mk[y*2+1][x*2+1];
   for(const[n,x,y,l]of ART.ob){const i=art(n);m.ob.push({n,x,y:y-1,i,dx:i.width/2,dy:i.height-1,l:l&&D.name[l]});}return MC[k]=m;}
  const box=(a,b,c,d,v)=>{for(let y=Math.max(0,b);y<Math.min(h,d);y++)for(let x=Math.max(0,a);x<Math.min(w,c);x++)G[y*w+x]=v;};
  if(D.room){G.fill(3);for(const q of D.room)box(q[0],q[1],q[0]+q[2],q[1]+q[3],0);for(const q of D.hall)box(...q,0);for(const q of D.path||[])box(...q,1);}
  else{for(const q of D.path)box(...q,1);for(const[x,y,a,b]of D.pond||[])for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(Math.hypot((i-a/2+.5)/(a/2),(j-b/2+.5)/(b/2))<1)G[(y+j)*w+x+i]=2;
-  for(const[x,y,a,b]of D.hill||[])for(let j=-b;j<=b;j++)for(let i=-a;i<=a;i++)if(x+i>=0&&x+i<w&&y+j>=0&&y+j<h&&Math.hypot(i/a,j/b)+(r()-.5)*.1<1)G[(y+j)*w+x+i]=4;
-  const disc=(x,y,q)=>{for(let j=Math.floor(y-q);j<=y+q;j++)for(let i=Math.floor(x-q);i<=x+q;i++)if(i>=0&&j>=0&&i<w&&j<h&&Math.hypot(i+.5-x,j+.5-y)<q)G[j*w+i]=1;};
-  for(const q of D.trail||[])for(let i=0;i+3<q.length;i+=2){const n=Math.ceil(Math.hypot(q[i+2]-q[i],q[i+3]-q[i+1])*2);for(let t=0;t<=n;t++){const f=t/n,e=f*f*(3-2*f);disc(q[i]+(q[i+2]-q[i])*e,q[i+1]+(q[i+3]-q[i+1])*f,1.35);}}
-  for(const[x,y,q]of D.plaza||[])disc(x,y,q);
+  if(D.mz){const disc=(x,y,q,v,f)=>{for(let j=Math.floor(y-q);j<=y+q;j++)for(let i=Math.floor(x-q);i<=x+q;i++)if(i>1&&j>3&&i<w-2&&j<h-3&&Math.hypot(i+.5-x,j+.5-y)<q+(f?(r()-.5)*.9:0))v==='s'?spine[j*w+i]=1:G[j*w+i]=v;},along=(W,f)=>{const[a,b,c,d,e,z]=W.p;for(let i=0;i<=40;i++){const t=i/40,u=1-t;f(u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*z);}};
+   G.fill(4);for(const W of D.way)along(W,(x,y)=>{disc(x,y,W.q,0);disc(x,y,1.4,'s');});for(const c of D.room2)disc(c.x,c.y,c.q,0,1);for(const W of D.way)if(W.road)along(W,(x,y)=>disc(x,y,1.35,1));disc(D.lm[1],D.lm[2]+2.5,4.2,1);
+   // 벽 안쪽을 물로: 길에서 한 칸 떨어진 벽만 바꾼다 (지나갈 수 없는 건 그대로)
+   const dry=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const v=at(x+a,y+b);if(v===0||v===1)return true;}return false;};for(const[X,Y,a,b]of D.wat){const L=[];for(let y=Math.floor(Y-b);y<Y+b;y++)for(let x=Math.floor(X-a);x<X+a;x++)if(x>2&&y>4&&x<w-3&&y<h-4&&at(x,y)===4&&Math.hypot((x-X)/a,(y-Y)/b)<1&&!dry(x,y))L.push(y*w+x);if(L.length>9)for(const i of L)G[i]=2;}}
   box(0,2,w,4,4);box(0,h-3,w,h-1,4);}
- const keep=(x,y)=>(D.sp&&Math.hypot(D.start[0]-x-.5,D.start[1]-y-.5)<3.5)||D.port.some(p=>Math.hypot(p[0]-x-.5,p[1]-y-.5)<4)||(D.boss&&Math.hypot(D.boss[1]-x,D.boss[2]-y)<7)||(D.lm&&Math.abs(D.lm[1]-x-.5)<(LMK[D.lm[0]].hw||3)+3&&y>D.lm[2]-9&&y<D.lm[2]+3)||(D.pr||[]).some(q=>Math.abs(q[1]-x-.5)<2.2&&Math.abs(q[2]-y-.5)<2),near1=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if(at(x+a,y+b)===1||at(x+a,y+b)===2)return true;return false;};
+ const keep=(x,y)=>spine[y*w+x]||(D.sp&&Math.hypot(D.start[0]-x-.5,D.start[1]-y-.5)<3.5)||D.port.some(p=>Math.hypot(p[0]-x-.5,p[1]-y-.5)<4)||(D.boss&&Math.hypot(D.boss[1]-x,D.boss[2]-y)<7)||(D.lm&&Math.abs(D.lm[1]-x-.5)<(LMK[D.lm[0]].hw||3)+3&&y>D.lm[2]-9&&y<D.lm[2]+3)||(D.pr||[]).some(q=>Math.abs(q[1]-x-.5)<2.2&&Math.abs(q[2]-y-.5)<2),near1=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if(at(x+a,y+b)===1||at(x+a,y+b)===2)return true;return false;};
  const so=(x,y)=>{if(x>=0&&y>=0&&x<w&&y<h)m.so[y*w+x]=1;},th=D.th,put=(n,x,y,l)=>{const i=art(n);m.ob.push({n,x,y,i,dx:i.width/2,dy:i.height-3,l});},deco=[];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=G[y*w+x];if(v>1)so(x,y);if(D.room){if(!v&&r()<.02)deco.push([r()<.5?'fl':'ro',x,y]);continue;}
   const e=x<1||y<2||x>=w-1||y>=h-1;if(e&&v!==1){so(x,y);if(y<2?y===1&&(x+1)%3===0:y>=h-1?x%5===0:y>4&&y%3===0)put(th+(r()<.7?'_t0':'_t1'),x*T+8+r()*8-4,y*T+14);}
+  else if(D.mz&&v===4&&!e&&r()<.3&&at(x,y+1)===4&&at(x,y+2)===4&&at(x,y-1)===4&&at(x-1,y)===4&&at(x+1,y)===4){put(th+(r()<.6?'_t0':'_t1'),x*T+8,y*T+14);m.ob[m.ob.length-1].f2=1;}
   else if(!v&&!keep(x,y)){if(r()<D.tree&&!near1(x,y)){so(x,y);put(th+(r()<.45?'_t0':r()<.7?'_t1':'_bu'),x*T+8,y*T+14);}else if(r()<.035&&!near1(x,y))deco.push([r()<.75?'fl':'ro',x,y]);}}
  for(const p of D.port){const x=p[0]<2?2.6:p[0]>w-2?w-2.6:p[0]+1.7,y=p[1]-1.3;if(!D.room){put(th+'_sg',x*T,y*T+6);so(x|0,y|0);}else for(const a of[-2,2]){put('l0',(p[0]+a)*T,p[1]*T-4);so(p[0]+a|0,p[1]-.5|0);}}
  if(D.lm){const[n,x,y]=D.lm,q=LMK[n],fill=(a,b)=>{for(let j=Math.ceil(y-q.d);j<y;j++)for(let i=Math.floor(a);i<b;i++)so(i,j);};put('x_'+n,x*T,y*T,q.n);Object.assign(m.ob[m.ob.length-1],{lh:q.h,dy:art('x_'+n).height-4});if(q.gate){fill(x-q.gate-.5,x-q.gate+.5);fill(x+q.gate-.5,x+q.gate+.5);}else fill(x-q.hw,x+q.hw);}
@@ -313,7 +321,7 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
  const c=document.createElement('canvas');c.width=w*T;c.height=h*T;const q=c.getContext('2d'),TL=art(th+'_tl'),CL=art(th+'_cl'),tile=(X,Y,v)=>q.drawImage(TL,(r()*8|0)*16,v?16:0,16,16,X,Y,16,16),WA={grass:['#4cb4ee','#2f86c6','#8a7f78'],ash:['#6f8790','#4f646e','#5a4c48'],snow:['#a6def8','#7ab8de','#8fa6c4'],cave:['#7b3a50','#5a2438','#3a1526'],frost:['#a8e4fa','#7cc4ea','#7c9cc8'],sakura:['#58b8ee','#3a8ccc','#7a8a80'],storm:['#6a5cc0','#463a90','#2c2450'],desert:['#40b4f0','#2a88cc','#a07848'],crys:['#58b4ff','#3c84e0','#5c5490'],elder:['#48c8f0','#2c90c8','#38604c'],lava:['#ffb040','#f06020','#501c18'],moon:['#3a64e0','#2444a8','#1c2860'],mill:['#4cb4ee','#2f86c6','#8a7f78']}[th];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=G[y*w+x],X=x*T,Y=y*T;
   if(v===3){if(at(x,y+1)!==3){q.drawImage(CL,(x%4)*16,10,16,16,X,Y,16,16);R(q,X,Y,T,2,'#2a1024');R(q,X,Y+14,T,2,'#2a102466');}else{R(q,X,Y,T,T,'#2a1024');if(r()<.25)R(q,X+r()*12|0,Y+r()*12|0,3,2,'#3b1a33');}continue;}
-  if(v===4){q.drawImage(CL,(x%4)*16,at(x,y-1)===4?16:0,16,16,X,Y,16,16);continue;}
+  if(v===4&&D.mz&&at(x,y+1)===4&&at(x,y+2)===4){tile(X,Y,0);R(q,X,Y,T,T,'#0b143038');continue;}if(v===4){q.drawImage(CL,(x%4)*16,at(x,y-1)===4?16:0,16,16,X,Y,16,16);continue;}
   if(v===2){tile(X,Y,0);const n=at(x,y-1)!==2,l=at(x-1,y)!==2,e=at(x+1,y)!==2,b=at(x,y+1)!==2;R(q,X+(l?2:0),Y+(n?2:0),T-(l?2:0)-(e?2:0),T-(n?2:0)-(b?2:0),WA[2]);R(q,X+(l?4:0),Y+(n?4:0),T-(l?4:0)-(e?4:0),T-(n?4:0)-(b?4:0),WA[1]);R(q,X+(l?5:0),Y+(n?8:0),T-(l?5:0)-(e?5:0),T-(n?8:0)-(b?5:0),WA[0]);if(r()<.35)R(q,X+4+r()*6|0,Y+9+r()*4|0,5,1,'#e8fbff');continue;}
   tile(X,Y,v===1);if(v===1){const gr=(a,b,W,H)=>q.drawImage(TL,(r()*7|0)*16+2,2,W,H,X+a,Y+b,W,H);for(let i=0;i<16;i+=3){if(at(x,y-1)===0)gr(i,0,3,1+r()*3|0);if(at(x,y+1)===0){const d=1+r()*3|0;gr(i,16-d,3,d);}if(at(x-1,y)===0)gr(0,i,1+r()*3|0,3);if(at(x+1,y)===0){const d=1+r()*3|0;gr(16-d,i,d,3);}}}}
  m.G=G;m.deco=deco;m.bg0=document.createElement('canvas');m.bg0.width=c.width;m.bg0.height=c.height;m.bg0.getContext('2d').drawImage(c,0,0);
@@ -322,7 +330,7 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
 const solid=(x,y)=>{if(map.mk)return x<0||y<0||x>=map.w*T||y>=map.h*T||map.mk[y>>3][x>>3]==='1';const a=x/T|0,b=y/T|0;return x<0||y<0||a>=map.w||b>=map.h||map.so[b*map.w+a];};
 const hitW=(x,y,r)=>solid(x-r,y-r*.6)||solid(x+r,y-r*.6)||solid(x-r,y+r*.6)||solid(x+r,y+r*.6);
 function mv(e,dx,dy,r){if(!hitW(e.x+dx,e.y,r))e.x+=dx;if(!hitW(e.x,e.y+dy,r))e.y+=dy;}
-function enter(k,x,y){const was=map;map=getMap(k);P.map=k;const s=map.start;P.x=(x==null?s[0]:x)*T;P.y=(y==null?s[1]:y)*T;mobs=[];shots=[];fx=[];txt=[];drop=[];zones=[];tm=[];map.spT=map.spawn.map(()=>-9);L.bz=0;
+function enter(k,x,y){const was=map;for(const q in MC)if(MAPS[q].sp&&q!==k){for(const c of[MC[q].bg,MC[q].bg0])c.width=c.height=1;delete MC[q];}/* 숲 지도는 커서 지금 있는 곳만 기억한다 */map=getMap(k);P.map=k;const s=map.start;P.x=(x==null?s[0]:x)*T;P.y=(y==null?s[1]:y)*T;mobs=[];shots=[];fx=[];txt=[];drop=[];zones=[];tm=[];map.spT=map.spawn.map(()=>-9);L.bz=0;
  if(map.boss&&gt-map.bossAt>60)spawn(map.boss[0],map.boss[1]*T,map.boss[2]*T);cam.x=P.x-VW/2;cam.y=P.y-VH/2;if(!was)cam3.a=-Math.PI/2;else{$('fade').classList.remove('go');void $('fade').offsetWidth;$('fade').classList.add('go');}if(V3)V3.snap=1;$('mn').firstElementChild.textContent=map.n;if(was)toast(map.n);music(k);save();hud();}
 const BZ=13*T; // 보스 자리 반지름
 function spawn(k,x,y,sum){const b=MOBS[k],L=b.lv,B=b.boss;const hp=Math.round((14+14*L+.3*L*L)*(B?48:1));const e={k,b,x,y,hx:x,hy:y,r:b.r||8,hp,max:hp,atk:(6+2.5*L)*(B?1.3:b.ranged?.85:1),cd:rnd(.5,1.5),wu:0,an:rnd(0,9),slow:0,burn:0,hit:0,fx:1,wt:0,wx:0,wy:0,on:0,sum,pt:3,ph:0};mobs.push(e);return e;}
@@ -565,7 +573,7 @@ function make3D(){const X=THREE,C=c=>new X.Color(c),cvs=document.createElement('
   const gt3=tex(vil?px(w*T,h*T,q=>q.drawImage(IG,0,0)):m.bg0),gr=new X.Mesh(new X.PlaneGeometry(w,h).rotateX(-Math.PI/2),new X.MeshLambertMaterial({map:gt3}));gt3.generateMipmaps=true;gr.position.set(w/2,0,h/2);gr.receiveShadow=true;gr.userData.own=1;stat.add(gr);
   // 나무·꽃·바위는 한꺼번에 그린다
   const I={},put=(k0,g,mat,x,z,s2,y,ro)=>{const key=k0+'|'+Math.floor(x/18)+','+Math.floor(z/18);(I[key]=I[key]||{k0,g,mat,l:[]}).l.push([x,y==null?wallH(x,z):y,z,s2,ro]);},tree=(k2,x,z,s2,y)=>{put(th+k2,treeG(th,k2),vc,x,z,s2,y);};let sd=w*31+h;const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647;
-  for(const o of m.ob){const x=o.x/T,z=(o.y+1)/T,n=o.n||'';if(n.startsWith('x_')){const g=new X.Group();LM3[n.slice(2)](g);g.position.set(x,0,z);g.traverse(e=>{e.userData.lm=1;});stat.add(g);}
+  for(const o of m.ob){if(o.f2)continue;/* 2D에서만 쓰는 벽 위 나무 */const x=o.x/T,z=(o.y+1)/T,n=o.n||'';if(n.startsWith('x_')){const g=new X.Group();LM3[n.slice(2)](g);g.position.set(x,0,z);g.traverse(e=>{e.userData.lm=1;});stat.add(g);}
    else if(n.startsWith('p_')){const q=n.slice(2).split('.')[0];put(n,geo('pr'+n,()=>PR3[q](th)),PLIT[q]?vcg:vc,x,z-.25,1,0,q==='fen'||q==='arch'||q==='hay'?0:null);}
    else if(n.startsWith('h_')){const e=house(n.slice(2));e.position.set(x,0,z-1.35);stat.add(e);solidB.push([x-2.2,z-2.9,x+2.2,z+.2,3.6]);}
    else if(/^l\d/.test(n)){const g=new X.Group(),d=mt('#2f3350');g.add(M(cyl,d,[0,.1,0],[.24,.2,.24]),M(cyl,d,[0,1.05,0],[.06,1.9,.06]),M(box,bas('#ffd873'),[0,2.15,0],[.3,.36,.3]),M(con,d,[0,2.46,0],[.32,.28,.32]),M(box,d,[0,1.96,0],[.38,.06,.38]),M(sph,bas('#ffe9a0',.22),[0,2.15,0],.48));g.position.set(x,wallH(x,z),z-.1);stat.add(g);}
