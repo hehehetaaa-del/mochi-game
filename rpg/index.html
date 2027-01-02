@@ -185,14 +185,14 @@ const MAPS={
   port:[[47.5,15.5,'field',2.5,28,'콩고물 들판'],[24,.6,'',0,0,'북쪽 길 (준비 중)'],[24,31.4,'@',0,0,'정령의 숲']],spawn:[],pond:[]},
  // spawn: [몬스터, 왼쪽, 위, 오른쪽, 아래, 동시에 나오는 최대 수]
  field:{n:'콩고물 들판',w:104,h:58,th:'grass',start:[3,28],tree:.02,path:[[0,27,64,29],[62,11,64,48],[62,11,96,13],[62,46,104,48]],pond:[[20,38,11,7],[40,8,9,6],[76,27,10,7]],
-  port:[[0.5,28,'village',45.6,15.5,'달떡마을'],[96,12,'cave',24,60.5,'팥앙금 동굴 Lv8'],[103,47,'ruin',3,47,'그을린 폐허 Lv14']],spawn:[['jelly',6,6,34,52,6],['skewer',37,7,60,52,6],['chest',67,16,99,43,6]]},
+  port:[[0.5,28,'village',45.6,15.5,'달떡마을'],[96,12,'cave',24,60.5,'팥앙금 동굴 Lv8'],[103,47,'ruin',3,47,'그을린 폐허 Lv14']],spawn:[['jelly',6,6,34,52,12],['skewer',37,7,60,52,10],['chest',67,16,99,43,10]]},
  // 동굴: 커다란 사각형 방 하나. 아래가 입구, 가운데가 사냥터, 맨 위(path 칸)가 보스 자리
  cave:{n:'팥앙금 동굴',w:48,h:66,th:'cave',dark:1,start:[24,60.5],room:[[2,3,44,60]],hall:[],path:[[12,3,36,19]],lamp:[[12,20],[36,20],[4,12],[43,12],[4,30],[43,30],[4,42],[43,42],[4,54],[43,54]],
-  port:[[24,62.4,'field',93.5,12.5,'콩고물 들판']],spawn:[['cookie',5,40,43,56,5],['burnt',5,27,43,40,4]],boss:['king',24,9]},
+  port:[[24,62.4,'field',93.5,12.5,'콩고물 들판']],spawn:[['cookie',5,40,43,56,9],['burnt',5,27,43,40,7]],boss:['king',24,9]},
  ruin:{n:'그을린 폐허',w:90,h:58,th:'ash',start:[3,47],tree:.022,path:[[0,46,48,48],[46,7,48,48],[46,7,84,9]],pond:[],
-  port:[[0.5,47,'field',100.5,47,'콩고물 들판'],[84,8,'snow',3,47,'우유빛 설산 Lv20',20]],spawn:[['crust',6,7,43,43,7],['pepper',51,13,85,53,7]]},
+  port:[[0.5,47,'field',100.5,47,'콩고물 들판'],[84,8,'snow',3,47,'우유빛 설산 Lv20',20]],spawn:[['crust',6,7,43,43,14],['pepper',51,13,85,53,13]]},
  snow:{n:'우유빛 설산',w:92,h:60,th:'snow',start:[3,47],tree:.02,path:[[0,46,54,48],[52,13,54,48],[52,13,74,15]],pond:[[14,12,12,8]],
-  port:[[0.5,47,'ruin',81,8.4,'그을린 폐허']],spawn:[['snow',6,22,49,55,7],['bat',57,28,87,55,6]],boss:['yeti',80,11]}};
+  port:[[0.5,47,'ruin',81,8.4,'그을린 폐허']],spawn:[['snow',6,22,49,55,14],['bat',57,28,87,55,10]],boss:['yeti',80,11]}};
 // ======================= 정령의 숲 (그림: 사용자) =======================
 // 지도 그림(spirit.webp)에서 지역을 누르면 그곳으로 간다. at: 그림에서의 가운데 자리(%). seed: 길 모양
 // wet: 벽 대신 물(용암·얼음)로 막힌 곳의 수, deco: 막다른 길과 빈터에 놓는 장식, road: 눈에 보이는 길의 비율, tree: 빈터의 나무
@@ -417,7 +417,7 @@ function step(dt){gt+=dt;for(const k of['ac','dcd','inv','guard','fast','at','pc
   P.hp=Math.min(S.hp,P.hp+(S.hp*.006*S.reg+(map.safe?S.hp*.04:0))*dt);P.mp=Math.min(S.mp,P.mp+(S.mp*.022*S.reg+1+(map.safe?S.mp*.05:0))*dt);
   for(const p of map.port)if(Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<13){if(p[6]&&P.lv<p[6]){if(!L.pw||gt-L.pw>3){L.pw=gt;toast('Lv'+p[6]+'부터 들어갈 수 있어요');}}else if(!p[2]){if(!L.pw||gt-L.pw>4){L.pw=gt;toast('이 길은 아직 막혀 있어요. 새로운 지역을 준비하고 있어요');}}else if(p[2]==='@'){if(!L.wm){L.wm=1;openWorld();return;}}else{enter(p[2],p[3],p[4]);return;}}if(L.wm&&!map.port.some(p=>p[2]==='@'&&Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<20))L.wm=0;
   near=null;for(const n of map.npc||[])if(Math.hypot(n[0]*T-P.x,n[1]*T-P.y)<26)near=n;if(map.lm){const[k,x,y]=map.lm,q=LMK[k],dx=Math.abs(P.x/T-x),dy=P.y/T-y;if(dx<(q.hw||q.gate)+1.2&&dy>-q.d-1.5&&dy<2.6)near=[x,y,'@look',q.n+' 살펴보기'];}}
- map.spawn.forEach((s,i)=>{map.spT[i]-=dt;if(map.spT[i]>0)return;const first=map.spT[i]<-5,have=mobs.filter(e=>!e.dead&&e.sz===i).length;map.spT[i]=4;const n=first?s[5]:Math.min(1,s[5]-have);for(let k=0;k<n;k++)for(let q=0;q<40;q++){const x=rnd(s[1],s[3])*T,y=rnd(s[2],s[4])*T;if(!hitW(x,y,7)&&Math.hypot(x-P.x,y-P.y)>120&&!mobs.some(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<80)){spawn(s[0],x,y).sz=i;break;}}});
+ map.spawn.forEach((s,i)=>{map.spT[i]-=dt;if(map.spT[i]>0)return;const first=map.spT[i]<-5,have=mobs.filter(e=>!e.dead&&e.sz===i).length;map.spT[i]=2.5;const n=first?s[5]:Math.min(1,s[5]-have);for(let k=0;k<n;k++)for(let q=0;q<40;q++){const x=rnd(s[1],s[3])*T,y=rnd(s[2],s[4])*T;if(!hitW(x,y,7)&&Math.hypot(x-P.x,y-P.y)>120&&!mobs.some(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<64)){spawn(s[0],x,y).sz=i;break;}}});
  for(const e of mobs){if(e.dead)continue;e.an+=dt*6;if(e.hit>0)e.hit-=dt;if(e.slow>0)e.slow-=dt;if(e.on>0)e.on-=dt;if(e.burn>0){e.burn-=dt;e.bt=(e.bt||0)-dt;if(e.bt<=0){e.bt=.5;const d=Math.ceil(e.bd);e.hp-=d;num(e.x,e.y-20,d,'#ff9a5c');if(e.hp<=0){die(e);continue;}}}
   const d=hy(e,P),B=e.b.boss,inz=!B||Math.hypot(P.x-e.hx,P.y-e.hy)<BZ,see=!L.dead&&inz&&(d<(B?130:78)||e.on>0)&&d<260,v=e.b.v*(e.slow>0?.4:1)*(e.ph?1.25:1);e.cd-=dt;
   if(B){if(inz&&!L.bz&&!L.dead)toast(e.b.n+'의 자리예요! 나가면 쫓아오지 않아요');L.bz=inz;}if(B&&see){e.seen=1;if(!e.sum)bossAI(e,dt);}
