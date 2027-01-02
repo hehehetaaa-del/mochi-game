@@ -393,7 +393,7 @@ function cast(i){const id=P.slot[i],s=SK[id];if(!s){toast('메뉴 → 스킬에�
  if(s.t==='buff'){if(s.guard)L.guard=s.guard;if(s.fast)L.fast=s.fast;if(s.inv)L.inv=s.inv;if(s.heal){const h=Math.round(S.hp*s.heal*(1+.1*(lv-1)));P.hp=Math.min(S.hp,P.hp+h);num(P.x,P.y-20,'+'+N(h),'#9bf0a8',1);}ring(P.x,P.y-6,24,'#ffd25e');}hud();}
 const LEAP=.52; // 대쉬: 포물선으로 멀리 뛴다 (뛰는 동안 무적)
 function dash(){if(L.dcd>0||L.dead||L.dash>0)return;L.dcd=1.5;L.dash=L.jmp=LEAP;const m=inp();if(m.x||m.y){const d=Math.hypot(m.x,m.y);L.dx=m.x/d;L.dy=m.y/d;}else{L.dx=Math.cos(L.ang);L.dy=Math.sin(L.ang);}if(!locked())L.ang=Math.atan2(L.dy,L.dx);L.dm=0;L.at=0;snd('jump');ring(P.x,P.y-3,15,'#fff');for(let i=0;i<12;i++)fx.push({x:P.x,y:P.y-2,vx:-L.dx*rnd(20,70)+rnd(-30,30),vy:rnd(-45,0),l:.4,c:i%2?'#fff':'#e9dcc0',s:2});}
-const leapH=()=>L.jmp>0?Math.sin(Math.PI*(1-L.jmp/LEAP))*38:0;
+const leapH=()=>L.jmp>0?Math.sin(Math.PI*(1-L.jmp/LEAP))*14:0;
 function land(){ring(P.x,P.y-3,24,'#fff');ring(P.x,P.y-3,15,COL[P.cls][0]);for(let i=0;i<18;i++){const a=i*.349;fx.push({x:P.x+Math.cos(a)*6,y:P.y-2,vx:Math.cos(a)*85,vy:rnd(-50,-12),l:.42,c:i%3?'#fff':'#e9dcc0',s:2});}shake=Math.max(shake,.12);L.sq=.18;snd('land');}
 function pot(k){if(L.dead||L.pc>0)return;if(!P.pot[k]){toast('물약이 없어요. 상점에서 살 수 있어요');return;}if(P[k]>=S[k]){toast('이미 가득 찼어요');return;}P.pot[k]--;L.pc=2;const h=Math.round(S[k]*.4);P[k]=Math.min(S[k],P[k]+h);num(P.x,P.y-20,'+'+N(h),k==='hp'?'#9bf0a8':'#a8d0ff',1);snd('coin');hud();}
 function warn(x,y,r,t,d){zones.push({foe:1,x,y,r,l:t,m0:t,d});}
