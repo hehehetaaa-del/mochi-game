@@ -403,12 +403,13 @@ function cast(i){const id=P.slot[i],s=SK[id];if(!s){toast('메뉴 → 스킬에�
  if(s.t==='chain'){let x=P.x,y=P.y-8;const h=new Set();for(let n=0;n<s.k;n++){let b=null,d=n?80:150;for(const q of mobs)if(!q.dead&&!h.has(q)){const w=Math.hypot(q.x-x,q.y-y);if(w<d){d=w;b=q;}}if(!b)break;h.add(b);fx.push({bolt:1,x,y,x2:b.x,y2:b.y-8,l:.25,m:.25,c:s.c});x=b.x;y=b.y-8;hurt(b,s.m,o);}}
  if(s.t==='zone')zones.push({x:tx,y:ty,r:s.r,l:s.dur,t:0,m:s.m,o,c:s.c});
  if(s.t==='buff'){if(s.guard)L.guard=s.guard;if(s.fast)L.fast=s.fast;if(s.inv)L.inv=s.inv;if(s.heal){const h=Math.round(S.hp*s.heal*(1+.1*(lv-1)));P.hp=Math.min(S.hp,P.hp+h);num(P.x,P.y-20,'+'+N(h),'#9bf0a8',1);}ring(P.x,P.y-6,24,'#ffd25e');}hud();}
-const LEAP=.52,LONG=.42,DQ=100; // 대쉬: 포물선으로 멀리 뛴다 (뛰는 동안 무적). 진화하면(P.dv) 누르고 있을 때 LONG초 더 난다
+const LEAP=.52,LONG=.42,DQ=100,WEAK=.6; // 진화하기 전에는 LEAP의 WEAK배만 난다 (거리 40% 짧게, 사용자 요청)
+ // 대쉬: 포물선으로 멀리 뛴다 (뛰는 동안 무적). 진화하면(P.dv) 누르고 있을 때 LONG초 더 난다
 let dashHeld=false;const dashCd=()=>P.dv?1:1.5;
 // 뛰기의 진행 0~1. 길게 뛸 때는 꼭대기(.5)에서 머물다 내려온다
-const leapQ=()=>L.jmp<=0?0:L.jt>LEAP?(L.jt-L.jmp<LEAP/2?(L.jt-L.jmp)/LEAP:L.jmp<LEAP/2?1-L.jmp/LEAP:.5):1-L.jmp/LEAP;
-function evolve(){P.dv=1;P.dq=0;snd('boss');shake=.3;toast('대쉬가 진화했어요! 쿨타임 1초 · 길게 누르면 더 멀리');for(let i=0;i<50;i++){const a=i*.126;fx.push({x:P.x+Math.cos(a)*8,y:P.y-6,vx:Math.cos(a)*rnd(50,120),vy:rnd(-130,-20),l:rnd(.6,1.2),c:i%3?'#8ff0ff':'#fff',s:2});}ring(P.x,P.y-3,40,'#8ff0ff');save();}
-function dash(){if(L.dcd>0||L.dead||L.dash>0)return;L.dcd=dashCd();L.dash=L.jmp=L.jt=LEAP;if(P.dq&&!P.dv&&++P.dc>=DQ)evolve();const m=inp();if(m.x||m.y){const d=Math.hypot(m.x,m.y);L.dx=m.x/d;L.dy=m.y/d;}else{L.dx=Math.cos(L.ang);L.dy=Math.sin(L.ang);}if(!locked())L.ang=Math.atan2(L.dy,L.dx);L.dm=0;L.at=0;snd('jump');ring(P.x,P.y-3,15,'#fff');for(let i=0;i<12;i++)fx.push({x:P.x,y:P.y-2,vx:-L.dx*rnd(20,70)+rnd(-30,30),vy:rnd(-45,0),l:.4,c:i%2?'#fff':'#e9dcc0',s:2});}
+const leapQ=()=>L.jmp<=0?0:L.jt>LEAP?(L.jt-L.jmp<LEAP/2?(L.jt-L.jmp)/LEAP:L.jmp<LEAP/2?1-L.jmp/LEAP:.5):1-L.jmp/L.lb;
+function evolve(){P.dv=1;P.dq=0;snd('boss');shake=.3;toast('대쉬가 진화했어요! 쿨타임 1초 · 더 멀리 · 길게 누르면 더더 멀리');for(let i=0;i<50;i++){const a=i*.126;fx.push({x:P.x+Math.cos(a)*8,y:P.y-6,vx:Math.cos(a)*rnd(50,120),vy:rnd(-130,-20),l:rnd(.6,1.2),c:i%3?'#8ff0ff':'#fff',s:2});}ring(P.x,P.y-3,40,'#8ff0ff');save();}
+function dash(){if(L.dcd>0||L.dead||L.dash>0)return;L.dcd=dashCd();L.dash=L.jmp=L.jt=L.lb=P.dv?LEAP:LEAP*WEAK;if(P.dq&&!P.dv&&++P.dc>=DQ)evolve();const m=inp();if(m.x||m.y){const d=Math.hypot(m.x,m.y);L.dx=m.x/d;L.dy=m.y/d;}else{L.dx=Math.cos(L.ang);L.dy=Math.sin(L.ang);}if(!locked())L.ang=Math.atan2(L.dy,L.dx);L.dm=0;L.at=0;snd('jump');ring(P.x,P.y-3,15,'#fff');for(let i=0;i<12;i++)fx.push({x:P.x,y:P.y-2,vx:-L.dx*rnd(20,70)+rnd(-30,30),vy:rnd(-45,0),l:.4,c:i%2?'#fff':'#e9dcc0',s:2});}
 const leapH=()=>L.jmp>0?Math.sin(Math.PI*leapQ())*14:0;
 function land(){ring(P.x,P.y-3,24,'#fff');ring(P.x,P.y-3,15,COL[P.cls][0]);for(let i=0;i<18;i++){const a=i*.349;fx.push({x:P.x+Math.cos(a)*6,y:P.y-2,vx:Math.cos(a)*85,vy:rnd(-50,-12),l:.42,c:i%3?'#fff':'#e9dcc0',s:2});}shake=Math.max(shake,.12);L.sq=.18;snd('land');}
 function pot(k){if(L.dead||L.pc>0)return;if(!P.pot[k]){toast('물약이 없어요. 상점에서 살 수 있어요');return;}if(P[k]>=S[k]){toast('이미 가득 찼어요');return;}P.pot[k]--;L.pc=2;const h=Math.round(S[k]*.4);P[k]=Math.min(S[k],P[k]+h);num(P.x,P.y-20,'+'+N(h),k==='hp'?'#9bf0a8':'#a8d0ff',1);snd('coin');hud();}
@@ -712,8 +713,8 @@ function menu(t){TAB=t||TAB;let h='<div class="nav">'+[['st','스탯','user'],['
  open_('메뉴',h);}
 const NPC={
  chief(){const q=QUESTS[P.q.i];if(!q)return open_('촌장','<p>자네 덕분에 온 세상이 다시 말랑해졌네. 고맙네, 진정한 영웅이여!</p>');if(P.q.s===0)return open_('촌장',`<p>${q.t}</p>${row(q.n,`${MOBS[q.k].n} ${q.c}마리 · 보상 ${N(q.g)} G, 경험치 ${N(q.x)}, 물약 ${q.pot}개씩`)}<p></p>${btn('qa','','맡겨 주세요!',1,1)}`);if(P.q.c<q.c)return open_('촌장',`<p>${MOBS[q.k].n}을(를) 아직 ${q.c-P.q.c}마리 더 잡아야 하네.\n노란 화살표를 따라가게나.</p>`);open_('촌장',`<p>훌륭하네! 역시 내 눈이 틀리지 않았어.</p>${btn('qd','','보상 받기',1,1)}`);},
- dash(n){const info=`<h3>대쉬가 진화하면</h3>${row('쿨타임 1.5초 → 1초','더 자주 쓸 수 있어요','',gic('dash','#8fe6ff','#2a7fc0'))}${row('짧게 누르기','지금과 같은 거리를 뛰어요','',gic('dash','#a8dd8c','#4c9a4a'))}${row('길게 누르기','거의 두 배 멀리 날아가요','',gic('dash','#ffc27a','#d9762a'))}`;
-  if(P.dv)return open_('대쉬 마스터',`<p>훌륭하군! 이제 자네의 대쉬는 바람 그 자체일세.\n짧게 누르면 예전처럼, 길게 누르고 있으면 더 멀리 날아간다네.</p>${info}`);
+ dash(n){const info=`<h3>대쉬가 진화하면</h3>${row('쿨타임 1.5초 → 1초','더 자주 쓸 수 있어요','',gic('dash','#8fe6ff','#2a7fc0'))}${row('짧게 누르기','4칸 → 7칸! 지금보다 훨씬 멀리 뛰어요','',gic('dash','#a8dd8c','#4c9a4a'))}${row('길게 누르기','13칸까지 날아가요','',gic('dash','#ffc27a','#d9762a'))}`;
+  if(P.dv)return open_('대쉬 마스터',`<p>훌륭하군! 이제 자네의 대쉬는 바람 그 자체일세.\n짧게 눌러도 훨씬 멀리, 길게 누르고 있으면 그보다 더 멀리 날아간다네.</p>${info}`);
   if(P.dq)return open_('대쉬 마스터',`<p>아직 ${DQ-P.dc}번 더 뛰어야 하네. 어디서든 대쉬를 쓰면 된다네!</p>${row('대쉬 100번 사용하기',`${P.dc}/${DQ}번`)}${info}`);
   if(n!==2){open_('대쉬 마스터',`<p>오, 표지판을 잘 보고 왔군.</p>${btn('dm','2','다음',1,1)}`);const f=$('bb').onclick;$('bb').onclick=e=>{const q=$('bb').firstElementChild.lastElementChild;if(f&&q&&q.textContent)f(e);else ACT.dm(2);};return;}
   $('bb').onclick=null;open_('대쉬 마스터',`<p>너의 대쉬를 업그레이드시켜 주지.\n대쉬를 100번 사용하고 나면, 자네의 대쉬는 진화한다네.</p>${info}<div class="g2">${btn('dno','','거절')}${btn('dok','','수락',1,1)}</div>`);},
