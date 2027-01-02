@@ -4,9 +4,13 @@ const {chromium}=require(process.env.PW||'playwright'),{spawn}=require('child_pr
 const sv=spawn('node',['server/server.js'],{cwd:'/tmp/rt6',env:{PATH:process.env.PATH,PORT:'10571',GH_TOKEN:'',DATABASE_URL:''}});process.on('exit',()=>sv.kill('SIGKILL'));await new Promise(r=>setTimeout(r,1500));
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let bad=0;const T=(n,o)=>{console.log((o?'통과 ':'실패 ')+n);if(!o)bad++;};
 const U='http://localhost:10571';const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:780},hasTouch:true,isMobile:true});await c.route(/^https:/,r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>{T('오류 없음: '+e.message,0);});await p.goto(U+'/rpg/');await p.waitForTimeout(400);return p;};
-const start=async p=>{await p.tap('[data-a=new]');await p.tap('[data-a=go]');await p.tap('#ok');};const snap=p=>p.evaluate(()=>{__m.menu('set');__m.close_();});
+const start=async p=>{await p.tap('[data-a=new]');await p.tap('#ok');};const snap=p=>p.evaluate(()=>{__m.menu('set');__m.close_();});
 const r=await fetch(U+'/rpg',{redirect:'manual'});T('/rpg → /rpg/',r.status===301);
 const main=await(await fetch(U+'/')).text();T('기존 게임 첫 화면 그대로',main.includes('MochiParty'));
+const z=await mk();await z.tap('[data-a=new]');await z.waitForTimeout(200);T('고르는 화면 없이 바로 시작',await z.evaluate(()=>__m.P.cls==='novice'&&__m.map.k==='village'));await z.tap('#ok');
+await z.evaluate(()=>{const g=__m.goal();__m.P.x=g[0]*16;__m.P.y=g[1]*16+14;});await z.waitForTimeout(300);T('화살표가 전직관을 가리킴',(await z.textContent('#act')).includes('전직관'));await z.screenshot({path:'/tmp/rt6/n1.png'});await z.tap('#act');await z.screenshot({path:'/tmp/rt6/n2.png'});
+await z.tap('[data-v=bow]');await z.screenshot({path:'/tmp/rt6/n3.png'});await z.tap('[data-a=c2]');await z.waitForTimeout(250);T('전직관에게 직업 배우기',await z.evaluate(()=>__m.P.cls==='bow'&&__m.P.slot[0]==='bow0'&&__m.goal()[2]==='chief'));await z.screenshot({path:'/tmp/rt6/n4.png'});
+T('새내기도 싸울 수 있음',await z.evaluate(()=>{const m=__m;m.P.cls='novice';m.P.sk={};m.P.slot=[null,null,null];m.calc();m.enter('field');const e=m.mobs.length?m.mobs[0]:(m.step(.05),m.mobs[0]);m.P.x=e.x-12;m.P.y=e.y;const h=e.hp;m.attack();m.cast(0);m.step(.05);m.draw();for(const k of['book','smith','shop','job'])m.NPC[k]();for(const k of['st','sk','bag','set'])m.menu(k);m.close_();return e.hp<h;}));
 const a=await mk();await start(a);await a.evaluate(()=>{__m.P.gold=777;});await snap(a);await a.evaluate(()=>__m.ACT.quit());
 await a.tap('[data-a=login]');await a.tap('[data-a=signup]');await a.fill('#li','rpgtest1');await a.fill('#ln','떡용사');await a.fill('#lp','abcd1234');await a.screenshot({path:'/tmp/rt6/b1.png'});await a.tap('#lf .main');await a.waitForSelector('[data-a=cont]');await a.screenshot({path:'/tmp/rt6/b2.png'});
 await a.tap('[data-a=cont]');await a.waitForTimeout(300);T('로그인 전 캐릭터 이어받기',await a.evaluate(()=>__m.P.gold)===777);
