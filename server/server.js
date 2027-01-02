@@ -24,6 +24,10 @@ DB.stats = DB.stats || {};
 let dbDirty = false, ghDirty = false;
 const markDirty = () => { dbDirty = true; ghDirty = true; NEON.dirty = true; };
 setInterval(() => { if (!dbDirty) return; dbDirty = false; fs.writeFile(DATA_FILE, JSON.stringify(DB), () => {}); }, 5000);
+// 모찌 대모험 채팅: 최근 50개만 메모리에 둬요(저장 안 함). 나쁜 말·전화번호·주소(링크)는 가려요
+const RCHAT = { n: 0, l: [], by: {} };
+const BADW = /(씨+[1-9.]*발|시+[1-9.]+발|시발(?!점|표|견|행|전|음|탄|생)|ㅅㅂ|ㅆㅂ|병신|ㅂㅅ|지랄|ㅈㄹ|개새끼|새끼|좆|존나|ㅈㄴ|닥쳐|미친놈|미친년|엿먹|느금|니애미|창녀|섹스|야동|자살해|fuck|shit|bitch)/gi;
+const chatClean = s => String(s == null ? '' : s).replace(/[\u0000-\u001f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60).replace(BADW, m => '♥'.repeat(m.length)).replace(/(https?:\/\/|www\.)\S*|\S+\.(com|net|kr|io|gg|me|org)\S*/gi, '(링크)').replace(/\d[\d\s.\-]{6,}\d/g, '(숫자)');
 const cleanStr = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u001f]/g, '').slice(0, n);
 const okId = s => typeof s === 'string' && (/^[가-힣a-z0-9_]{2,10}$/.test(s) && /[가-힣]/.test(s) || /^[a-z0-9_]{4,16}$/.test(s));
 const normId = s => String(s == null ? '' : s).normalize('NFC').trim().toLowerCase();
@@ -560,6 +564,7 @@ function api(req, res, p, u) {
       json(res, 200, { code: wc, s: shortCode(wc), name: w.name, data: w.data, o: w.o, on: (DB.users[w.o] || {}).nick || '모찌', t: w.t }); return;
     }
     if (p === '/api/sys') { json(res, 200, sysState()); return; }
+    if (p === '/api/rpg/chat') { const a = +u.searchParams.get('after') || 0; res.setHeader('Cache-Control', 'no-store'); json(res, 200, { n: RCHAT.n, l: RCHAT.l.filter(m => m.i > a || a > RCHAT.n) }); return; }
     if (p === '/api/rpg/rank') { json(res, 200, Object.values(DB.users).filter(v => v.rpg && v.rpg.d).map(v => ({ nick: v.nick, lv: v.rpg.d.lv | 0, x: +v.rpg.d.exp || 0, c: cleanStr(v.rpg.d.cls, 8) })).sort((a, b) => b.lv - a.lv || b.x - a.x).slice(0, 20).map(({ nick, lv, c }) => ({ nick, lv, c }))); return; }
 
     if (p === '/api/users') {
@@ -616,6 +621,9 @@ function api(req, res, p, u) {
       x.nick = nick; markDirty(); json(res, 200, { nick }); return;
     }
     // ---- 모찌 대모험(RPG) 저장: 캐릭터를 계정에 넣어 둬요 (rpg/index.html) ----
+    if (p === '/api/rpg/chat') { const m = chatClean(d.m), now = Date.now(), c = RCHAT.by[id] || (RCHAT.by[id] = { t: 0, s: '' });
+      if (!m) { json(res, 400, { error: 'empty' }); return; } if (now - c.t < 1500) { json(res, 429, { error: 'fast' }); return; } if (c.s === m && now - c.t < 30000) { json(res, 429, { error: 'same' }); return; }
+      c.t = now; c.s = m; RCHAT.l.push({ i: ++RCHAT.n, n: x.nick, m, t: now }); if (RCHAT.l.length > 50) RCHAT.l.shift(); json(res, 200, { ok: true, m }); return; }
     if (p === '/api/rpg/load') { json(res, 200, { save: x.rpg ? x.rpg.d : null, t: x.rpg ? x.rpg.t : 0, nick: x.nick }); return; }
     if (p === '/api/rpg/save') { const sv = d.save, t = Math.min(Date.now() + 60000, +d.t || 0);
       if (!sv || typeof sv !== 'object' || sv.v !== 1 || !(sv.lv >= 1 && sv.lv <= 40) || !(t > 0) || JSON.stringify(sv).length > 20000) { json(res, 400, { error: 'save' }); return; }
@@ -804,7 +812,7 @@ const server = http.createServer((req, res) => {
   if (p.startsWith('/api/')) { api(req, res, p, u); return; }
   if (p === '/rpg') { res.writeHead(301, { Location: '/rpg/' }); res.end(); return; }
   if (p === '/rpg/' || p === '/rpg/index.html') { sendFile(req, res, 'rpg/index.html'); return; }
-  if (p === '/rpg/village.webp' || p === '/rpg/art.webp') { sendFile(req, res, p.slice(1)); return; }
+  if (p === '/rpg/village.webp' || p === '/rpg/art.webp' || p === '/rpg/ground.webp' || p === '/rpg/three.min.js') { sendFile(req, res, p.slice(1)); return; }
   // 게임 파일
   let f = p === '/' ? 'index.html' : p.slice(1);
   if (!f.includes('.') && /^[\w/-]{1,40}$/.test(f)) f = 'index.html'; // /1 같은 주소도 게임으로 열기

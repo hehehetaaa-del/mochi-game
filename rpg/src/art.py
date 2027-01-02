@@ -89,3 +89,16 @@ for x, y in [(650, 430), (834, 430), (650, 545), (834, 545)]: d.rectangle([x, y,
 bits = (np.array(M.resize((96, 64), Image.BOX, None), dtype=float) if False else np.array(M)[:1024, :1536].reshape(64, 16, 96, 16).mean((1, 3)) > .45)
 json.dump({'s': pos, 'ob': OB, 'mk': [''.join('1' if v else '0' for v in r) for r in bits]}, open('../art.json', 'w'), separators=(',', ':'))
 print(at.size, len(pos))
+# ---- 3D용 마을 바닥: 길과 광장만 남기고 나무·집·절벽·가로등 자리는 풀(광장 안은 돌)로 메운다 ----
+def fill(size, ps):
+    c = Image.new('RGB', size)
+    for y in range(0, size[1], 16):
+        for x in range(0, size[0], 16): o = random.randint(0, 2) * 8; c.paste(random.choice(ps).crop((o, o, o + 16, o + 16)), (x, y))
+    return np.array(c)
+yy, xx = np.mgrid[0:1024, 0:1536]; near = (((xx - 769) / 236) ** 2 + ((yy - 505) / 122) ** 2 < 1)
+sm = nd.binary_opening(nd.binary_closing(sand, iterations=2), iterations=3); l, n = nd.label(sm); sz = nd.sum(sm, l, range(1, n + 1)); sm = np.isin(l, [i + 1 for i, v in enumerate(sz) if v > 2500])
+pm = near
+sm[20:112, 726:812] = True; sm[880:1024, 728:810] = True; sm[0:112, 728:810] = True; sm[486:524, 980:1536] = True
+g0, s0, p0 = fill((1536, 1024), GR), fill((1536, 1024), ST), fill((1536, 1024), PA)
+out = g0.copy(); m = nd.binary_dilation(sm, iterations=3); ok = sand | grass; out[m] = np.where(ok[m][:, None], A[m], p0[m]); out[pm] = s0[pm]
+Image.fromarray(out.astype('uint8')).resize((768, 512), Image.BOX).save('../ground.webp', quality=92, method=6)
