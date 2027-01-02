@@ -24,7 +24,7 @@ const PLAZA={w:1672,h:941,img:'plaza.webp',
   ['ell',[731,632,9,16]],['ell',[942,632,9,16]]],
  portals:[{x:497,y:200,col:'#7cff6b',name:'모찌 원블록',label:'원블록',game:'oneblock'},{x:657,y:200,col:'#4f8dff',name:'모찌 술래잡기',label:'술래잡기',game:'tag'},{x:835,y:200,col:'#45e07a',name:'모찌 점프 타워',label:'점프 타워',game:'jump'},
   {x:1013,y:200,col:'#b06bff',name:'리듬 모찌',label:'리듬 모찌',game:'rhythm'},{x:1172,y:200,col:'#ffd23f',name:'모찌 카트',label:'모찌 카트',game:'race'},
-  {x:285,y:262,col:'#8f7fff',name:'모찌 벽 통과',label:'벽 통과',game:'wall',built:1},{x:1388,y:262,col:'#ff6fc8',name:'물풍선 전쟁',label:'물풍선 전쟁',game:'balloon',built:1},{x:430,y:300,col:'#c8a24a',name:'모찌 서바이벌',label:'서바이벌',game:'bg',built:1},{x:1243,y:300,col:'#ff6b6b',name:'모찌 결투',label:'모찌 결투',game:'duel'},{x:836,y:912,col:'#ffcf4a',name:'경쟁전',label:'경쟁전',game:'comp',built:1}],
+  {x:285,y:262,col:'#8f7fff',name:'모찌 벽 통과',label:'벽 통과',game:'wall',built:1},{x:1388,y:262,col:'#ff6fc8',name:'물풍선 전쟁',label:'물풍선 전쟁',game:'balloon',built:1},{x:1243,y:300,col:'#ff6b6b',name:'모찌 결투',label:'모찌 결투',game:'duel'},{x:836,y:912,col:'#ffcf4a',name:'경쟁전',label:'경쟁전',game:'comp',built:1}],
  plaques:[[497,103],[657,103],[835,103],[1013,103],[1172,103]],sign:[835,48],shop:{x:232,y:560},board:{x:1265,y:572},spawn:{x:835,y:720}};
 // 특별 포탈 너머: 수정 동굴 (배경 그림 1672×941)
 const CAVE={id:'cave',title:'수정 동굴',w:1672,h:941,img:'cave.webp',
@@ -48,7 +48,7 @@ function goMap(id){const M=id==='cave'?CAVE:PLAZA;if(M===MAP)return;MAP=M;G.mapI
  P.dashT=0;G.fade=1;fx.length=0;NET.last='';netSend(true);toast(id==='cave'?'수정 동굴에 왔어요! 가운데 포탈로 광장에 돌아가요':'모찌 광장으로 돌아왔어요')}
 G.goMap=goMap;G.CAVE=CAVE;
 // ---------------- 지도: 광장·수정 동굴에서 친구가 어디 있는지 보여 줘요 ----------------
-const MAPGN={comp:'경쟁전',bg:'모찌 서바이벌',kart:'모찌 카트',race:'모찌 카트',castle:'성벽 방어',tag:'술래잡기',jump:'점프 타워',rhythm:'리듬 게임',curl:'모찌 컬링',balloon:'물풍선 전쟁',mugung:'무궁화 꽃이 피었습니다',wall:'모찌 벽 통과',timestop:'타임 스톱',duel:'모찌 결투',hide:'모찌 숨바꼭질',word:'모찌 단어 릴레이',oneblock:'원블록'};
+const MAPGN={comp:'경쟁전',kart:'모찌 카트',race:'모찌 카트',castle:'성벽 방어',tag:'술래잡기',jump:'점프 타워',rhythm:'리듬 게임',curl:'모찌 컬링',balloon:'물풍선 전쟁',mugung:'무궁화 꽃이 피었습니다',wall:'모찌 벽 통과',timestop:'타임 스톱',duel:'모찌 결투',hide:'모찌 숨바꼭질',word:'모찌 단어 릴레이',oneblock:'원블록'};
 const MAPS2={plaza:{M:PLAZA,n:'모찌 광장'}};
 let mapTab=null,mapSel=null,mapTm=0,mapSig='';
 const mapImg=id=>{if(!BGS[id]){const im=new Image();im.src=MAPS2[id].M.img;BGS[id]=im}return BGS[id]};
@@ -253,7 +253,7 @@ function netPeer(p){const s=p.presence||{};if(typeof s.x!=='number'||typeof s.y!
   if(G.scene==='plaza'&&!G.paused)showDialog('원블록 초대장',`${hn}님이 "${wn}" 원블록 서버에 초대했어요!`,[{label:'나중에'},{label:'참가하기',main:true,fn:()=>G.OneBlock&&G.OneBlock.joinServer(c,p.peer)}]);else addChat('',`${hn}님이 원블록 서버 "${wn}"에 초대했어요 (원블록 포탈 → 친구 서버)`,'sys')}
  if(Array.isArray(s.say)&&s.say[0]!==r.saySeq){const fresh=r.saySeq!==null||Math.abs(Date.now()-(+s.say[2]||0))<15000;r.saySeq=s.say[0];const text=String(s.say[1]||'').replace(/[\u0000-\u001f]/g,'').slice(0,80);
   if(fresh&&text){addChat(r.nick+(r.g&&r.g!=='plaza'&&GAMEN[r.g]?' · '+GAMEN[r.g]:''),text,'');r.bubble={text,t:5}}}}
-const GAMEN={comp:'경쟁전',bg:'서바이벌',oneblock:'원블록',kart:'카트',race:'레이스',tag:'술래잡기',jump:'점프 타워',castle:'성벽',curl:'컬링',balloon:'풍선',mugung:'무궁화',wall:'벽 통과',timestop:'타임 스톱',duel:'모찌 결투',hide:'숨바꼭질',word:'단어 릴레이',rhythm:'리듬'};
+const GAMEN={comp:'경쟁전',oneblock:'원블록',kart:'카트',race:'레이스',tag:'술래잡기',jump:'점프 타워',castle:'성벽',curl:'컬링',balloon:'풍선',mugung:'무궁화',wall:'벽 통과',timestop:'타임 스톱',duel:'모찌 결투',hide:'숨바꼭질',word:'단어 릴레이',rhythm:'리듬'};
 function netSend(force){if(!NET.room||!NET.on||!G.started||G.guest)return;const o={n:G.settings.nick||'모찌',g:G.scene,sc:G.scene==='plaza'?G.mapId:'castle',x:Math.round(P.x),y:Math.round(P.y),dx:+P.dir.x.toFixed(2),dy:+P.dir.y.toFixed(2),wk:(P.walk||P.dashT>0)?1:0,sk:P.skin||'',ph:P.skin==='sk_photo'?(P.look.ph||''):'',ms:Math.round(mszOf()*100),rk:G.soc&&G.soc.me&&G.soc.me.rank&&G.soc.me.rank.games>0?G.soc.me.rank.t:-1,ac:P.acc||''};if(P.ev>=2)o.ev=P.ev;if(G.wallet&&G.wallet.eq.t)o.tr=G.wallet.eq.t;if(G.settings.top)o.tp=G.settings.top;if(G.soc&&G.soc.me){o.lv=G.soc.me.lv;if(G.soc.me.tt)o.tt=G.soc.me.tt}if(G.soc&&G.soc.em)o.em=[G.soc.em.seq,G.soc.em.id];if(P.dance)o.dn=P.dance.id;if(G.playing)o.gp=G.playing;
  if(NET.lastSay)o.say=NET.lastSay;const js=JSON.stringify(o);if(!force&&js===NET.last)return;NET.last=js;NET.room.presence(o).catch(()=>{})}
 function netTick(dt){for(const r of NET.remotes.values()){const d=Math.hypot(r.tx-r.x,r.ty-r.y);if(d>360){r.x=r.tx;r.y=r.ty}else{const k=Math.min(1,dt*12);r.x+=(r.tx-r.x)*k;r.y+=(r.ty-r.y)*k}
@@ -412,9 +412,9 @@ async function wsSignup(){const {id,pw}=wsFields(),nick=$('tNick').value.replace
  await wsBusy(async()=>{try{const d=await api('/api/signup',{id,pw,nick},70000);$('tPw').value='';wsUse(d);toast('회원가입 완료! 반가워요, '+nick+'님');begin()}catch(e){toast(authMsg(e))}},'가입하는 중…')}
 // ---- 게임 기록 (명예의 전당 TOP 10) ----
 const fmtSec=t=>{t=Math.max(0,+t||0);return`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}.${Math.floor(t*10%10)}`};
-const RANK={jump:['점프 타워',-1,v=>fmtSec(v)],kart1:['카트 · 마을 서킷',-1,v=>fmtSec(v)],kart2:['카트 · 사막 협곡',-1,v=>fmtSec(v)],kart3:['카트 · 얼음 고개',-1,v=>fmtSec(v)],kart4:['카트 · 용암 성',-1,v=>fmtSec(v)],kart5:['카트 · 벚꽃 강변',-1,v=>fmtSec(v)],kart6:['카트 · 사탕 나라',-1,v=>fmtSec(v)],kart7:['카트 · 네온 시티',-1,v=>fmtSec(v)],kart8:['카트 · 해안 도로',-1,v=>fmtSec(v)],kart9:['카트 · 단풍 숲',-1,v=>fmtSec(v)],kart10:['카트 · 우주 정거장',-1,v=>fmtSec(v)],kart11:['카트 · 정글 유적',-1,v=>fmtSec(v)],kart12:['카트 · 산호 바다',-1,v=>fmtSec(v)],kart13:['카트 · 달빛 오로라',-1,v=>fmtSec(v)],oneblock:['원블록 일수',1,v=>`${v}일`],bg:['서바이벌 · 한 판 최다 킬',1,v=>`${v}킬`],tag:['술래잡기',-1,v=>`술래 ${v}초`],rhythm:['리듬 모찌',1,v=>`${v}점`],balloon:['물풍선 전쟁',1,v=>`우승 ${v}번`],wall:['모찌 벽 통과',1,v=>`${v}점`],duel:['모찌 결투',1,v=>`${v}번 쓰러뜨림`]};
+const RANK={jump:['점프 타워',-1,v=>fmtSec(v)],kart1:['카트 · 마을 서킷',-1,v=>fmtSec(v)],kart2:['카트 · 사막 협곡',-1,v=>fmtSec(v)],kart3:['카트 · 얼음 고개',-1,v=>fmtSec(v)],kart4:['카트 · 용암 성',-1,v=>fmtSec(v)],kart5:['카트 · 벚꽃 강변',-1,v=>fmtSec(v)],kart6:['카트 · 사탕 나라',-1,v=>fmtSec(v)],kart7:['카트 · 네온 시티',-1,v=>fmtSec(v)],kart8:['카트 · 해안 도로',-1,v=>fmtSec(v)],kart9:['카트 · 단풍 숲',-1,v=>fmtSec(v)],kart10:['카트 · 우주 정거장',-1,v=>fmtSec(v)],kart11:['카트 · 정글 유적',-1,v=>fmtSec(v)],kart12:['카트 · 산호 바다',-1,v=>fmtSec(v)],kart13:['카트 · 달빛 오로라',-1,v=>fmtSec(v)],oneblock:['원블록 일수',1,v=>`${v}일`],tag:['술래잡기',-1,v=>`술래 ${v}초`],rhythm:['리듬 모찌',1,v=>`${v}점`],balloon:['물풍선 전쟁',1,v=>`우승 ${v}번`],wall:['모찌 벽 통과',1,v=>`${v}점`],duel:['모찌 결투',1,v=>`${v}번 쓰러뜨림`]};
 // 마스터리 별: 게임마다 목표 기록 ★1~5 (server/server.js의 MAST 표와 같아야 해요)
-const MAST={jump:[120,80,50,35,25],bg:[1,3,5,8,12],oneblock:[3,7,15,30,60],balloon:[1,3,7,15,30],duel:[1,5,15,40,100]};
+const MAST={jump:[120,80,50,35,25],oneblock:[3,7,15,30,60],balloon:[1,3,7,15,30],duel:[1,5,15,40,100]};
 const starsOf=(g,v)=>{const T=MAST[g];if(!T||v==null)return 0;let n=0;for(const t of T)if(RANK[g][1]>0?v>=t:v<=t)n++;return n};
 const starStr=n=>'★'.repeat(n)+'☆'.repeat(5-n);
 const gapTxt=(g,d)=>RANK[g][1]<0?`${(Math.round(d*10)/10)}초`:`${Math.round(d*10)/10}`;
@@ -513,7 +513,7 @@ $('tOut').onclick=()=>{if(NET.mode==='ws'){accSave(null);location.reload();retur
 $('tPw').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();if(NET.mode==='ws')startGame();else fbSignIn(false)}});
 
 // ---- 터치 감도: 전체 감도 + 게임마다 따로 ----
-const SENS_GAMES=[['plaza','모찌 광장'],['oneblock','모찌 원블록'],['bg','모찌 서바이벌'],['kart','모찌 카트'],['tag','술래잡기'],['jump','점프 타워'],['balloon','물풍선 전쟁'],['wall','모찌 벽 통과'],['curl','모찌 컬링']];
+const SENS_GAMES=[['plaza','모찌 광장'],['oneblock','모찌 원블록'],['kart','모찌 카트'],['tag','술래잡기'],['jump','점프 타워'],['balloon','물풍선 전쟁'],['wall','모찌 벽 통과'],['curl','모찌 컬링']];
 G.sens=g=>{const o=G.settings.sensG||{};const v=o[g]!=null?o[g]:G.settings.sens;return clamp(+v||1,.3,3)};
 let sensBack=null;// 설정 창에서 왔으면 닫을 때 설정 창으로 돌아가요
 function openSens(only,back){sensBack=back||null;openPanel('sens','터치 감도','<div id="snb"></div>',()=>renderSens(only))}

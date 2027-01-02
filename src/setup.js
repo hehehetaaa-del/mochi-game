@@ -111,7 +111,6 @@ const GHELP={
  word:['모찌 단어 릴레이','• 키워드가 나오면 차례대로 그 키워드에 맞는 단어를 채팅으로 써요\n• 5초 안에 못 쓰면 탈락! 이미 나온 단어는 안 돼요\n• 틀린 단어는 시간 안에 다시 쓰면 돼요 · 마지막까지 남으면 우승'],
  liar:['모찌 라이어','• 처음에 내 단어를 확인해요 (라이어는 다른 단어를 받아요)\n• 내 차례에 단어를 한 줄로 설명해요 — 단어를 그대로 말하면 안 돼요\n• 토론 뒤 라이어라고 생각하는 사람에게 투표해요\n• 라이어가 잡히면 정답 단어를 맞혀서 역전할 수 있어요'],
  rhythm:['모찌 리듬','• 노트가 아래 판정선에 닿을 때 그 줄을 톡 눌러요 (PC: 키보드)\n• 끊기지 않게 맞히면 콤보 점수가 올라가요'],
- bg:['모찌 서바이벌','• 비행기에서 뛰어내리기 → 낮아지면 낙하산이 펴져요\n• 왼쪽 조이스틱 이동 (끝까지 밀면 달리기) · 오른쪽 화면을 밀어서 둘러봐요\n• 발사 버튼을 누른 채 밀면 쏘면서 조준을 옮길 수 있어요\n• 줍기 버튼으로 총·탄약·회복약·헬멧·조끼를 주워요\n• 하얀 원이 다음 안전 지역 · 자기장 밖에 있으면 체력이 줄어요\n• 마지막까지 살아남으면 1등!\n(PC: WASD · 마우스 · 클릭 발사 · 오른쪽 클릭 조준 · R 장전 · F 줍기 · H 회복 · M 지도)'],
  oneblock:['원블록','• 왼쪽 조이스틱으로 이동, 화면을 끌어서 둘러봐요\n• 블록을 꾹 누르면 캐고, 톡 누르면 놓거나 써요\n• 가방: 톡 눌러 들고 다른 칸에 놓기 · 꾹 누르면 % 정해서 옮기기\n• 제작대의 초록 책을 누르면 재료가 저절로 올라가요\n• 어두운 곳(동굴·지붕 아래·밤)에는 몬스터가 나와요. 횃불로 밝혀 주세요\n• 건축 버튼: 바닥·벽·선 모드로 바꾸고, 시작 칸과 끝 칸을 누르면 한 번에 채워져요\n(PC: WASD · B키로 건축 모드 이동 · 마우스 드래그로 보기)']};
 // ---------------- 조작법 → 🎮 게임 팁: 게임마다 하는 방법과 꿀팁 ----------------
 const GTIPS=[
@@ -124,14 +123,13 @@ const GTIPS=[
  ['word','💬 단어 릴레이','키워드가 나오면 차례대로 그 키워드에 맞는 단어를 채팅으로 써요. 5초 안에 못 쓰면 탈락!',['내 차례가 오기 전에 미리 단어를 써 둬도 돼요','남들이 잘 안 쓰는 단어를 하나 아껴 두세요','이미 나온 단어는 안 돼요. 틀리면 시간 안에 다시 쓰면 돼요']],
  ['duel','⚔️ 모찌 결투','무기를 골라 상대를 쓰러뜨리는 게임이에요.',['칼은 막기로 상대 공격을 막을 수 있어요. 막고 바로 반격!','총·활은 거리를 두고 싸우는 게 유리해요','공격 버튼은 가장 가까운 상대를 자동으로 노려요']],
  ['hide','🙈 숨바꼭질','도망자는 가구로 변신해서 숨고, 술래는 진짜 모찌를 찾아요.',['방에 원래 있을 법한 가구로 변신하면 잘 안 들켜요','술래는 진짜 가구를 치면 잠깐 멈추니 함부로 치지 마세요','움직이면 들키기 쉬워요. 숨었으면 가만히!']],
- ['bg','🪂 모찌 서바이벌','하늘에서 뛰어내려 무기를 줍고 마지막까지 살아남는 게임이에요.',['내리자마자 가까운 건물에서 총과 헬멧·조끼를 챙겨요','하얀 원 안으로 미리 이동하세요. 원 밖에 있으면 체력이 줄어요','높은 곳이나 엄폐물 뒤에서 싸우면 유리해요']],
  ['oneblock','🟩 원블록','하늘에 블록 하나! 캐면 계속 새 블록이 나와요. 블록을 모아 섬을 넓히고 살아남아요.',['처음엔 나무를 모아 제작대 → 나무 곡괭이를 만들어요','밤과 어두운 곳에는 몬스터가 나와요. 횃불을 많이 놓아요','보스를 잡으면 나오는 귀환권을 쓰면 원블록으로 바로 돌아와요','활은 꾹 눌러 당겼다가 손을 떼면 세게 쏴요','같이 하기에서는 방장이 먼저 보스방에 들어가야 친구들도 같이 들어가요','무지개 블록 9개 → 응축된 무지개 → 무지개 장비!','앞에 보이는 큰 섬은 식량의 마을! 촌장에게 말을 걸면 퀘스트를 줘요','역병의 모찌에게 맞으면 독에 걸려요. 역병의 왕의 가스는 바닥 표시를 보고 피해요','물약은 제작대에서도 만들어요: 물병 + 재료 (설탕 → 신속, 거미 눈 → 독 …)','아이스 섬은 마을과 정반대쪽, 원블록에서 100칸 거리에 있어요. 섬 가운데 포탈에 보스가 있어요','보스방에서는 대시로 굴러서 피할 수 있어요']],
  ['comp','🏆 경쟁전','랜덤 게임 2개를 연달아 해서 포인트를 모아 랭크를 올려요.',['시작 화면에서 「나중에 하기」를 누르면 포인트가 안 깎여요','게임 중간에 나가면 진 걸로 쳐요','자세한 규칙은 조작법 → 「⚔️ 경쟁전」에서 봐요']]];
 G.showTips=function(sel){const cur=sel||GTIPS[0][0],g=GTIPS.find(t=>t[0]===cur)||GTIPS[0],ctl=GHELP[g[0]];
  openPanel('gtips','🎮 게임 팁',`<div class="lrbtns" style="margin:0 0 8px;display:flex;flex-wrap:wrap;gap:5px">${GTIPS.map(t=>`<button class="pb${t[0]===g[0]?' main':''}" data-gt="${t[0]}" style="padding:5px 8px;font-size:12px">${t[1]}</button>`).join('')}</div>
  <div class="txt" style="white-space:normal;line-height:1.6"><b style="font-size:16px">${g[1]}</b><br><b>어떤 게임?</b><br>${g[2]}<br><br><b>꿀팁</b><br>${g[3].map(x=>'• '+x).join('<br>')}${ctl?`<br><br><b>조작</b><br>${esc(ctl[1]).replace(/\n/g,'<br>')}`:''}</div>
  <div class="btns"><button class="pb" id="gtBack">조작법으로</button><button class="pb main" data-close>확인</button></div>`,p=>{p.querySelectorAll('[data-gt]').forEach(b=>b.onclick=()=>G.showTips(b.dataset.gt));p.querySelector('#gtBack').onclick=()=>{closePanel();G.showHelp()}})};
-const CLS2G={inbg:'bg',inkart:'race',inrace:'race',intag:'tag',injump:'jump',incurl:'curl',inballoon:'balloon',inpush:'push',inmg:'mugung',inwl:'wall',ints:'timestop',indraw:'draw',inwd:'word',inrhythm:'rhythm',inob:'oneblock',in3d:'castle'};
+const CLS2G={inkart:'race',inrace:'race',intag:'tag',injump:'jump',incurl:'curl',inballoon:'balloon',inpush:'push',inmg:'mugung',inwl:'wall',ints:'timestop',indraw:'draw',inwd:'word',inrhythm:'rhythm',inob:'oneblock',in3d:'castle'};
 G.on('enterGame',id=>{G.curGame=id;try{if(G.netMode&&G.netMode()==='ws'){const a=G.account&&!G.guest&&G.account.key?{id:G.account.id,key:G.account.key}:{};api0('/api/play',{g:id,...a},15000).catch(()=>{})}}catch(e){}});
 function curGameOf(){const c=$('app').className;for(const [k,v] of Object.entries(CLS2G))if(new RegExp('\\b'+k+'\\b').test(c))return v;if(/\bing2\b/.test(c))return G.curGame;return null}
 G.gameHelp=()=>{const g=curGameOf(),h=g&&GHELP[g];if(!h)return false;showDialog(h[0]+' · 조작법',h[1],[{label:'알겠어요',main:true}]);return true};
@@ -140,8 +138,9 @@ function helpCard(g){const h=GHELP[g];if(!h)return;let el=$('ghelp');if(!el){el=
  const off=()=>{el.classList.remove('on');clearTimeout(el._t)};el.querySelector('#ghOk').onclick=off;clearTimeout(el._t);el._t=setTimeout(off,14000)}
 {let prev=null;new MutationObserver(()=>{const g=curGameOf();if(g&&g!==prev&&g!=='castle'){let seen=false;try{seen=localStorage.getItem('mochi_gh_'+g)==='1';if(!seen)localStorage.setItem('mochi_gh_'+g,'1')}catch(e){}if(!seen)setTimeout(()=>{if(curGameOf()===g)helpCard(g)},700)}if(!g){const el=$('ghelp');if(el)el.classList.remove('on')}prev=g}).observe($('app'),{attributes:true,attributeFilter:['class']})}
 // ---------------- 업데이트 알림: 새 버전이면 광장에 들어왔을 때 한 번만 보여 줘요 ----------------
-const UPD={v:'2027-01-01a',title:'새 소식이 있어요!',items:[
+const UPD={v:'2027-01-02a',title:'새 소식이 있어요!',items:[
  ['원블록: 크리에이티브는 빈 가방으로 시작','크리에이티브 모드로 새 월드를 만들면 이제 가방이 비어 있어요. 「모든 아이템」에서 필요한 걸 눌러 꺼내 써요'],
+ ['모찌 서바이벌이 없어졌어요','모찌 서바이벌 게임을 없앴어요. 서바이벌 기록과 마스터리 별, 「생존왕」 업적은 같이 없어졌어요. 원블록의 서바이벌 모드는 그대로예요'],
  ['수정 동굴과 모찌 런이 없어졌어요','수정 동굴은 닫혔어요. 모찌 결투는 광장으로 나왔어요 (모찌 런 자리)! 숨바꼭질 · 단어 릴레이는 같이 없어졌고, 벽 통과는 광장 포탈에서 그대로 할 수 있어요. 모찌 런 기록과 별도 없어졌어요'],
  ['원블록: 모찌 팁 책','원블록을 시작하면 「모찌 팁 책」을 한 권 줘요! 손에 들고 누르면 열려요. 어떤 칼이 좋은지, 방어구 재료, 철·다이아몬드 얻는 법, 마법과 모루 쓰는 법이 들어 있어요. 잃어버리면 책 한 권으로 다시 만들 수 있어요'],
  ['원블록: 모루가 마인크래프트처럼','마법이 걸린 책을 왼쪽에 놓아도 장비와 합쳐져요. 책끼리 합치면 마법이 모이고, 같은 마법은 한 단계 올라가요. 합칠 수 없을 땐 이유도 알려 줘요'],

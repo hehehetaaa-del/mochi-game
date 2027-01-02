@@ -30,8 +30,8 @@ chk('자기 자신에겐 알림이 없어요',not any('라마바' in m.get('m','
 inbox(A);rec(C,'jump',50)
 chk('같은 게임 알림은 10분에 한 번만',inbox(A)==[],'')
 # 다른 게임은 따로
-rec(A,'bg',4);inbox(A);rec(Bq,'bg',6)
-chk('다른 게임은 따로 알려 줘요',any('서바이벌' in m.get('m','') for m in inbox(A)),'')
+rec(A,'duel',4);inbox(A);rec(Bq,'duel',6)
+chk('다른 게임은 따로 알려 줘요',any('결투' in m.get('m','') for m in inbox(A)),'')
 # 더 나빠진 기록은 알림 없음
 rec(A,'balloon',30);rec(Bq,'balloon',1);inbox(A)
 rec(Bq,'balloon',2)
