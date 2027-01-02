@@ -182,7 +182,7 @@ const MAPS={
  village:{n:'달떡마을',w:48,h:32,safe:1,th:'grass',img:1,start:[24,18.4],path:[],
   name:{chief:'촌장의 집',shop:'상점',book:'마법 도서관',inn:'모찌 여관',job:'수련의 전당',smith:'대장간',play:'놀이방',tip:'안내소'}, // 집 위치는 src/art.py 가 만든 ART 에 있다
   npc:[[19.9,11.7,'chief','촌장','mugwort'],[36.5,11.7,'shop','상인 콩이','berry'],[13.6,11.7,'book','사서 먹물','sesame'],[13.3,24.6,'inn','여관 주인 포근','rice'],[30.1,11.7,'job','스승 달무리','berry'],[36.8,24.6,'smith','대장장이 쿵떡','sesame'],[19.5,24.6,'play','놀이꾼 데굴','mugwort'],[30.6,24.6,'tip','꼬마 모찌','rice']],
-  port:[[47.5,15.5,'field',2.5,28,'콩고물 들판'],[24,.6,'',0,0,'북쪽 길 (준비 중)'],[24,31.4,'@',0,0,'정령의 숲']],spawn:[],pond:[]},
+  port:[[47.5,15.5,'field',2.5,28,'콩고물 들판'],[24,.6,'',0,0,'북쪽 길 (준비 중)'],[24,31.4,'sp_crys',28,31.5,'정령의 숲']],spawn:[],pond:[]},
  // spawn: [몬스터, 왼쪽, 위, 오른쪽, 아래, 동시에 나오는 최대 수]
  field:{n:'콩고물 들판',w:104,h:58,th:'grass',start:[3,28],tree:.02,path:[[0,27,64,29],[62,11,64,48],[62,11,96,13],[62,46,104,48]],pond:[[20,38,11,7],[40,8,9,6],[76,27,10,7]],
   port:[[0.5,28,'village',45.6,15.5,'달떡마을'],[96,12,'cave',24,60.5,'팥앙금 동굴 Lv8'],[103,47,'ruin',3,47,'그을린 폐허 Lv14']],spawn:[['jelly',6,6,34,52,12],['skewer',37,7,60,52,10],['chest',67,16,99,43,10]]},
@@ -201,7 +201,9 @@ const RGN={
  sakura:{n:'벚꽃 언덕',at:[51,15],seed:22,wet:4,road:.75,tree:.06,deco:['lan','lan','fen','pil']},
  storm:{n:'번개 봉우리',at:[78,15],seed:33,wet:2,road:.5,tree:.04,deco:['cry','pil','cry']},
  desert:{n:'모래 협곡',at:[18,41],seed:44,wet:4,road:.35,tree:.035,deco:['pil','arch','hay','cry']},
- crys:{n:'수정 광장',at:[50.5,44],seed:55,wet:4,road:.8,tree:.05,deco:['cry','pil','arch']},
+ // 한가운데: 정령의 코어가 있는 네모난 광장 (미로 없음, 사용자 요청). 마을에서 오면 여기로 도착하고, 코어와 대화하면 지도가 열린다
+ crys:{n:'수정 광장',at:[50.5,44],core:1,w:56,h:44,start:[28,31.5],tree:.03,lm:['crys',28,23.6],path:[[26,4,30,41],[2,20,54,24]],plaza:[28,22,9.5],pond:[[7,7,9,6],[40,7,9,6],[7,31,9,6],[40,31,9,6]],
+  port:[[28,38.6,'village',24,28.5,'달떡마을']],pr:[['pil',20.5,16.5],['pil',35.5,16.5],['pil',20.5,29],['pil',35.5,29],['pil',24.5,13],['pil',31.5,13],['pil',24.5,32.8],['pil',31.5,32.8],['cry',17,19],['cry',39,19],['cry',17,26.5],['cry',39,26.5],['cry',23,9],['cry',33,9],['lan',24.5,37],['lan',31.5,37],['arch',5,26.5],['arch',51,26.5]]},
  elder:{n:'세계수 숲',at:[83.5,43],seed:66,wet:4,road:.55,tree:.085,deco:['mush','mush','pil','arch']},
  lava:{n:'용암 골짜기',at:[20,70],seed:77,wet:10,road:.5,tree:.045,deco:['cry','pil']},
  moon:{n:'달빛 호수',at:[50.5,69],seed:88,wet:12,road:.65,tree:.06,deco:['cry','mush','lan']},
@@ -228,12 +230,12 @@ const LMK={
  sakura:{n:'붉은 벚꽃 문',gate:3,d:1,sc:1.9,h:112,t:'꽃잎이 그치지 않는 오래된 문이에요.\n지나갈 때마다 누가 웃는 것 같아요.'},
  storm:{n:'천둥 바위굴',hw:5,d:6,sc:.8,h:150,t:'바위 속에서 우르릉 소리가 나요.\n번개가 늘 같은 자리에 떨어져요.'},
  desert:{n:'모래 신전',hw:4,d:4,sc:1.1,h:104,t:'모래에 반쯤 묻힌 신전이에요.\n문 너머에서 따뜻한 바람이 불어와요.'},
- crys:{n:'정령의 수정',hw:2.2,d:3.4,sc:.95,h:110,t:'숲의 모든 힘이 모이는 수정이에요.\n손을 대면 콩닥콩닥 뛰는 게 느껴져요.'},
+ crys:{n:'정령의 코어',hw:2.2,d:3.4,sc:.95,h:110,t:'숲의 모든 힘이 모이는 수정이에요.\n손을 대면 콩닥콩닥 뛰는 게 느껴져요.'},
  elder:{n:'세계수',hw:2,d:2.6,sc:.95,h:150,t:'숲에서 가장 오래된 나무예요.\n잎사귀마다 작은 빛이 잠들어 있어요.'},
  lava:{n:'불꽃의 문',hw:4,d:3.4,sc:1,h:96,t:'꺼지지 않는 불이 타오르는 문이에요.\n가까이 가면 볼이 노릇노릇해져요.'},
  moon:{n:'달의 제단',hw:4.4,d:4,sc:1,h:112,t:'낮에도 달이 떠 있는 제단이에요.\n호수에 비친 달이 살짝 윙크했어요.'},
  mill:{n:'바람 풍차',hw:1.7,d:2.6,sc:.95,h:132,t:'바람이 없어도 도는 풍차예요.\n누가 날개를 밀어 주고 있는 걸까요?'}};
-for(const k in RGN){const D=RGN[k];maze(k,D);MAPS['sp_'+k]=Object.assign({w:MZ.w,h:MZ.h,th:k,mz:1,safe:1,sp:k,start:[52,75],path:[],spawn:[],port:[[52,83.4,'@',0,0,'정령의 숲 지도']]},D);}
+for(const k in RGN){const D=RGN[k];if(!D.core)maze(k,D);MAPS['sp_'+k]=Object.assign({w:MZ.w,h:MZ.h,th:k,mz:!D.core,safe:1,sp:k,start:[52,75],path:[],spawn:[],port:[[52,83.4,'sp_crys',28,27.5,'정령의 코어']]},D);}
 const TIPS=['적이 공격하기 직전에 대쉬하면 안 맞아요!','바닥의 빨간 원은 보스 공격이에요. 바로 벗어나세요!','안 쓰는 재료는 상점에 팔거나 대장간에서 장비로 만들어요.','마법 도서관의 스킬북은 Lv12부터 배울 수 있어요.','보스는 쓰러뜨린 뒤 1분이 지나면 다시 나타나요.'];
 // ======================= 기본 도구 =======================
 const $=i=>document.getElementById(i),T=16,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=(v,a,b)=>v<a?a:v>b?b:v,hy=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=n=>Math.floor(n).toLocaleString('ko-KR');
@@ -317,6 +319,7 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
  const box=(a,b,c,d,v)=>{for(let y=Math.max(0,b);y<Math.min(h,d);y++)for(let x=Math.max(0,a);x<Math.min(w,c);x++)G[y*w+x]=v;};
  if(D.room){G.fill(3);for(const q of D.room)box(q[0],q[1],q[0]+q[2],q[1]+q[3],0);for(const q of D.hall)box(...q,0);for(const q of D.path||[])box(...q,1);}
  else{for(const q of D.path)box(...q,1);for(const[x,y,a,b]of D.pond||[])for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(Math.hypot((i-a/2+.5)/(a/2),(j-b/2+.5)/(b/2))<1)G[(y+j)*w+x+i]=2;
+  if(D.plaza){const[X,Y,q]=D.plaza;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(Math.hypot(x+.5-X,y+.5-Y)<q)G[y*w+x]=1;}
   if(D.mz){const disc=(x,y,q,v,f)=>{for(let j=Math.floor(y-q);j<=y+q;j++)for(let i=Math.floor(x-q);i<=x+q;i++)if(i>1&&j>3&&i<w-2&&j<h-3&&Math.hypot(i+.5-x,j+.5-y)<q+(f?(r()-.5)*.9:0))v==='s'?spine[j*w+i]=1:G[j*w+i]=v;},along=(W,f)=>{const[a,b,c,d,e,z]=W.p;for(let i=0;i<=40;i++){const t=i/40,u=1-t;f(u*u*a+2*u*t*c+t*t*e,u*u*b+2*u*t*d+t*t*z);}};
    G.fill(4);for(const W of D.way)along(W,(x,y)=>{disc(x,y,W.q,0);disc(x,y,1.4,'s');});for(const c of D.room2)disc(c.x,c.y,c.q,0,1);for(const W of D.way)if(W.road)along(W,(x,y)=>disc(x,y,1.35,1));disc(D.lm[1],D.lm[2]+2.5,4.2,1);
    // 벽 안쪽을 물로: 길에서 한 칸 떨어진 벽만 바꾼다 (지나갈 수 없는 건 그대로)
@@ -415,8 +418,8 @@ function step(dt){gt+=dt;for(const k of['ac','dcd','inv','guard','fast','at','pc
   else if(d>.15){const v=S.spd*(L.fast>0?1.35:1)*Math.min(1,d)*dt/d;mv(P,m.x*v,m.y*v,5);L.mv=1;L.walk+=dt*9;if(L.at<=0&&!locked()){L.ang=Math.atan2(m.y,m.x);if(Math.abs(m.x)>.2)L.fx=m.x<0?-1:1;L.up=m.y<-.5&&Math.abs(m.x)<.5;}}
   if(locked()&&L.at<=0&&L.dash<=0)L.ang=cam3.a;if(L.at>0)L.up=0;if(atkHeld||keys.j||(mouse.d&&!touch))attack();
   P.hp=Math.min(S.hp,P.hp+(S.hp*.006*S.reg+(map.safe?S.hp*.04:0))*dt);P.mp=Math.min(S.mp,P.mp+(S.mp*.022*S.reg+1+(map.safe?S.mp*.05:0))*dt);
-  for(const p of map.port)if(Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<13){if(p[6]&&P.lv<p[6]){if(!L.pw||gt-L.pw>3){L.pw=gt;toast('Lv'+p[6]+'부터 들어갈 수 있어요');}}else if(!p[2]){if(!L.pw||gt-L.pw>4){L.pw=gt;toast('이 길은 아직 막혀 있어요. 새로운 지역을 준비하고 있어요');}}else if(p[2]==='@'){if(!L.wm){L.wm=1;openWorld();return;}}else{enter(p[2],p[3],p[4]);return;}}if(L.wm&&!map.port.some(p=>p[2]==='@'&&Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<20))L.wm=0;
-  near=null;for(const n of map.npc||[])if(Math.hypot(n[0]*T-P.x,n[1]*T-P.y)<26)near=n;if(map.lm){const[k,x,y]=map.lm,q=LMK[k],dx=Math.abs(P.x/T-x),dy=P.y/T-y;if(dx<(q.hw||q.gate)+1.2&&dy>-q.d-1.5&&dy<2.6)near=[x,y,'@look',q.n+' 살펴보기'];}}
+  for(const p of map.port)if(Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<13){if(p[6]&&P.lv<p[6]){if(!L.pw||gt-L.pw>3){L.pw=gt;toast('Lv'+p[6]+'부터 들어갈 수 있어요');}}else if(!p[2]){if(!L.pw||gt-L.pw>4){L.pw=gt;toast('이 길은 아직 막혀 있어요. 새로운 지역을 준비하고 있어요');}}else{enter(p[2],p[3],p[4]);return;}}
+  near=null;for(const n of map.npc||[])if(Math.hypot(n[0]*T-P.x,n[1]*T-P.y)<26)near=n;if(map.lm){const[k,x,y]=map.lm,q=LMK[k],dx=Math.abs(P.x/T-x),dy=P.y/T-y;if(dx<(q.hw||q.gate)+1.2&&dy>-q.d-1.5&&dy<2.6)near=map.core?[x,y,'@core',q.n+'와 대화하기']:[x,y,'@look',q.n+' 살펴보기'];}}
  map.spawn.forEach((s,i)=>{map.spT[i]-=dt;if(map.spT[i]>0)return;const first=map.spT[i]<-5,have=mobs.filter(e=>!e.dead&&e.sz===i).length;map.spT[i]=2.5;const n=first?s[5]:Math.min(1,s[5]-have);for(let k=0;k<n;k++)for(let q=0;q<40;q++){const x=rnd(s[1],s[3])*T,y=rnd(s[2],s[4])*T;if(!hitW(x,y,7)&&Math.hypot(x-P.x,y-P.y)>120&&!mobs.some(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<64)){spawn(s[0],x,y).sz=i;break;}}});
  for(const e of mobs){if(e.dead)continue;e.an+=dt*6;if(e.hit>0)e.hit-=dt;if(e.slow>0)e.slow-=dt;if(e.on>0)e.on-=dt;if(e.burn>0){e.burn-=dt;e.bt=(e.bt||0)-dt;if(e.bt<=0){e.bt=.5;const d=Math.ceil(e.bd);e.hp-=d;num(e.x,e.y-20,d,'#ff9a5c');if(e.hp<=0){die(e);continue;}}}
   const d=hy(e,P),B=e.b.boss,inz=!B||Math.hypot(P.x-e.hx,P.y-e.hy)<BZ,see=!L.dead&&inz&&(d<(B?130:78)||e.on>0)&&d<260,v=e.b.v*(e.slow>0?.4:1)*(e.ph?1.25:1);e.cd-=dt;
@@ -467,7 +470,7 @@ let mySay=null;
 const AMB={snow:['#ffffff',1],frost:['#ffffff',.8],sakura:['#ffb4d4',.6],storm:['#c8a8ff',-.5],desert:['#ffe9b0',.15],crys:['#bfe8ff',-.35],elder:['#a8fff0',-.3],lava:['#ffa040',-.9],moon:['#fff3a8',-.25],mill:['#ffffff',.2]};
 let bub=null,bubT=0;const CHAT={chief:['오, 어린 모찌여!','마을을 부탁하네.','허허, 오늘도 말랑하군.'],shop:['물약 챙기셨어요?','구경하고 가세요~','새 물건 있어요!'],book:['쉿… 책 읽는 중이야.','비법서를 찾고 있니?'],inn:['폭신한 이불 있어요~','피곤하면 쉬어 가요.'],job:['꽤 강해졌군.','수련은 거르지 말게.'],smith:['쿵떡! 쿵떡!','장비 좀 보여 주게!'],play:['데굴데굴~ 한 판 어때?','오늘 운이 좋아 보여!'],tip:['안녕! 궁금한 거 있어?','대쉬하면 안 맞아요!','분수 물 시원하다~']};
 function goal(){const q=QUESTS[P.q.i];if(!q)return null;let to,pos;if(P.q.s===0||P.q.c>=q.c){to='village';pos=MAPS.village.npc[0];}else for(const k in MAPS){const s=MAPS[k].spawn.find(s=>s[0]===q.k);if(s){to=k;pos=[(s[1]+s[3])/2,(s[2]+s[4])/2];}if(MAPS[k].boss&&MAPS[k].boss[0]===q.k){to=k;pos=MAPS[k].boss.slice(1);}}
- if(map.k===to)return pos;const seen={[map.k]:null},Q=[map.k];while(Q.length){const k=Q.shift();for(const p of MAPS[k].port){const t=p[2]==='@'?(MAPS[k].sp?'village':''):p[2];if(t&&!(t in seen)){seen[t]=seen[k]||p;Q.push(t);}}}return seen[to];}
+ if(map.k===to)return pos;const seen={[map.k]:null},Q=[map.k];while(Q.length){const k=Q.shift();for(const p of MAPS[k].port){const t=p[2];if(t&&!(t in seen)){seen[t]=seen[k]||p;Q.push(t);}}}return seen[to];}
 function guide(cx,cy){const p=goal();if(!p)return;const d=Math.hypot(p[0]*T-P.x,p[1]*T-P.y);if(d<60)return;const a=Math.atan2(p[1]*T-P.y,p[0]*T-P.x),x=(P.x-cx+Math.cos(a)*30)*SC,y=(P.y-10-cy+Math.sin(a)*30)*SC;tg.save();tg.translate(x,y);tg.rotate(a);tg.beginPath();tg.moveTo(11,0);tg.lineTo(-6,-8);tg.lineTo(-2,0);tg.lineTo(-6,8);tg.closePath();tg.lineWidth=4;tg.strokeStyle='#4a1828';tg.stroke();tg.fillStyle='#ffd25e';tg.fill();tg.restore();}
 const setH=(e,h)=>{if(e._h!==h){e._h=h;e.innerHTML=h;}},setT=(e,t)=>{if(e.textContent!==t)e.textContent=t;},shade=(c,k)=>{const n=parseInt((c.length===4?c.replace(/#(.)(.)(.)/,'#$1$1$2$2$3$3'):c).slice(1),16);return`rgb(${[n>>16,n>>8&255,n&255].map(v=>Math.round(v*k)).join()})`;};
 const skc=x=>`--a:${shade(x.c||'#b9a2f2',.97)};--b:${shade(x.c||'#8a70d0',.5)}`,cpx=(i,f)=>{const c=document.createElement('canvas');c.width=i.width;c.height=i.height;c.className='px';c.getContext('2d').drawImage(i,0,0);if(f!==undefined)f.replaceChildren(c);return c;};
@@ -689,7 +692,7 @@ function menu(t){TAB=t||TAB;let h='<div class="nav">'+[['st','스탯','user'],['
  if(TAB==='sk')h+=`<p>스킬 포인트 ${P.sp}점 · 1, 2, 3 칸에 끼워서 써요</p>`+mine().map(s=>{const l=P.sk[s.id];return row(s.n+(l?' Lv'+l:''),`${s.d} · 마나 ${s.mp} · ${s.cd}초`+(l?'':s.book?' · 마법 도서관에서 배워요':' · Lv'+s.lv+'에 배워요'),'',l?sic(s):gic('lock','#c9c3d8','#9a92b2'))+(l?'<div class="tb" style="margin-top:6px">'+[0,1,2].map(i=>`<button data-a="slot" data-v="${s.id},${i}" aria-pressed="${P.slot[i]===s.id}">${i+1}번 칸</button>`).join('')+btn('sp',s.id,'강화',P.sp>0&&l<5)+'</div>':'');}).join('');
  if(TAB==='bag'){h+='<h3>입고 있는 장비</h3>'+row(wn(P.eq.w),ids({k:'w',...P.eq.w}),'',iic({k:'w',t:P.eq.w.t}))+row(P.eq.a?an(P.eq.a):'갑옷 없음',P.eq.a?ids({k:'a',...P.eq.a}):'상점에서 살 수 있어요','',iic({k:'a'}))+row(P.eq.r?ACC[P.eq.r].n:'장신구 없음',P.eq.r?ACC[P.eq.r].d:'','',iic({k:'r'}))+'<h3>가방</h3>'+(P.bag.map((x,i)=>row(inm(x),ids(x),btn('eq',i,'끼기'),iic(x))).join('')||'<p>비어 있어요.</p>')+'<h3>재료</h3>'+(Object.keys(P.mat).filter(k=>P.mat[k]>0).map(k=>row(MATS[k][0]+' ×'+P.mat[k],'','',mic())).join('')||'<p>몬스터를 잡으면 모여요.</p>');}
  if(TAB==='q')h+=QUESTS.map((q,i)=>row(q.n,i<P.q.i?'완료':i===P.q.i?(P.q.s?`${MOBS[q.k].n} ${P.q.c}/${q.c}`:'촌장에게 받을 수 있어요')+` · 보상 ${N(q.g)} G, 경험치 ${N(q.x)}`:'아직 몰라요')).join('');
- if(TAB==='map')h+=(map.sp?btn('wmap','','정령의 숲 지도 펼치기',1,1)+'<div style="height:12px"></div>':'')+Object.keys(MAPS).filter(k=>!MAPS[k].sp).map(k=>{const m=MAPS[k],l=[...new Set(m.spawn.map(s=>s[0]))].concat(m.boss?[m.boss[0]]:[]);return row(m.n+(map.k===k?' · 지금 여기':''),l.map(x=>`${MOBS[x].n} Lv${MOBS[x].lv}${MOBS[x].boss?' 보스':''}`).join(', ')||'안전한 마을');}).join('')+row('정령의 숲'+(map.sp?' · 지금 여기 ('+map.n+')':''),'마을 남쪽 길 · '+Object.values(RGN).map(x=>x.n).join(', '))+`<div class="tb" style="margin-top:12px">${btn('home','','마을로 돌아가기 (50 G)',P.gold>=50&&!map.safe&&!mobs.some(e=>e.on>0),1)}</div><p>싸우는 중에는 돌아갈 수 없어요.</p>`;
+ if(TAB==='map')h+=(map.sp&&!map.core?btn('core','','정령의 코어로 돌아가기',1,1)+'<div style="height:12px"></div>':'')+Object.keys(MAPS).filter(k=>!MAPS[k].sp).map(k=>{const m=MAPS[k],l=[...new Set(m.spawn.map(s=>s[0]))].concat(m.boss?[m.boss[0]]:[]);return row(m.n+(map.k===k?' · 지금 여기':''),l.map(x=>`${MOBS[x].n} Lv${MOBS[x].lv}${MOBS[x].boss?' 보스':''}`).join(', ')||'안전한 마을');}).join('')+row('정령의 숲'+(map.sp?' · 지금 여기 ('+map.n+')':''),'마을 남쪽 길 · '+Object.values(RGN).map(x=>x.n).join(', '))+`<div class="tb" style="margin-top:12px">${btn('home','','마을로 돌아가기 (50 G)',P.gold>=50&&!map.safe&&!mobs.some(e=>e.on>0),1)}</div><p>싸우는 중에는 돌아갈 수 없어요.</p>`;
  if(TAB==='set')h+=setHtml();
  open_('메뉴',h);}
 const NPC={
@@ -705,7 +708,7 @@ const NPC={
 for(const k in NPC){const f=NPC[k];NPC[k]=(...a)=>{TALK=k;try{f(...a);}finally{TALK=null;}};}
 let SHOP='buy';const ec=x=>Math.round(40*(x.t+1)*(x.p+1)*(1+x.p*.25)),eo=x=>[Math.max(20,95-x.p*7),x.p<4?0:Math.min(30,(x.p-3)*5)];
 const pay=c=>{if(P.gold<c)return false;P.gold-=c;return true;};
-const ACT={soon(v){toast(v+'은(는) 아직 준비 중이에요');},wmap(){close_();openWorld();},lock(){setLock(!LOCK);setUI();},view(){if(!V3||V3.lost){toast('이 기기에서는 3D를 켤 수 없어요');return;}const l=['tps','top','2d'];setView(l[(l.indexOf(VIEW)+1)%3]);toast('시점: '+VN[VIEW]);if(!$('dlg').hidden)setUI();},fs(){fsTog();},x(){close_();},tab:v=>menu(v),ap(v){if(P.ap>0){P.ap--;P.pt[v]++;calc();}menu();},ap5(v){if(P.ap>4){P.ap-=5;P.pt[v]+=5;calc();}menu();},sp(v){if(P.sp>0&&P.sk[v]<5){P.sp--;P.sk[v]++;}menu();},slot(v){const[a,i]=v.split(',');const o=P.slot.indexOf(a);if(o>=0)P.slot[o]=P.slot[i];P.slot[i]=a;menu();},
+const ACT={soon(v){toast(v+'은(는) 아직 준비 중이에요');},core(){close_();enter('sp_crys');},lock(){setLock(!LOCK);setUI();},view(){if(!V3||V3.lost){toast('이 기기에서는 3D를 켤 수 없어요');return;}const l=['tps','top','2d'];setView(l[(l.indexOf(VIEW)+1)%3]);toast('시점: '+VN[VIEW]);if(!$('dlg').hidden)setUI();},fs(){fsTog();},x(){close_();},tab:v=>menu(v),ap(v){if(P.ap>0){P.ap--;P.pt[v]++;calc();}menu();},ap5(v){if(P.ap>4){P.ap-=5;P.pt[v]+=5;calc();}menu();},sp(v){if(P.sp>0&&P.sk[v]<5){P.sp--;P.sk[v]++;}menu();},slot(v){const[a,i]=v.split(',');const o=P.slot.indexOf(a);if(o>=0)P.slot[o]=P.slot[i];P.slot[i]=a;menu();},
  eq(i){const x=P.bag.splice(+i,1)[0];if(!x)return;if(x.k==='r'){if(P.eq.r)P.bag.push({k:'r',t:P.eq.r,p:0});P.eq.r=x.t;}else{const o=P.eq[x.k];if(o)P.bag.push({k:x.k,t:o.t,p:o.p});P.eq[x.k]={t:x.t,p:x.p};}calc();menu();},
  home(){if(pay(50)){close_();enter('village');}},snd(){OPT.s=!OPT.s;opt();setUI();},mus(){OPT.m=!OPT.m;opt();setUI();},set(){setUI();},
  async copy(){const c=btoa(unescape(encodeURIComponent(JSON.stringify(P))));$('sc').value=c;try{await navigator.clipboard.writeText(c);toast('저장 코드를 복사했어요');}catch(e){$('sc').select();toast('아래 칸의 코드를 길게 눌러 복사하세요');}},
@@ -734,13 +737,13 @@ $('dx').innerHTML=$('bx2').innerHTML=ic('x');$('dx').onclick=close_;$('bx2').onc
 const DE=document.documentElement,fsOn=DE.requestFullscreen||DE.webkitRequestFullscreen,fsUI=()=>{setH($('fb'),ic(isFS()?'unfull':'full')+'<em>화면</em>');$('fb').setAttribute('aria-label',isFS()?'전체화면 끄기':'전체화면');size();if(!$('dlg').hidden&&!TALK&&(okey==='mset'||okey==='설정'))setUI();};
 function fsTog(){if(matchMedia('(display-mode:standalone)').matches||navigator.standalone){toast('이미 전체화면이에요');return;}if(!fsOn){open_('전체화면으로 하기','<p>아이폰에서는 홈 화면에 추가하면 주소창 없이 전체화면으로 할 수 있어요.\n\n1. 사파리 아래쪽의 공유 버튼을 눌러요.\n2. 「홈 화면에 추가」를 눌러요.\n3. 홈 화면의 모찌 대모험을 열어요.</p><button class="main" data-a="x">알겠어요</button>');return;}
  if(isFS())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else{const q=fsOn.call(DE,{navigationUI:'hide'});if(q&&q.catch)q.catch(()=>toast('이 브라우저에서는 전체화면을 켤 수 없어요'));}}
-for(const k of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(k,()=>setTimeout(fsUI,60));$('fb').onclick=fsTog;fsUI();const talk=()=>{if(near&&!paused)near[2]==='@look'?lookAt():NPC[near[2]]();};$('act').onclick=talk;
+for(const k of['fullscreenchange','webkitfullscreenchange'])document.addEventListener(k,()=>setTimeout(fsUI,60));$('fb').onclick=fsTog;fsUI();const talk=()=>{if(near&&!paused)near[2]==='@core'?openWorld():near[2]==='@look'?lookAt():NPC[near[2]]();};$('act').onclick=talk;
 // ======================= 정령의 숲 지도 화면 =======================
 function openWorld(){if($('chat').classList.contains('on'))chatOpen(false);const W=$('wi');if(!W.firstChild){W.style.backgroundImage='url(spirit.webp)';W.innerHTML=Object.keys(RGN).map(k=>`<button data-sp="${k}" style="left:${RGN[k].at[0]}%;top:${RGN[k].at[1]}%"><span>${RGN[k].n}</span></button>`).join('');W.onclick=e=>{const b=e.target.closest('[data-sp]');if(b)goSpirit(b.dataset.sp);};}
- for(const b of W.children){const me=map.sp===b.dataset.sp;b.classList.toggle('me',me);b.setAttribute('aria-current',me);}$('wp').textContent=map.sp?'지금 있는 곳: '+map.n:'가고 싶은 곳을 눌러요';$('wv').hidden=!map.sp;
+ for(const b of W.children){const me=map.sp===b.dataset.sp;b.classList.toggle('me',me);b.setAttribute('aria-current',me);}$('wp').textContent=map.sp?'정령을 찾으러 갈 곳을 눌러요':'가고 싶은 곳을 눌러요';$('wv').hidden=!map.sp;
  $('wm').hidden=false;paused=true;grab(false);look=null;joy=null;$('joy').hidden=true;atkHeld=0;mouse.d=0;for(const k in keys)keys[k]=0;$('act').hidden=true;snd('sk');}
 function closeWorld(){$('wm').hidden=true;paused=false;if(LOCK)grab(true);hud();}
-function goSpirit(k){audio();closeWorld();if(map.sp!==k){enter('sp_'+k);L.wm=0;snd('lv');}}
+function goSpirit(k){audio();closeWorld();if(map.sp!==k){enter('sp_'+k);snd('lv');}}
 $('wx').onclick=closeWorld;$('wv').onclick=()=>{closeWorld();enter('village',24,28.5);};
 function lookAt(){const k=map.lm[0],q=LMK[k],A=AMB[map.th][0];L.lk=1.2;for(let i=0;i<40;i++){const a=i*.157;fx.push({x:P.x+Math.cos(a)*12,y:P.y-4,vx:Math.cos(a)*rnd(20,70),vy:rnd(-110,-30),l:rnd(.6,1.2),c:i%3?A:'#fff',s:2});}ring(P.x,P.y-3,30,A);snd('lv');open_(q.n,`<p>${q.t}</p><button class="main" data-a="x">기억해 둘게요</button>`);}
 // ======================= 저장·시작 =======================
