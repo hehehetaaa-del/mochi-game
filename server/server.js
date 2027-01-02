@@ -560,6 +560,7 @@ function api(req, res, p, u) {
       json(res, 200, { code: wc, s: shortCode(wc), name: w.name, data: w.data, o: w.o, on: (DB.users[w.o] || {}).nick || '모찌', t: w.t }); return;
     }
     if (p === '/api/sys') { json(res, 200, sysState()); return; }
+    if (p === '/api/rpg/rank') { json(res, 200, Object.values(DB.users).filter(v => v.rpg && v.rpg.d).map(v => ({ nick: v.nick, lv: v.rpg.d.lv | 0, x: +v.rpg.d.exp || 0, c: cleanStr(v.rpg.d.cls, 8) })).sort((a, b) => b.lv - a.lv || b.x - a.x).slice(0, 20).map(({ nick, lv, c }) => ({ nick, lv, c }))); return; }
 
     if (p === '/api/users') {
       const list = Object.values(DB.users).map(x => ({ nick: x.nick, lastSeen: x.lastSeen || 0, lv: lvOf(x.xp || 0).lv })).sort((a, b) => b.lastSeen - a.lastSeen);
@@ -614,6 +615,12 @@ function api(req, res, p, u) {
       if (nickTaken(nick, id)) { json(res, 409, { error: 'nicktaken' }); return; }
       x.nick = nick; markDirty(); json(res, 200, { nick }); return;
     }
+    // ---- 모찌 대모험(RPG) 저장: 캐릭터를 계정에 넣어 둬요 (rpg/index.html) ----
+    if (p === '/api/rpg/load') { json(res, 200, { save: x.rpg ? x.rpg.d : null, t: x.rpg ? x.rpg.t : 0, nick: x.nick }); return; }
+    if (p === '/api/rpg/save') { const sv = d.save, t = Math.min(Date.now() + 60000, +d.t || 0);
+      if (!sv || typeof sv !== 'object' || sv.v !== 1 || !(sv.lv >= 1 && sv.lv <= 40) || !(t > 0) || JSON.stringify(sv).length > 20000) { json(res, 400, { error: 'save' }); return; }
+      if (x.rpg && x.rpg.t !== (+d.base || 0)) { json(res, 409, { error: 'old', save: x.rpg.d, t: x.rpg.t }); return; }
+      x.rpg = { d: sv, t }; x.lastSeen = Date.now(); markDirty(); json(res, 200, { ok: true }); return; }
     if (p === '/api/rival') {
       const g = String(d.g); if (!GAMES[g]) { json(res, 404, { error: 'game' }); return; }
       const up = GAMES[g] > 0, R = DB.rec[g] || {}, arr = Object.entries(R).filter(([i]) => DB.users[i]).map(([i, r]) => ({ i, nick: DB.users[i].nick, v: r.v, t: r.t })).sort((a, b) => up ? b.v - a.v || a.t - b.t : a.v - b.v || a.t - b.t), k = arr.findIndex(e => e.i === id);
@@ -741,7 +748,7 @@ function api(req, res, p, u) {
     if (p === '/api/ghost/get') { const g = (x.gh || {})[String(d.k || '')]; json(res, 200, g ? { t: g.t, p: g.p, k: g.kt, d: g.dc } : null); return; }
     if (p === '/api/my') { const out = {}; for (const g in GAMES) if ((DB.rec[g] || {})[id]) out[g] = DB.rec[g][id]; if (x.recDel) { out._del = {}; for (const [g, z] of Object.entries(x.recDel)) out._del[g] = z.t; } json(res, 200, out); return; }
     json(res, 404, { error: 'no' });
-  }, p === '/api/world/save' ? 2000000 : p === '/api/ghost/save' ? 900000 : p === '/api/photo/set' ? 64000 : 4000);
+  }, p === '/api/world/save' ? 2000000 : p === '/api/ghost/save' ? 900000 : p === '/api/photo/set' ? 64000 : p === '/api/rpg/save' ? 90000 : 4000);
 }
 // 친구에게 알려 주기 쉬운 숫자 4자리 서버 코드
 function shortCode(code) { const w = DB.worlds[code]; if (!w) return ''; if (w.s) return w.s;
@@ -795,6 +802,8 @@ const server = http.createServer((req, res) => {
   if (p === '/health') { json(res, 200, { ok: true, rooms: rooms.size, conns: conns.size, store: { neon: NEON.url ? (NEON.ready ? 'ok' : (NEON.last === 'no-pg' ? 'no-pg' : 'wait')) : 'off', github: GH.token ? (GH.ready ? 'ok' : 'wait') : 'off' } }); return; }
   if (p === '/api/ver') { const e = loadFile('index.html'), m = e && /window\.__build="(\w+)"/.exec(e.data.slice(0, 200000).toString()); res.setHeader('Cache-Control', 'no-store'); json(res, 200, { v: m ? m[1] : '' }); return; }
   if (p.startsWith('/api/')) { api(req, res, p, u); return; }
+  if (p === '/rpg') { res.writeHead(301, { Location: '/rpg/' }); res.end(); return; }
+  if (p === '/rpg/' || p === '/rpg/index.html') { sendFile(req, res, 'rpg/index.html'); return; }
   // 게임 파일
   let f = p === '/' ? 'index.html' : p.slice(1);
   if (!f.includes('.') && /^[\w/-]{1,40}$/.test(f)) f = 'index.html'; // /1 같은 주소도 게임으로 열기
