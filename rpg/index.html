@@ -153,7 +153,7 @@ const QUESTS=[
  {n:'늑대 꼬리 소동',k:'skewer',c:6,g:220,x:130,pot:3,t:'꼬리꼬치 늑대들이 마을 떡을 훔쳐 가고 있네.\n들판 가운데에서 6마리를 혼내 주게.'},
  {n:'따가운 병정들',k:'chest',c:8,g:350,x:280,pot:3,t:'밤송이 병정들이 동굴 가는 길을 막았다네.\n들판 동쪽의 병정 8마리를 물리쳐 주게.'},
  {n:'동굴 정찰',k:'cookie',c:10,g:600,x:620,pot:4,t:'들판 북동쪽에 팥앙금 동굴이 있네.\n안에 있는 바사삭 해골 10마리를 처치하고 돌아오게.'},
- {n:'흑당 마왕',k:'king',c:1,g:2500,x:1600,pot:6,t:'이제 때가 됐네. 동굴 가장 위쪽 방에 흑당 마왕이 있어.\n바닥에 빨간 원이 보이면 바로 피하게. 물약도 넉넉히 챙기고!'},
+ {n:'흑당 마왕',k:'king',c:1,g:2500,x:1600,pot:6,t:'이제 때가 됐네. 동굴 맨 안쪽 끝에 흑당 마왕이 있어.\n바닥에 빨간 원이 보이면 바로 피하게. 물약도 넉넉히 챙기고!'},
  {n:'바삭한 침략자',k:'crust',c:12,g:1500,x:2200,pot:5,t:'자네가 정말 마왕을 쓰러뜨렸단 말인가! 고맙네, 영웅이여.\n그런데 들판 남동쪽 그을린 폐허에 더 센 놈들이 나타났다네.\n누룽지 전사 12마리를 부탁하네.'},
  {n:'재채기 유령',k:'pepper',c:12,g:2400,x:3200,pot:5,t:'폐허 동쪽의 후추 유령 때문에 온 마을이 재채기를 하네.\n12마리를 쫓아 주게. Lv20이 되면 전직관도 만나 보게나.'},
  {n:'설산의 거인',k:'yeti',c:1,g:15000,x:9000,pot:10,t:'폐허 북쪽 너머 우유빛 설산에 팥빙수 거인이 산다네.\nLv20부터 들어갈 수 있지만 Lv28은 되어야 안전할 걸세.\n이 세계의 운명을 자네에게 맡기겠네!'}];
@@ -162,14 +162,16 @@ const MAPS={
   name:{chief:'촌장의 집',shop:'상점',book:'마법 도서관',inn:'모찌 여관',job:'전직의 전당',smith:'대장간',play:'놀이방',tip:'안내소'}, // 집 위치는 src/art.py 가 만든 ART 에 있다
   npc:[[19.9,11.7,'chief','촌장','mugwort'],[36.5,11.7,'shop','상인 콩이','berry'],[13.6,11.7,'book','사서 먹물','sesame'],[13.3,24.6,'inn','여관 주인 포근','rice'],[30.1,11.7,'job','전직관 달무리','berry'],[36.8,24.6,'smith','대장장이 쿵떡','sesame'],[19.5,24.6,'play','놀이꾼 데굴','mugwort'],[30.6,24.6,'tip','꼬마 모찌','rice']],
   port:[[47.5,15.5,'field',2.5,17,'콩고물 들판'],[24,.6,'',0,0,'북쪽 길 (준비 중)'],[24,31.4,'',0,0,'남쪽 길 (준비 중)']],spawn:[],pond:[]},
- field:{n:'콩고물 들판',w:64,h:36,th:'grass',start:[3,17],tree:.022,path:[[0,16,40,18],[38,8,40,29],[38,7,58,9],[38,28,64,30]],pond:[[14,24,8,5],[26,5,6,4]],
-  port:[[0.5,17,'village',45.6,15.5,'달떡마을'],[58,8,'cave',22,36,'팥앙금 동굴 Lv8'],[63,29,'ruin',3,29,'그을린 폐허 Lv14']],spawn:[['jelly',5,4,22,31,9],['skewer',22,8,37,32,8],['chest',41,10,61,27,10]]},
- cave:{n:'팥앙금 동굴',w:44,h:40,th:'cave',dark:1,start:[22,36],room:[[17,31,11,7],[4,22,14,8],[26,22,14,8],[13,17,18,4],[12,3,20,11]],hall:[[21,20,24,32],[10,25,34,27],[21,13,24,18]],
-  port:[[22.5,37.4,'field',56,8.5,'콩고물 들판']],spawn:[['cookie',5,23,17,29,7],['cookie',27,23,39,29,5],['burnt',27,23,39,29,3],['burnt',14,17,30,20,4]],boss:['king',22,8]},
- ruin:{n:'그을린 폐허',w:56,h:36,th:'ash',start:[3,29],tree:.024,path:[[0,28,30,30],[28,4,30,30],[28,4,50,6]],pond:[],
-  port:[[0.5,29,'field',61,29,'콩고물 들판'],[50,4.6,'snow',3,30,'우유빛 설산 Lv20',20]],spawn:[['crust',5,5,27,26,10],['pepper',32,9,53,33,10]]},
- snow:{n:'우유빛 설산',w:58,h:38,th:'snow',start:[3,30],tree:.022,path:[[0,29,34,31],[33,12,35,31]],pond:[[10,8,8,5]],
-  port:[[0.5,30,'ruin',48,6.4,'그을린 폐허']],spawn:[['snow',5,14,31,35,10],['bat',36,14,55,35,10]],boss:['yeti',46,7]}};
+ // spawn: [몬스터, 왼쪽, 위, 오른쪽, 아래, 동시에 나오는 최대 수]
+ field:{n:'콩고물 들판',w:104,h:58,th:'grass',start:[3,28],tree:.02,path:[[0,27,64,29],[62,11,64,48],[62,11,96,13],[62,46,104,48]],pond:[[20,38,11,7],[40,8,9,6],[76,27,10,7]],
+  port:[[0.5,28,'village',45.6,15.5,'달떡마을'],[96,12,'cave',24,60.5,'팥앙금 동굴 Lv8'],[103,47,'ruin',3,47,'그을린 폐허 Lv14']],spawn:[['jelly',6,6,34,52,6],['skewer',37,7,60,52,6],['chest',67,16,99,43,6]]},
+ // 동굴: 커다란 사각형 방 하나. 아래가 입구, 가운데가 사냥터, 맨 위(path 칸)가 보스 자리
+ cave:{n:'팥앙금 동굴',w:48,h:66,th:'cave',dark:1,start:[24,60.5],room:[[2,3,44,60]],hall:[],path:[[12,3,36,19]],lamp:[[12,20],[36,20],[4,12],[43,12],[4,30],[43,30],[4,42],[43,42],[4,54],[43,54]],
+  port:[[24,62.4,'field',93.5,12.5,'콩고물 들판']],spawn:[['cookie',5,40,43,56,5],['burnt',5,27,43,40,4]],boss:['king',24,9]},
+ ruin:{n:'그을린 폐허',w:90,h:58,th:'ash',start:[3,47],tree:.022,path:[[0,46,48,48],[46,7,48,48],[46,7,84,9]],pond:[],
+  port:[[0.5,47,'field',100.5,47,'콩고물 들판'],[84,8,'snow',3,47,'우유빛 설산 Lv20',20]],spawn:[['crust',6,7,43,43,7],['pepper',51,13,85,53,7]]},
+ snow:{n:'우유빛 설산',w:92,h:60,th:'snow',start:[3,47],tree:.02,path:[[0,46,54,48],[52,13,54,48],[52,13,74,15]],pond:[[14,12,12,8]],
+  port:[[0.5,47,'ruin',81,8.4,'그을린 폐허']],spawn:[['snow',6,22,49,55,7],['bat',57,28,87,55,6]],boss:['yeti',80,11]}};
 const TIPS=['적이 공격하기 직전에 대쉬하면 안 맞아요!','바닥의 빨간 원은 보스 공격이에요. 바로 벗어나세요!','안 쓰는 재료는 상점에 팔거나 대장간에서 장비로 만들어요.','마법 도서관의 스킬북은 Lv12부터 배울 수 있어요.','보스는 쓰러뜨린 뒤 1분이 지나면 다시 나타나요.'];
 // ======================= 기본 도구 =======================
 const $=i=>document.getElementById(i),T=16,rnd=(a,b)=>a+Math.random()*(b-a),ri=(a,b)=>Math.floor(rnd(a,b+1)),cl=(v,a,b)=>v<a?a:v>b?b:v,hy=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),N=n=>Math.floor(n).toLocaleString('ko-KR');
@@ -220,7 +222,7 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
  if(D.img){m.mk=ART.mk;m.bg=IV;for(let y=0;y<h;y++)for(let x=0;x<w;x++)m.so[y*w+x]=+m.mk[y*2+1][x*2+1];
   for(const[n,x,y,l]of ART.ob){const i=art(n);m.ob.push({n,x,y:y-1,i,dx:i.width/2,dy:i.height-1,l:l&&D.name[l]});}return MC[k]=m;}
  const box=(a,b,c,d,v)=>{for(let y=Math.max(0,b);y<Math.min(h,d);y++)for(let x=Math.max(0,a);x<Math.min(w,c);x++)G[y*w+x]=v;};
- if(D.room){G.fill(3);for(const q of D.room)box(q[0],q[1],q[0]+q[2],q[1]+q[3],0);for(const q of D.hall)box(...q,0);}
+ if(D.room){G.fill(3);for(const q of D.room)box(q[0],q[1],q[0]+q[2],q[1]+q[3],0);for(const q of D.hall)box(...q,0);for(const q of D.path||[])box(...q,1);}
  else{for(const q of D.path)box(...q,1);for(const[x,y,a,b]of D.pond||[])for(let j=0;j<b;j++)for(let i=0;i<a;i++)if(Math.hypot((i-a/2+.5)/(a/2),(j-b/2+.5)/(b/2))<1)G[(y+j)*w+x+i]=2;
   box(0,2,w,4,4);box(0,h-3,w,h-1,4);}
  const keep=(x,y)=>D.port.some(p=>Math.hypot(p[0]-x-.5,p[1]-y-.5)<4)||(D.boss&&Math.hypot(D.boss[1]-x,D.boss[2]-y)<7),near1=(x,y)=>{for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if(at(x+a,y+b)===1||at(x+a,y+b)===2)return true;return false;};
@@ -229,6 +231,7 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
   const e=x<1||y<2||x>=w-1||y>=h-1;if(e&&v!==1){so(x,y);if(y<2?y===1&&(x+1)%3===0:y>=h-1?x%5===0:y>4&&y%3===0)put(th+(r()<.7?'_t0':'_t1'),x*T+8+r()*8-4,y*T+14);}
   else if(!v&&!keep(x,y)){if(r()<D.tree&&!near1(x,y)){so(x,y);put(th+(r()<.45?'_t0':r()<.7?'_t1':'_bu'),x*T+8,y*T+14);}else if(r()<.035&&!near1(x,y))deco.push([r()<.75?'fl':'ro',x,y]);}}
  for(const p of D.port){const x=p[0]<2?2.6:p[0]>w-2?w-2.6:p[0]+1.7,y=p[1]-1.3;if(!D.room){put(th+'_sg',x*T,y*T+6);so(x|0,y|0);}else for(const a of[-2,2]){put('l0',(p[0]+a)*T,p[1]*T-4);so(p[0]+a|0,p[1]-.5|0);}}
+ for(const[x,y]of D.lamp||[]){put('l0',x*T,y*T+8);so(x|0,y|0);so(x-.1|0,y|0);}
  const c=document.createElement('canvas');c.width=w*T;c.height=h*T;const q=c.getContext('2d'),TL=art(th+'_tl'),CL=art(th+'_cl'),tile=(X,Y,v)=>q.drawImage(TL,(r()*8|0)*16,v?16:0,16,16,X,Y,16,16),WA={grass:['#4cb4ee','#2f86c6','#8a7f78'],ash:['#6f8790','#4f646e','#5a4c48'],snow:['#a6def8','#7ab8de','#8fa6c4'],cave:['#7b3a50','#5a2438','#3a1526']}[th];
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=G[y*w+x],X=x*T,Y=y*T;
   if(v===3){if(at(x,y+1)!==3){q.drawImage(CL,(x%4)*16,10,16,16,X,Y,16,16);R(q,X,Y,T,2,'#2a1024');R(q,X,Y+14,T,2,'#2a102466');}else{R(q,X,Y,T,T,'#2a1024');if(r()<.25)R(q,X+r()*12|0,Y+r()*12|0,3,2,'#3b1a33');}continue;}
@@ -241,8 +244,9 @@ function getMap(k){if(MC[k])return MC[k];const D=MAPS[k],m=Object.assign({k,so:n
 const solid=(x,y)=>{if(map.mk)return x<0||y<0||x>=map.w*T||y>=map.h*T||map.mk[y>>3][x>>3]==='1';const a=x/T|0,b=y/T|0;return x<0||y<0||a>=map.w||b>=map.h||map.so[b*map.w+a];};
 const hitW=(x,y,r)=>solid(x-r,y-r*.6)||solid(x+r,y-r*.6)||solid(x-r,y+r*.6)||solid(x+r,y+r*.6);
 function mv(e,dx,dy,r){if(!hitW(e.x+dx,e.y,r))e.x+=dx;if(!hitW(e.x,e.y+dy,r))e.y+=dy;}
-function enter(k,x,y){const was=map;map=getMap(k);P.map=k;const s=map.start;P.x=(x==null?s[0]:x)*T;P.y=(y==null?s[1]:y)*T;mobs=[];shots=[];fx=[];txt=[];drop=[];zones=[];tm=[];map.spT=map.spawn.map(()=>0);
+function enter(k,x,y){const was=map;map=getMap(k);P.map=k;const s=map.start;P.x=(x==null?s[0]:x)*T;P.y=(y==null?s[1]:y)*T;mobs=[];shots=[];fx=[];txt=[];drop=[];zones=[];tm=[];map.spT=map.spawn.map(()=>-9);L.bz=0;
  if(map.boss&&gt-map.bossAt>60)spawn(map.boss[0],map.boss[1]*T,map.boss[2]*T);cam.x=P.x-VW/2;cam.y=P.y-VH/2;if(!was)cam3.a=-Math.PI/2;else{$('fade').classList.remove('go');void $('fade').offsetWidth;$('fade').classList.add('go');}if(V3)V3.snap=1;$('mn').firstElementChild.textContent=map.n;if(was)toast(map.n);music(k);save();hud();}
+const BZ=13*T; // 보스 자리 반지름
 function spawn(k,x,y,sum){const b=MOBS[k],L=b.lv,B=b.boss;const hp=Math.round((14+14*L+.3*L*L)*(B?48:1));const e={k,b,x,y,hx:x,hy:y,r:b.r||8,hp,max:hp,atk:(6+2.5*L)*(B?1.3:b.ranged?.85:1),cd:rnd(.5,1.5),wu:0,an:rnd(0,9),slow:0,burn:0,hit:0,fx:1,wt:0,wx:0,wy:0,on:0,sum,pt:3,ph:0};mobs.push(e);return e;}
 // ======================= 플레이어 =======================
 const need=l=>Math.floor(20*Math.pow(l,1.6)),CAP=40;
@@ -298,7 +302,7 @@ function bossAI(e,dt){e.pt-=dt;const ang=e.hp<e.max*.5;if(ang&&!e.ph){e.ph=1;toa
  else if(q===2){const n=ang?20:14;for(let i=0;i<n;i++)bolt(e,i/n*6.283+e.n,68,ice?'#b8f0ff':'#a8506c',e.atk*.9);snd('sk');}
  else if(q===3){warn(e.x,e.y,62,1.05,e.atk*1.9);e.wu=1.05;}
  else if(ice){for(let i=-3;i<=3;i++)bolt(e,a+i*.17,105,'#fff',e.atk);}
- else if(mobs.filter(m=>m.sum&&!m.dead).length<4)for(let i=0;i<2;i++){const m=spawn('cookie',e.x+(i?28:-28),e.y+16,1);m.on=9;}}
+ else if(mobs.filter(m=>m.sum&&!m.dead).length<2)for(let i=0;i<2;i++){const m=spawn('cookie',e.x+(i?28:-28),e.y+16,1);m.on=9;}}
 // ======================= 한 프레임 =======================
 const keys={},mouse={x:0,y:0,on:0,d:0};let touch=matchMedia('(pointer:coarse)').matches,joy=null,atkHeld=0;
 const inp=()=>{let x=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),y=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);if(joy&&joy.m){x=joy.dx;y=joy.dy;}if(is3()&&VIEW==='tps'){const c=Math.cos(cam3.a),n=Math.sin(cam3.a);return{x:-y*c-x*n,y:-y*n+x*c};}return{x,y};};
@@ -311,14 +315,14 @@ function step(dt){gt+=dt;for(const k of['ac','dcd','inv','guard','fast','at','pc
   P.hp=Math.min(S.hp,P.hp+(S.hp*.006*S.reg+(map.safe?S.hp*.04:0))*dt);P.mp=Math.min(S.mp,P.mp+(S.mp*.022*S.reg+1+(map.safe?S.mp*.05:0))*dt);
   for(const p of map.port)if(Math.hypot(p[0]*T-P.x,p[1]*T-P.y)<13){if(p[6]&&P.lv<p[6]){if(!L.pw||gt-L.pw>3){L.pw=gt;toast('Lv'+p[6]+'부터 들어갈 수 있어요');}}else if(!p[2]){if(!L.pw||gt-L.pw>4){L.pw=gt;toast('이 길은 아직 막혀 있어요. 새로운 지역을 준비하고 있어요');}}else{enter(p[2],p[3],p[4]);return;}}
   near=null;for(const n of map.npc||[])if(Math.hypot(n[0]*T-P.x,n[1]*T-P.y)<26)near=n;}
- map.spawn.forEach((s,i)=>{map.spT[i]-=dt;if(map.spT[i]>0)return;const have=mobs.filter(e=>e.sz===i).length,first=map.spT[i]>-1&&!map['f'+i];map.spT[i]=5;let n=s[5]-have;if(!first&&map['g'+i]===gt)n=0;for(let k=0;k<n;k++)for(let q=0;q<20;q++){const x=rnd(s[1],s[3])*T,y=rnd(s[2],s[4])*T;if(!hitW(x,y,7)&&Math.hypot(x-P.x,y-P.y)>110){spawn(s[0],x,y).sz=i;break;}}});
+ map.spawn.forEach((s,i)=>{map.spT[i]-=dt;if(map.spT[i]>0)return;const first=map.spT[i]<-5,have=mobs.filter(e=>!e.dead&&e.sz===i).length;map.spT[i]=4;const n=first?s[5]:Math.min(1,s[5]-have);for(let k=0;k<n;k++)for(let q=0;q<40;q++){const x=rnd(s[1],s[3])*T,y=rnd(s[2],s[4])*T;if(!hitW(x,y,7)&&Math.hypot(x-P.x,y-P.y)>120&&!mobs.some(e=>!e.dead&&Math.hypot(e.x-x,e.y-y)<80)){spawn(s[0],x,y).sz=i;break;}}});
  for(const e of mobs){if(e.dead)continue;e.an+=dt*6;if(e.hit>0)e.hit-=dt;if(e.slow>0)e.slow-=dt;if(e.on>0)e.on-=dt;if(e.burn>0){e.burn-=dt;e.bt=(e.bt||0)-dt;if(e.bt<=0){e.bt=.5;const d=Math.ceil(e.bd);e.hp-=d;num(e.x,e.y-20,d,'#ff9a5c');if(e.hp<=0){die(e);continue;}}}
-  const d=hy(e,P),B=e.b.boss,see=!L.dead&&(d<(B?130:78)||e.on>0)&&d<260,v=e.b.v*(e.slow>0?.4:1)*(e.ph?1.25:1);e.cd-=dt;
-  if(B&&see){e.seen=1;if(!e.sum)bossAI(e,dt);}
+  const d=hy(e,P),B=e.b.boss,inz=!B||Math.hypot(P.x-e.hx,P.y-e.hy)<BZ,see=!L.dead&&inz&&(d<(B?130:78)||e.on>0)&&d<260,v=e.b.v*(e.slow>0?.4:1)*(e.ph?1.25:1);e.cd-=dt;
+  if(B){if(inz&&!L.bz&&!L.dead)toast(e.b.n+'의 자리예요! 나가면 쫓아오지 않아요');L.bz=inz;}if(B&&see){e.seen=1;if(!e.sum)bossAI(e,dt);}
   if(e.wu>0){e.wu-=dt;if(e.wu<=0&&!B){if(e.b.ranged)bolt(e,Math.atan2(P.y-8-e.y+e.r,P.x-e.x),85,e.b.s==='snow'?'#eaf7ff':'#ffb04a',e.atk);else if(d<e.r+19)ouch(e.atk);e.cd=e.b.ranged?2.2:1.2;}continue;}
   if(see){const a=Math.atan2(P.y-e.y,P.x-e.x),stop=e.b.ranged?68:e.r+10;e.fx=Math.cos(a)<0?-1:1;if(d>stop)mv(e,Math.cos(a)*v*dt,Math.sin(a)*v*dt,6);else if(e.cd<=0){if(B){ouch(e.atk);e.cd=1.3;}else e.wu=.4;}
    for(const o of mobs)if(o!==e&&!o.dead){const q=hy(o,e);if(q<12&&q>.1)mv(e,(e.x-o.x)/q*20*dt,(e.y-o.y)/q*20*dt,6);}}
-  else{e.wt-=dt;if(e.wt<=0){e.wt=rnd(1,3);const a=Math.hypot(e.x-e.hx,e.y-e.hy)>50?Math.atan2(e.hy-e.y,e.hx-e.x):rnd(0,6.28),go=Math.random()<.6?.45:0;e.wx=Math.cos(a)*go;e.wy=Math.sin(a)*go;if(e.wx)e.fx=e.wx<0?-1:1;}mv(e,e.wx*v*dt,e.wy*v*dt,6);if(B&&d>220&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.05*dt);}}}
+  else{e.wt-=dt;if(e.wt<=0){e.wt=rnd(1,3);const a=Math.hypot(e.x-e.hx,e.y-e.hy)>50?Math.atan2(e.hy-e.y,e.hx-e.x):rnd(0,6.28),back=B&&Math.hypot(e.x-e.hx,e.y-e.hy)>50,go=back?1.4:Math.random()<.6?B?.25:.45:0;if(back)e.wt=.3;e.wx=Math.cos(a)*go;e.wy=Math.sin(a)*go;if(e.wx)e.fx=e.wx<0?-1:1;}mv(e,e.wx*v*dt,e.wy*v*dt,6);if(B&&(!inz||d>220)&&e.hp<e.max){e.hp=Math.min(e.max,e.hp+e.max*.05*dt);}}}
  mobs=mobs.filter(e=>!e.dead);
  for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;s.l-=dt;if(s.foe){if(Math.hypot(s.x-P.x,s.y-P.y+7)<10){if(L.inv<=0&&!(L.dash>0)){ouch(s.d);s.l=0;}}}else for(const e of mobs)if(!e.dead&&!s.hs.has(e)&&Math.hypot(e.x-s.x,e.y-e.r-s.y)<e.r+s.r+2){s.hs.add(e);if(s.ex){boom(s.x,s.y,s.ex,s.m,s);s.l=0;snd('boom');}else hurt(e,s.m,s);if(!s.pierce){s.l=0;break;}}
   if(s.l>0&&solid(s.x,s.y+6)&&map.th==='cave')s.l=0;}
@@ -376,7 +380,7 @@ const load3=()=>new Promise((ok,no)=>{if(window.THREE)return ok();const e=docume
 const is3=()=>V3&&VIEW!=='2d';
 function make3D(){const X=THREE,C=c=>new X.Color(c),cvs=document.createElement('canvas');cvs.id='v3';$('w').after(cvs);
  const R3=new X.WebGLRenderer({canvas:cvs,antialias:true,powerPreference:'high-performance'});R3.shadowMap.enabled=true;R3.shadowMap.type=X.PCFSoftShadowMap;R3.shadowMap.autoUpdate=false;
- const sc=new X.Scene(),cm=new X.PerspectiveCamera(55,1,.1,120),hemi=new X.HemisphereLight('#ffffff','#9fb08a',1.9),sun=new X.DirectionalLight('#fff3d6',2.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sc.add(hemi,sun,sun.target);sc.fog=new X.Fog('#a9dcff',20,52);
+ const sc=new X.Scene(),cm=new X.PerspectiveCamera(55,1,.1,60),hemi=new X.HemisphereLight('#ffffff','#9fb08a',1.9),sun=new X.DirectionalLight('#fff3d6',2.3);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;sc.add(hemi,sun,sun.target);sc.fog=new X.Fog('#a9dcff',20,52);
  let stat=new X.Group(),solidB=[],wallH=()=>0;sc.add(stat);
  // --- 재료와 모양 ---
  const GC={},geo=(k,f)=>GC[k]||(GC[k]=f()),sph=geo('s',()=>new X.SphereGeometry(1,20,14)),slo=geo('sl',()=>new X.IcosahedronGeometry(1,1)),box=geo('b',()=>new X.BoxGeometry(1,1,1)),cyl=geo('c',()=>new X.CylinderGeometry(1,1,1,14)),con=geo('k',()=>new X.ConeGeometry(1,1,10)),tor=geo('t',()=>new X.TorusGeometry(1,.12,8,26)),circ=new X.CircleGeometry(1,28),netg=new X.TorusGeometry(1,.02,5,36),moug=new X.TorusGeometry(.05,.014,5,10,Math.PI);
@@ -453,7 +457,7 @@ function make3D(){const X=THREE,C=c=>new X.Color(c),cvs=document.createElement('
   mk(P,N,U,K,lam('#fff',{map:sub(th+'_cl',0,2,64,30),vertexColors:true}));mk(TP,TN,TU,TK,lam('#fff',m.room?{color:'#331626'}:{map:sub(th+'_tl',0,0,16,16)}));
   const gt3=tex(vil?px(w*T,h*T,q=>q.drawImage(IG,0,0)):m.bg0),gr=new X.Mesh(new X.PlaneGeometry(w,h).rotateX(-Math.PI/2),new X.MeshLambertMaterial({map:gt3}));gt3.generateMipmaps=true;gr.position.set(w/2,0,h/2);gr.receiveShadow=true;gr.userData.own=1;stat.add(gr);
   // 나무·꽃·바위는 한꺼번에 그린다
-  const I={},put=(key,g,mat,x,z,s2,y)=>{(I[key]=I[key]||{g,mat,l:[]}).l.push([x,y==null?wallH(x,z):y,z,s2]);},tree=(k2,x,z,s2,y)=>{put(th+k2,treeG(th,k2),vc,x,z,s2,y);};let sd=w*31+h;const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647;
+  const I={},put=(k0,g,mat,x,z,s2,y)=>{const key=k0+'|'+Math.floor(x/18)+','+Math.floor(z/18);(I[key]=I[key]||{k0,g,mat,l:[]}).l.push([x,y==null?wallH(x,z):y,z,s2]);},tree=(k2,x,z,s2,y)=>{put(th+k2,treeG(th,k2),vc,x,z,s2,y);};let sd=w*31+h;const r=()=>(sd=(sd*16807+11)%2147483647)/2147483647;
   for(const o of m.ob){const x=o.x/T,z=(o.y+1)/T,n=o.n||'';if(n.startsWith('h_')){const e=house(n.slice(2));e.position.set(x,0,z-1.35);stat.add(e);solidB.push([x-2.2,z-2.9,x+2.2,z+.2,3.6]);}
    else if(/^l\d/.test(n)){const g=new X.Group(),d=mt('#2f3350');g.add(M(cyl,d,[0,.1,0],[.24,.2,.24]),M(cyl,d,[0,1.05,0],[.06,1.9,.06]),M(box,bas('#ffd873'),[0,2.15,0],[.3,.36,.3]),M(con,d,[0,2.46,0],[.32,.28,.32]),M(box,d,[0,1.96,0],[.38,.06,.38]),M(sph,bas('#ffe9a0',.22),[0,2.15,0],.48));g.position.set(x,wallH(x,z),z-.1);stat.add(g);}
    else if(n==='fount'){const g=new X.Group(),st=mt('#a9a6b4'),s2=mt('#d5d2dc'),wa=lam('#4cc4ff',{transparent:true,opacity:.85});g.add(M(cyl,st,[0,.3,0],[2.1,.6,1.75]),M(geo('rim',()=>new X.TorusGeometry(1,.1,8,30)),s2,[0,.62,0],[2,1.66,1.3],[1.57,0,0]),M(cyl,wa,[0,.56,0],[1.9,.14,1.56]),M(cyl,s2,[0,.9,0],[.24,.8,.24]),M(cyl,s2,[0,1.25,0],[.72,.12,.72]),M(cyl,wa,[0,1.31,0],[.62,.06,.62]),M(cyl,s2,[0,1.55,0],[.12,.5,.12]));g.position.set(x,0,z-1.35);g.name='fount';stat.add(g);solidB.push([x-2.1,z-3,x+2.1,z+.3,1.2]);}
@@ -463,10 +467,10 @@ function make3D(){const X=THREE,C=c=>new X.Color(c),cvs=document.createElement('
    for(const z of[2.1,28.9])for(const x of[22.1,25.9])stat.add(M(box,mt('#b8b5c2'),[x,1,z],[.75,2,.9]),M(box,mt('#dcdae4'),[x,2.05,z],[.95,.2,1.1]));}
   for(const[n,x,y]of m.deco||[])n==='fl'?put('f',flowG(th),vcs,x+.5,y+.5,1.05):put('r',rockG(),vc,x+.5,y+.5,1);
   if(!m.room)for(let y=-9;y<h+9;y+=2.1)for(let x=-9;x<w+9;x+=2.1){const X1=x+r()*1.3,Y1=y+r()*1.3;if(wallH(X1,Y1)&&wallH(X1-1,Y1)&&wallH(X1+1,Y1)&&wallH(X1,Y1-1)&&wallH(X1,Y1+1)&&!m.port.some(p=>Math.hypot(p[0]-X1,p[1]-Y1)<3.2)&&r()<.72)tree(r()<.85?'t':'bu',X1,Y1,.8+r()*.4);}
-  const mx=new X.Matrix4(),qt=new X.Quaternion(),UP=new X.Vector3(0,1,0);for(const k2 in I){const{g,mat,l}=I[k2],e=new X.InstancedMesh(g,mat,l.length);l.forEach(([x,y,z,s2],i)=>{qt.setFromAxisAngle(UP,r()*6.28);mx.compose(new X.Vector3(x,y,z),qt,new X.Vector3(s2,s2,s2));e.setMatrixAt(i,mx);});e.castShadow=k2!=='f';e.receiveShadow=k2==='f';e.frustumCulled=false;stat.add(e);}
+  const mx=new X.Matrix4(),qt=new X.Quaternion(),UP=new X.Vector3(0,1,0);for(const k2 in I){const{k0,g,mat,l}=I[k2],e=new X.InstancedMesh(g,mat,l.length);l.forEach(([x,y,z,s2],i)=>{qt.setFromAxisAngle(UP,r()*6.28);mx.compose(new X.Vector3(x,y,z),qt,new X.Vector3(s2,s2,s2));e.setMatrixAt(i,mx);});e.castShadow=k0!=='f';e.receiveShadow=k0==='f';e.computeBoundingSphere();stat.add(e);}
   for(const p of m.port){const g=new X.Group(),c=p[2]?'#ff7fb2':'#a7a0b8';g.add(M(tor,bas(c),[0,1.05,0],[1,1.05,1]),M(circ,new X.MeshBasicMaterial({color:c,transparent:true,opacity:.4,side:X.DoubleSide,depthWrite:false}),[0,1.05,0],[.95,1,1]),M(circ,new X.MeshBasicMaterial({color:'#fff',transparent:true,opacity:.45,depthWrite:false}),[0,.04,0],1.1,[-1.57,0,0]));g.position.set(p[0],0,p[1]);if(p[0]<2||p[0]>w-2)g.rotation.y=1.57;g.name='port';stat.add(g);}
   stat.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&!o.userData.own&&o.material.isMeshLambertMaterial){o.castShadow=true;o.receiveShadow=true;}});
-  const q=Math.max(w,h*1.25)*.62;sun.target.position.set(w/2,0,h/2);sun.position.set(w/2+16,30,h/2+18);Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:1,far:95});sun.shadow.camera.updateProjectionMatrix();sc.add(stat);R3.shadowMap.needsUpdate=true;}
+  const q=Math.max(w,h*1.25)*.62;sun.target.position.set(w/2,0,h/2);const sf=Math.max(1,q/40);sun.position.set(w/2+16*sf,30*sf,h/2+18*sf);Object.assign(sun.shadow.camera,{left:-q,right:q,top:q,bottom:-q,near:1,far:95*sf});sun.shadow.camera.updateProjectionMatrix();sc.add(stat);R3.shadowMap.needsUpdate=true;}
  // --- 움직이는 것들 ---
  const live=new X.Group();sc.add(live);let me=null,meK='',npcs=[],cur=null,mm=new Map();
  const pool=(f)=>{const l=[];let n=0;return{next(){if(!l[n]){l[n]=f();sc.add(l[n]);}l[n].visible=true;return l[n++];},end(){for(let i=n;i<l.length;i++)l[i].visible=false;n=0;}};};
