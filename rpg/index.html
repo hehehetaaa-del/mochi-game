@@ -348,7 +348,7 @@ const solid=(x,y)=>{if(map.mk)return x<0||y<0||x>=map.w*T||y>=map.h*T||map.mk[y>
 const hitW=(x,y,r)=>solid(x-r,y-r*.6)||solid(x+r,y-r*.6)||solid(x-r,y+r*.6)||solid(x+r,y+r*.6);
 function mv(e,dx,dy,r){if(!hitW(e.x+dx,e.y,r))e.x+=dx;if(!hitW(e.x,e.y+dy,r))e.y+=dy;}
 function enter(k,x,y){const was=map;for(const q in MC)if(MAPS[q].sp&&q!==k){for(const c of[MC[q].bg,MC[q].bg0])c.width=c.height=1;delete MC[q];}/* 숲 지도는 커서 지금 있는 곳만 기억한다 */map=getMap(k);P.map=k;const s=map.start;P.x=(x==null?s[0]:x)*T;P.y=(y==null?s[1]:y)*T;mobs=[];shots=[];fx=[];txt=[];drop=[];zones=[];tm=[];map.spT=map.spawn.map(()=>-9);L.bz=0;
- if(map.boss&&gt-map.bossAt>60)spawn(map.boss[0],map.boss[1]*T,map.boss[2]*T);cam.x=P.x-VW/2;cam.y=P.y-VH/2;if(!was)cam3.a=-Math.PI/2;else{$('fade').classList.remove('go');void $('fade').offsetWidth;$('fade').classList.add('go');}if(V3)V3.snap=1;$('mn').firstElementChild.textContent=map.n;mmT=-9;if(was)toast(map.n);music(k);save();hud();}
+ if(map.boss&&gt-map.bossAt>60)spawn(map.boss[0],map.boss[1]*T,map.boss[2]*T);cam.x=P.x-VW/2;cam.y=P.y-VH/2;if(!was)cam3.a=-Math.PI/2;else{$('fade').classList.remove('go');void $('fade').offsetWidth;$('fade').classList.add('go');}if(V3)V3.snap=1;$('mn').firstElementChild.textContent=map.n;if(map.core&&!enter.pre)(enter.pre=new Image()).src='spirit.webp';/* 지도 그림 미리 받기 */mmT=-9;if(was)toast(map.n);music(k);save();hud();}
 const BZ=13*T; // 보스 자리 반지름
 function spawn(k,x,y,sum){const b=MOBS[k],L=b.lv,B=b.boss;const hp=Math.round((14+14*L+.3*L*L)*(B?48:1));const e={k,b,x,y,hx:x,hy:y,r:b.r||8,hp,max:hp,atk:(6+2.5*L)*(B?1.3:b.ranged?.85:1),cd:rnd(.5,1.5),wu:0,an:rnd(0,9),slow:0,burn:0,hit:0,fx:1,wt:0,wx:0,wy:0,on:0,sum,pt:3,ph:0};mobs.push(e);return e;}
 // ======================= 플레이어 =======================
