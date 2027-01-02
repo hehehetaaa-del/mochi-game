@@ -1,7 +1,7 @@
 // 모찌 대모험(rpg/) 계정 저장 테스트. 준비: /tmp/rt6 에 server/ rpg/ index.html 복사 → node tests/rpg1.js
 const {chromium}=require(process.env.PW||'playwright'),{spawn}=require('child_process'),fs=require('fs');
 (async()=>{fs.writeFileSync('/tmp/rt6/server/data.json','{"users":{},"rec":{},"worlds":{}}');
-const sv=spawn('node',['server/server.js'],{cwd:'/tmp/rt6',env:{PATH:process.env.PATH,PORT:'10571',GH_TOKEN:'',DATABASE_URL:''}});await new Promise(r=>setTimeout(r,1500));
+const sv=spawn('node',['server/server.js'],{cwd:'/tmp/rt6',env:{PATH:process.env.PATH,PORT:'10571',GH_TOKEN:'',DATABASE_URL:''}});process.on('exit',()=>sv.kill('SIGKILL'));await new Promise(r=>setTimeout(r,1500));
 const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});let bad=0;const T=(n,o)=>{console.log((o?'통과 ':'실패 ')+n);if(!o)bad++;};
 const U='http://localhost:10571';const mk=async()=>{const c=await b.newContext({viewport:{width:390,height:780},hasTouch:true,isMobile:true});await c.route(/^https:/,r=>r.abort());const p=await c.newPage();p.on('pageerror',e=>{T('오류 없음: '+e.message,0);});await p.goto(U+'/rpg/');await p.waitForTimeout(400);return p;};
 const start=async p=>{await p.tap('[data-a=new]');await p.tap('[data-a=go]');await p.tap('#ok');};const snap=p=>p.evaluate(()=>{__m.menu('set');__m.close_();});
@@ -20,4 +20,4 @@ await c.evaluate(()=>{__m.P.gold=1111;});await c.goto(U+'/health');await c.waitF
 await c.goto(U+'/rpg/');await c.waitForTimeout(700);await c.tap('[data-a=cont]');await c.evaluate(()=>{__m.P.gold=1222;});await c.evaluate(()=>__m.ACT.quit());await c.waitForTimeout(600);T('창을 닫았다 와도 저장',await c.evaluate(()=>__m.P.gold)===1222);
 const rk=await(await fetch(U+'/api/rpg/rank')).json();T('순위에 나오고 비밀값은 없음',rk[0].nick==='떡용사'&&Object.keys(rk[0]).join()==='nick,lv,c');
 const x=await fetch(U+'/api/rpg/save',{method:'POST',body:JSON.stringify({id:'rpgtest1',key:'0'.repeat(64),save:{v:1,lv:40},t:1})});T('남의 계정 저장 거절',x.status===401);
-await b.close();sv.kill('SIGKILL');console.log(bad?'실패 '+bad:'모두 통과');process.exit(bad?1:0);})().catch(e=>{console.log(e);process.exit(1);});
+await b.close();console.log(bad?'실패 '+bad:'모두 통과');process.exit(bad?1:0);})().catch(e=>{console.log(e);process.exit(1);});
